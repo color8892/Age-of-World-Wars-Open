@@ -1,0 +1,84 @@
+# Trade (Material 3). Element names are the ones src/gpu/trade_ui.rs fills. The code renames
+# "resources" and "filters" before drawing, and places the resource cards 101 px into their box.
+guiTypes = {
+	containerWindowType = {
+		name = "countrytradeview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countrytradeview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_TRADE_TITLE" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		iconType = { name = "factories_icon" position = { x = 16 y = 58 } spriteType = "GFX_m3_icon_factory" }
+		instantTextBoxType = { name = "factories_total" position = { x = 48 y = 60 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "factories_used" position = { x = 120 y = 60 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "factories_available" position = { x = 192 y = 60 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+		containerWindowType = {
+			name = "filters"
+			position = { x = 12 y = 92 }
+			size = { width = 456 height = 54 }
+		}
+		containerWindowType = {
+			name = "resources"
+			position = { x = 12 y = 152 }
+			size = { width = 456 height = 166 }
+			instantTextBoxType = { name = "label_balance" position = { x = 0 y = 28 } font = "m3_label_variant" text = "M3_TRADE_BALANCE" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_produced" position = { x = 0 y = 50 } font = "m3_label_variant" text = "M3_TRADE_PRODUCED" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_imported" position = { x = 0 y = 68 } font = "m3_label_variant" text = "M3_TRADE_IMPORTED" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_exported" position = { x = 0 y = 86 } font = "m3_label_variant" text = "M3_TRADE_EXPORTED" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_project" position = { x = 0 y = 104 } font = "m3_label_variant" text = "M3_TRADE_PROJECT" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_lines" position = { x = 0 y = 122 } font = "m3_label_variant" text = "M3_TRADE_LINES" maxWidth = 70 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "label_needed" position = { x = 0 y = 140 } font = "m3_label_variant" text = "M3_TRADE_LEFT" maxWidth = 70 maxHeight = 22 format = right }
+		}
+		buttonType = { name = "sort_country" position = { x = 12 y = 326 } size = { width = 148 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TRADE_SORT_COUNTRY" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "sort_export" position = { x = 164 y = 326 } size = { width = 100 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TRADE_SORT_OFFER" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "sort_request" position = { x = 268 y = 326 } size = { width = 100 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TRADE_SORT_BOUGHT" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "sort_convoys" position = { x = 372 y = 326 } size = { width = 96 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TRADE_SORT_CONVOYS" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "trade"
+			position = { x = 12 y = 360 }
+			size = { width = 456 height = -12 }
+			gridboxtype = { name = "trade_grid" position = { x = 0 y = 0 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 45 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "resources_info_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 52 height = 160 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "resources_icon" position = { x = 10 y = 0 } spriteType = "GFX_resources_strip" clicksound = click_default }
+		instantTextBoxType = { name = "balance" position = { x = 2 y = 28 } font = "m3_label" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "produced" position = { x = 2 y = 50 } font = "m3_label_variant" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "imported" position = { x = 2 y = 68 } font = "m3_label_variant" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "exported" position = { x = 2 y = 86 } font = "m3_label_variant" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "special_project" position = { x = 2 y = 104 } font = "m3_label_variant" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "production_line" position = { x = 2 y = 122 } font = "m3_label_variant" text = "" maxWidth = 48 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "needed" position = { x = 2 y = 140 } font = "m3_label" text = "" maxWidth = 48 maxHeight = 22 format = right }
+	}
+
+	containerWindowType = {
+		name = "resources_filter_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 62 height = 48 }
+		clipping = no
+		buttonType = { name = "background" position = { x = 0 y = 0 } size = { width = 62 height = 48 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		iconType = { name = "icon" position = { x = 18 y = 9 } spriteType = "GFX_resources_strip" }
+	}
+
+	containerWindowType = {
+		name = "country_trade_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 43 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "country_flag" position = { x = 8 y = 8 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "country" position = { x = 56 y = 10 } font = "m3_label" text = "" maxWidth = 104 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "available_export" position = { x = 164 y = 10 } font = "m3_label" text = "" maxWidth = 92 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "exported" position = { x = 264 y = 10 } font = "m3_label" text = "" maxWidth = 92 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "convoys" position = { x = 364 y = 10 } font = "m3_label" text = "" maxWidth = 84 maxHeight = 22 format = right }
+	}
+}

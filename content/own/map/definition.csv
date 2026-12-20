@@ -1,0 +1,16 @@
+0;0;0;0;land;false;unknown;0
+1;40;98;64;sea;true;ocean;1
+2;77;189;117;sea;true;ocean;1
+3;114;39;170;sea;true;ocean;1
+4;151;130;223;sea;true;ocean;1
+5;188;221;37;sea;true;ocean;1
+6;225;71;90;land;true;plains;1
+7;11;162;143;land;true;plains;1
+8;48;12;196;land;true;plains;1
+9;85;103;249;land;true;plains;1
+10;122;194;63;land;true;plains;1
+11;159;44;116;land;false;plains;1
+12;196;135;169;land;false;plains;1
+13;233;226;222;land;false;plains;1
+14;19;76;36;land;false;plains;1
+15;56;167;89;land;false;plains;1

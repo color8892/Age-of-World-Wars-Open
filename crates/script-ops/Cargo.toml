@@ -1,0 +1,17 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-script-ops"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Ordered array operations and script argument binding without simulation state"
+
+[dependencies]
+aoww-script = { path = "../script" }
+
+[lints]
+workspace = true
+
+[features]
+test-support = []

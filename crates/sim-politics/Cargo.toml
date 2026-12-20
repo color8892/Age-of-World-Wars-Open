@@ -1,0 +1,30 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-sim-politics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Factions, wargoals, collaboration, tech sharing, and targeted decision simulation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-logistics = { path = "../logistics" }
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+layout-proofs = ["aoww-save/layout-proofs", "aoww-world/layout-proofs"]
+real-data-tests = []
+test-support = []

@@ -1,0 +1,10 @@
+# Bitmap font atlases are hashed byte for byte in art/licenses.tsv; Git for
+# Windows (core.autocrlf=true) would otherwise check them out with CRLF.
+*.fnt -text
+
+# Keep Rust, TOML, Python, and Markdown files LF-normalized across platforms.
+*.rs text eol=lf
+*.toml text eol=lf
+Cargo.lock text eol=lf
+*.py text eol=lf
+*.md text eol=lf

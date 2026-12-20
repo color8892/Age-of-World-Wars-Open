@@ -1,0 +1,25 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-assets"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Desktop art, UI and localisation loaders"
+
+[lints]
+workspace = true
+
+[features]
+default = ["gui"]
+gui = ["dep:glam", "dep:png"]
+
+[dependencies]
+aoww-data = { path = "../data" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+aoww-mount = { path = "../mount" }
+rayon.workspace = true
+serde_json.workspace = true
+glam = { version = "0.33.9", optional = true }
+png = { version = "0.18.1", optional = true }

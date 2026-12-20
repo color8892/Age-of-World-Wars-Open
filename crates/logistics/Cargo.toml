@@ -1,0 +1,22 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-logistics"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Deterministic logistics state (named equipment lots and batch properties) independent of World and application code"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-types = { path = "../types" }
+rayon = { workspace = true }
+serde = { workspace = true }
+
+[features]
+# Record save-layout extensions for Core's schema tests.
+layout-proofs = ["aoww-save/layout-proofs"]

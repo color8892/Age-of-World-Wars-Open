@@ -1,0 +1,435 @@
+# Place names as of 1 January 1936, applied to the Natural Earth names the generator starts from.
+# kind: region = state base name, city = city rename, drop = city that did not exist (or was a hamlet) in 1936.
+# Own table of facts (renamings, foundation dates); zh is the Simplified Chinese name of the 1936 form, blank = use the English one.
+kind,present,name_1936,zh,note
+region,Nunavut,Northwest Territories,西北地区,Nunavut created 1999
+region,Telangana,Hyderabad,海得拉巴,princely state of Hyderabad
+region,Chhattisgarh,Central Provinces,中央省,
+region,Madhya Pradesh,Central Provinces,中央省,
+region,Uttarakhand,United Provinces,联合省,
+region,Uttar Pradesh,United Provinces,联合省,
+region,Andhra Pradesh,Madras,马德拉斯,Madras Presidency
+region,Tamil Nadu,Madras,马德拉斯,Madras Presidency
+region,Karnataka,Mysore,迈索尔,
+region,Maharashtra,Bombay,孟买,Bombay Presidency
+region,Gujarat,Bombay,孟买,Bombay Presidency
+region,Odisha,Orissa,奥里萨,
+region,Himachal Pradesh,Punjab,旁遮普,
+region,Arunachal Pradesh,Assam,阿萨姆,
+region,Ladakh,Kashmir,克什米尔,
+region,West Bengal,Bengal,孟加拉,
+region,K.P.,North-West Frontier,西北边境省,
+region,Rajasthan,Rajputana,拉杰普塔纳,
+region,Chongqing,Sichuan,四川,Chongqing municipality 1997
+region,Xizang,Tibet,西藏,
+region,Liaoning,Fengtian,奉天,Manchukuo province
+region,Tocantins,Goiás,戈亚斯,
+region,Rondônia,Mato Grosso,马托格罗索,
+region,Mato Grosso do Sul,Mato Grosso,马托格罗索,
+region,Amapá,Pará,帕拉,
+region,Roraima,Amazonas,亚马孙,
+region,Kaliningrad,East Prussia,东普鲁士,
+region,Donets'k,Donetsk,顿涅茨克,
+region,Luhans'k,Donetsk,顿涅茨克,
+region,Volgograd,Stalingrad,斯大林格勒,
+region,Nizhegorod,Gorky,高尔基,
+region,Samara,Kuybyshev,古比雪夫,
+region,Tver',Kalinin,加里宁,
+region,Tatarstan,Tatar,鞑靼,
+region,Bashkortostan,Bashkir,巴什基尔,
+region,Almaty,Alma-Ata,阿拉木图,
+region,Aqmola,Akmolinsk,阿克莫林斯克,
+region,Aqtöbe,Aktyubinsk,阿克纠宾斯克,
+region,Qostanay,Kustanay,库斯塔奈,
+region,Qyzylorda,Kzyl-Orda,克孜勒奥尔达,
+region,Qaraghandy,Karaganda,卡拉干达,
+region,Vilniaus,Wilno,维尔诺,Polish voivodeship
+region,Brest,Polesie,波列西耶,Polish voivodeship
+region,Rivne,Volhynia,沃里尼亚,Polish voivodeship
+region,Volyn,Volhynia,沃里尼亚,Polish voivodeship
+region,Ivano-Frankivs'k,Stanisławów,斯坦尼斯瓦武,Polish voivodeship
+region,Kuyavian-Pomeranian,Pomerania,滨海,Polish voivodeship Pomorze
+region,Podlachian,Białystok,比亚韦斯托克,Polish voivodeship
+region,Masovian,Warsaw,华沙,Polish voivodeship
+region,Greater Poland,Poznań,波兹南,Polish voivodeship
+region,Lesser Poland,Kraków,克拉科夫,Polish voivodeship
+city,St. Petersburg,Leningrad,列宁格勒,renamed 1924
+city,Saint Petersburg,Leningrad,列宁格勒,renamed 1924
+city,Yekaterinburg,Sverdlovsk,斯维尔德洛夫斯克,renamed 1924
+city,Volgograd,Stalingrad,斯大林格勒,renamed 1925
+city,Nizhny Novgorod,Gorky,高尔基,renamed 1932
+city,Samara,Kuybyshev,古比雪夫,renamed 1935
+city,Tver,Kalinin,加里宁,renamed 1931
+city,Kaliningrad,Königsberg,柯尼斯堡,German until 1945
+city,Donetsk,Stalino,斯大林诺,renamed 1924
+city,Luhansk,Voroshilovgrad,伏罗希洛夫格勒,renamed 1935
+city,Dnipro,Dnipropetrovsk,第聂伯罗彼得罗夫斯克,renamed 1926
+city,Kyiv,Kiev,基辅,
+city,Zaporizhzhia,Zaporozhye,扎波罗热,
+city,Almaty,Alma-Ata,阿拉木图,
+city,Nur-Sultan,Akmolinsk,阿克莫林斯克,
+city,Bishkek,Frunze,伏龙芝,renamed 1926
+city,Ashgabat,Ashkhabad,阿什哈巴德,
+city,Vladikavkaz,Ordzhonikidze,奥尔忠尼启则,renamed 1931
+city,Khujand,Leninabad,列宁纳巴德,renamed 1936
+city,Ganja,Kirovabad,基洛瓦巴德,renamed 1935
+city,Ulaanbaatar,Ulan Bator,乌兰巴托,
+city,Beijing,Peiping,北平,capital moved to Nanking 1928
+city,Nanjing,Nanking,南京,
+city,Xi'an,Sian,西安,
+city,Chongqing,Chungking,重庆,
+city,Ürümqi,Tihwa,迪化,
+city,Hohhot,Kweisui,归绥,
+city,Shenyang,Mukden,奉天,
+city,Dalian,Dairen,大连,
+city,Qingdao,Tsingtao,青岛,
+city,Tianjin,Tientsin,天津,
+city,Guangzhou,Canton,广州,
+city,Mumbai,Bombay,孟买,
+city,Kolkata,Calcutta,加尔各答,
+city,Chennai,Madras,马德拉斯,
+city,Bengaluru,Bangalore,班加罗尔,
+city,Chattogram,Chittagong,吉大港,
+city,Thiruvananthapuram,Trivandrum,特里凡得琅,
+city,Kochi,Cochin,柯钦,
+city,Pune,Poona,浦那,
+city,Varanasi,Benares,贝拿勒斯,
+city,Yangon,Rangoon,仰光,
+city,Dhaka,Dacca,达卡,
+city,Thoothukudi,Tuticorin,杜蒂戈林,
+city,Trichy,Trichinopoly,蒂鲁吉拉帕利,
+city,Visakhapatnam,Vizagapatam,维沙卡帕特南,
+city,Kakinada,Cocanada,科纳达,
+city,Da Nang,Tourane,土伦,
+city,Hạ Long,Hon Gai,鸿基,
+city,Bandar Lampung,Telukbetung,朗彭,
+city,Jayapura,Hollandia,荷兰迪亚,
+city,Kinshasa,Léopoldville,利奥波德维尔,
+city,Kisangani,Stanleyville,斯坦利维尔,
+city,Likasi,Jadotville,雅多维尔,
+city,Kananga,Luluabourg,卢卢阿堡,
+city,Mbandaka,Coquilhatville,科基尔哈特维尔,
+city,Bujumbura,Usumbura,乌松布拉,
+city,Lubango,Sá da Bandeira,萨达班代拉,
+city,Mahajanga,Majunga,马任加,
+city,Toliara,Tuléar,图利亚拉,
+city,Sarh,Fort-Archambault,阿尔尚博堡,
+city,Lviv,Lwów,利沃夫,Polish 1936
+city,Chernivtsi,Cernăuți,切尔诺维茨,Romanian 1936
+city,Ivano-Frankivsk,Stanisławów,斯坦尼斯瓦武,Polish 1936
+city,Rivne,Równe,罗夫诺,Polish 1936
+city,Lutsk,Łuck,卢茨克,Polish 1936
+city,Ternopil,Tarnopol,捷尔诺波尔,Polish 1936
+city,Vilnius,Wilno,维尔诺,Polish 1936
+city,Brest,Brześć,布列斯特,Polish 1936
+city,Maladziečna,Mołodeczno,莫洛杰奇诺,Polish 1936
+city,Izmail,Ismail,伊兹梅尔,Romanian 1936
+city,Dobrich,Bazargic,巴扎尔吉克,Romanian 1936
+city,Wrocław,Breslau,布雷斯劳,German 1936
+city,Szczecin,Stettin,什切青,German 1936
+city,Olsztyn,Allenstein,阿伦施泰因,German 1936
+city,Opole,Oppeln,奥珀伦,German 1936
+city,Klaipėda,Memel,梅梅尔,
+city,İskenderun,Alexandretta,亚历山大勒塔,French Syria 1936
+drop,Iqaluit,,,founded 1942
+drop,Rankin Inlet,,,founded 1955
+drop,Prudhoe Bay,,,1960s
+drop,Novy Urengoy,,,1966
+drop,Ji-Paraná,,,1977
+drop,Udachny,,,1967
+drop,Nadym,,,1970s
+drop,Tazovsky,,,1960s
+drop,Bilibino,,,1955
+drop,Khandyga,,,1950s
+drop,Ust-Nera,,,1937
+drop,Susuman,,,1940s
+drop,Igrim,,,1950s
+drop,Kodinsk,,,1970s
+drop,Karamay,,,1950s
+drop,Panzhihua,,,1965
+drop,Shihezi,,,1950
+drop,Liupanshui,,,1970
+drop,Wuhai,,,1950s
+drop,Golmud,,,1950s
+drop,Zhanaozen,,,1960s
+drop,Arkalyk,,,1950s
+drop,Chernyshevsky,,,1950s
+drop,Taksimo,,,1970s
+drop,Lensk,,,1950s
+drop,Thompson,,,1956
+drop,Labrador City,,,1960s
+drop,Karratha,,,1960s
+drop,Kununurra,,,1960s
+city,Gdańsk,Danzig,但泽,Free City 1920-39
+drop,Holman,,,founded 1939
+region,Aalborg County,Aalborg,奥尔堡,OHM 1936 first-level unit
+region,Aktobe Region,Aktobe,阿克托别,OHM 1936 first-level unit
+region,Alaska Territory,Alaska Territory,阿拉斯加领地,OHM 1936 first-level unit
+region,Almata-Ata Region,Alma-Ata,阿拉木图,OHM 1936 first-level unit
+region,Andalusia,Andalusia,安达卢西亚,OHM 1936 first-level unit
+region,Anguilla,Anguilla,安圭拉,OHM 1936 first-level unit
+region,Antalya Province,Antalya,安塔利亚,OHM 1936 first-level unit
+region,Antigua and Barbuda,Antigua and Barbuda,安提瓜和巴布达,OHM 1936 first-level unit
+region,Apulia,Apulia,普利亚,OHM 1936 first-level unit
+region,Aragon,Aragon,阿拉贡,OHM 1936 first-level unit
+region,Assam Province,Assam,阿萨姆,OHM 1936 first-level unit
+region,Autonomous Karelian Soviet Socialist Republic,Karelia,卡累利阿,OHM 1936 first-level unit
+region,Azerbaijan SSR,Azerbaijan,阿塞拜疆,OHM 1936 first-level unit
+region,Azov-Black Sea Krai,Azov-Black Sea,亚速-黑海边疆区,OHM 1936 first-level unit
+region,Baluchistan Province,Baluchistan,俾路支,OHM 1936 first-level unit
+region,Bashkir ASSR,Bashkiria,巴什基尔,OHM 1936 first-level unit
+region,Bengal Presidency,Bengal,孟加拉,OHM 1936 first-level unit
+region,Białystok Voivodeship,Białystok,比亚韦斯托克,OHM 1936 first-level unit
+region,Bihar and Orissa Province,Bihar and Orissa,比哈尔和奥里萨,OHM 1936 first-level unit
+region,Binjiang Province (1934-1937),Binjiang,滨江省,OHM 1936 first-level unit
+region,Bohemia,Bohemia,波希米亚,OHM 1936 first-level unit
+region,Buryat-Mongol ASSR,Buryat-Mongolia,布里亚特-蒙古,OHM 1936 first-level unit
+region,Campania,Campania,坎帕尼亚,OHM 1936 first-level unit
+region,Catalonia,Catalonia,加泰罗尼亚,OHM 1936 first-level unit
+region,Cayo District,Cayo,卡约,OHM 1936 first-level unit
+region,Central Provinces and Berar,Central Provinces,中央省和贝拉尔,OHM 1936 first-level unit
+region,Chelyabinsk Oblast,Chelyabinsk,车里雅宾斯克,OHM 1936 first-level unit
+region,Chernivtsi Oblast,Chernivtsi,切尔诺夫策,Romanian Bukovina (the OHM relation of that name is the Dnipropetrovsk Oblast)
+region,Dnipropetrovsk Oblast,Dnipropetrovsk,第聂伯罗彼得罗夫斯克,OHM 1936 first-level unit (relation 2960363, mislabelled there)
+region,Chiloé,Chiloé,奇洛埃,OHM 1936 first-level unit
+region,Chuvash ASSR,Chuvashia,楚瓦什,OHM 1936 first-level unit
+region,Chŏllanam-do,South Jeolla,全罗南道,OHM 1936 first-level unit
+region,Colony of Middle Congo,Middle Congo,中刚果,OHM 1936 first-level unit
+region,Colony of Niger,Niger,尼日尔,OHM 1936 first-level unit
+region,Commissariat of Vaupés,Vaupés,沃佩斯,OHM 1936 first-level unit
+region,Commissariat of Vichada,Vichada,比查达,OHM 1936 first-level unit
+region,Corsica,Corsica,科西嘉,OHM 1936 first-level unit
+region,Dagestan ASSR,Dagestan,达吉斯坦,OHM 1936 first-level unit
+region,Dominica,Dominica,多米尼克,OHM 1936 first-level unit
+region,East Kazakhstan Region,East Kazakhstan,东哈萨克斯坦,OHM 1936 first-level unit
+region,Erzurum Province,Erzurum,埃尔祖鲁姆,OHM 1936 first-level unit
+region,Essequibo,Essequibo,埃塞奎博,OHM 1936 first-level unit
+region,Evenk Autonomous Okrug,Evenk,埃文基,OHM 1936 first-level unit
+region,Extremadura,Extremadura,埃斯特雷马杜拉,OHM 1936 first-level unit
+region,Far Eastern Krai,Far East,远东边疆区,OHM 1936 first-level unit
+region,Faroe Islands,Faroe Islands,法罗群岛,OHM 1936 first-level unit
+region,French Algeria,Algeria,阿尔及利亚,OHM 1936 first-level unit
+region,French Chad,Chad,乍得,OHM 1936 first-level unit
+region,French Dahomey,Dahomey,达荷美,OHM 1936 first-level unit
+region,French Gabon,Gabon,加蓬,OHM 1936 first-level unit
+region,French Guinea,Guinea,几内亚,OHM 1936 first-level unit
+region,French Ivory Coast,Ivory Coast,科特迪瓦,OHM 1936 first-level unit
+region,French Sudan,Sudan Français,法属苏丹,OHM 1936 first-level unit
+region,French Togoland,Togo,多哥,OHM 1936 first-level unit
+region,Galicia,Galicia,加利西亚,OHM 1936 first-level unit
+region,Goyaz,Goiás,戈亚斯,OHM 1936 first-level unit
+region,Grenada,Grenada,格林纳达,OHM 1936 first-level unit
+region,Heihe Province (1934-1945),Heihe,黑河省,OHM 1936 first-level unit
+region,Iceland,Iceland,冰岛,OHM 1936 first-level unit
+region,Ivanovo Industrial Oblast,Ivanovo,伊万诺沃工业州,OHM 1936 first-level unit
+region,Jan Mayen,Jan Mayen,扬马延,OHM 1936 first-level unit
+region,Julian March,Julian March,朱利安马尔凯,OHM 1936 first-level unit
+region,Kalinin Oblast,Kalinin,加里宁,OHM 1936 first-level unit
+region,Kalmyk ASSR,Kalmykia,卡尔梅克,OHM 1936 first-level unit
+region,Karachay AO,Karachay,卡拉恰伊,OHM 1936 first-level unit
+region,Karaganda Oblast,Karaganda,卡拉干达,OHM 1936 first-level unit
+region,Kayseri Province,Kayseri,开塞利,OHM 1936 first-level unit
+region,Kazakh ASSR,Kazakhstan,哈萨克,OHM 1936 first-level unit
+region,Khanate of Kalat,Kalat,卡拉特,OHM 1936 first-level unit
+region,Kharkiv Oblast,Kharkiv,哈尔科夫,OHM 1936 first-level unit
+region,Kielce Voivodeship,Kielce,凯尔采,OHM 1936 first-level unit
+region,Kingdom of Burundi,Burundi,布隆迪,OHM 1936 first-level unit
+region,Kingdom of Rwanda,Rwanda,卢旺达,OHM 1936 first-level unit
+region,Kocaeli Province,Kocaeli,科贾埃利,OHM 1936 first-level unit
+region,Komi-Zyryan Autonomous Oblast,Komi,科米,OHM 1936 first-level unit
+region,Konya Province,Konya,科尼亚,OHM 1936 first-level unit
+region,Kraków Voivodeship,Kraków,克拉科夫,OHM 1936 first-level unit
+region,Kursk Oblast,Kursk,库尔斯克,OHM 1936 first-level unit
+region,Kuybyshev Oblast,Kuybyshev,古比雪夫,OHM 1936 first-level unit
+region,Kyiv Oblast,Kyiv,基辅,OHM 1936 first-level unit
+region,Kütahya Province,Kütahya,屈塔希亚,OHM 1936 first-level unit
+region,La Habana,La Habana,哈瓦那,OHM 1936 first-level unit
+region,Land Mecklenburg,Mecklenburg,梅克伦堡,OHM 1936 first-level unit
+region,Lazio,Lazio,拉齐奥,OHM 1936 first-level unit
+region,Leningrad Oblast,Leningrad,列宁格勒,OHM 1936 first-level unit
+region,Lombardy,Lombardy,伦巴第,OHM 1936 first-level unit
+region,Longjiang Province (1934-1939),Longjiang,龙江省,OHM 1936 first-level unit
+region,Lwów Voivodeship,Lwów,利沃夫,OHM 1936 first-level unit
+region,Madras Presidency,Madras,马德拉斯,OHM 1936 first-level unit
+region,Malatya Province,Malatya,马拉蒂亚,OHM 1936 first-level unit
+region,Matto Grosso,Mato Grosso,马托格罗索,OHM 1936 first-level unit
+region,Mauritania,Mauritania,毛里塔尼亚,OHM 1936 first-level unit
+region,Minas Geraes,Minas Gerais,米纳斯吉拉斯,OHM 1936 first-level unit
+region,Montserrat,Montserrat,蒙特塞拉特,OHM 1936 first-level unit
+region,Moravian-Silesian country,Moravia-Silesia,摩拉维亚-西里西亚,OHM 1936 first-level unit
+region,Mordovian ASSR,Mordovia,莫尔多瓦,OHM 1936 first-level unit
+region,Moscow Oblast,Moscow,莫斯科,OHM 1936 first-level unit
+region,Mozambique Company,Mozambique Company,莫桑比克公司,OHM 1936 first-level unit
+region,Muş Province,Muş,穆什,OHM 1936 first-level unit
+region,Niğde Province,Niğde,尼代,OHM 1936 first-level unit
+region,North Caucasus Krai,North Caucasus,北高加索边疆区,OHM 1936 first-level unit
+region,North-West Frontier Province,North-West Frontier,西北边境省,OHM 1936 first-level unit
+region,Northern Ireland,Northern Ireland,北爱尔兰,OHM 1936 first-level unit
+region,Nowogródek Voivodeship,Nowogródek,新格鲁多克,OHM 1936 first-level unit
+region,Odesa Oblast,Odesa,敖德萨,OHM 1936 first-level unit
+region,Old Castile,Old Castile,旧卡斯蒂利亚,OHM 1936 first-level unit
+region,Omsk Autonomous Oblast,Omsk,鄂木斯克,OHM 1936 first-level unit
+region,Orenburg Oblast,Orenburg,奥伦堡,OHM 1936 first-level unit
+region,Oriente,Oriente,奥连特,OHM 1936 first-level unit
+region,Oyrot Autonomous Oblast,Oyrot,奥伊罗特,OHM 1936 first-level unit
+region,Piauhy,Piauí,皮奥伊,OHM 1936 first-level unit
+region,Piedmont,Piedmont,皮埃蒙特,OHM 1936 first-level unit
+region,Pilar,Pilar,皮拉尔,OHM 1936 first-level unit
+region,Polesie Voivodeship,Polesie,波莱西,OHM 1936 first-level unit
+region,Poznań Voivodeship,Poznań,波兹南,OHM 1936 first-level unit
+region,Princely State of Hyderabad,Hyderabad,海得拉巴,OHM 1936 first-level unit
+region,Princely State of Jammu and Kashmir,Kashmir,克什米尔,OHM 1936 first-level unit
+region,Princely State of Makran,Makran,马克兰,OHM 1936 first-level unit
+region,Province of Brandenburg,Brandenburg,勃兰登堡,OHM 1936 first-level unit
+region,Province of East Prussia,East Prussia,东普鲁士,OHM 1936 first-level unit
+region,Province of Navarre,Navarre,纳瓦拉,OHM 1936 first-level unit
+region,Province of Pomerania,Pomerania,波美拉尼亚,OHM 1936 first-level unit
+region,Province of Saxony,Prussian Saxony,普鲁士萨克森,OHM 1936 first-level unit
+region,Province of Schleswig-Holstein,Schleswig-Holstein,石勒苏益格-荷尔斯泰因,OHM 1936 first-level unit
+region,Province of Westphalia,Westphalia,威斯特法伦,OHM 1936 first-level unit
+region,Punjab Province,Punjab,旁遮普,OHM 1936 first-level unit
+region,Rajputana Agency,Rajputana,拉杰普塔纳,OHM 1936 first-level unit
+region,Region of León,León,莱昂,OHM 1936 first-level unit
+region,Region of Murcia,Murcia,穆尔西亚,OHM 1936 first-level unit
+region,Rhine Province,Rhine Province,莱茵省,OHM 1936 first-level unit
+region,Ringkjøbing County,Ringkøbing,灵克宾,OHM 1936 first-level unit
+region,SSR of Armenia,Armenia,亚美尼亚,OHM 1936 first-level unit
+region,SSR of Georgia,Georgia,格鲁吉亚,OHM 1936 first-level unit
+region,Sabaragamuwa Province,Sabaragamuwa,萨巴拉加穆沃,OHM 1936 first-level unit
+region,Saint Lucia,Saint Lucia,圣卢西亚,OHM 1936 first-level unit
+region,Sakhalin Oblast,Sakhalin,萨哈林,OHM 1936 first-level unit
+region,San Martin,San Martin,圣马丁,OHM 1936 first-level unit
+region,Sanjiang Province (1934-1945),Sanjiang,三江省,OHM 1936 first-level unit
+region,Saratov Krai,Saratov,萨拉托夫,OHM 1936 first-level unit
+region,Sardinia,Sardinia,撒丁,OHM 1936 first-level unit
+region,Sheikhdom of Kuwait,Kuwait,科威特,OHM 1936 first-level unit
+region,Sivas Province,Sivas,锡瓦斯,OHM 1936 first-level unit
+region,South Kazakhstan Oblast,South Kazakhstan,南哈萨克斯坦,OHM 1936 first-level unit
+region,South Seas Mandate,South Seas Mandate,南洋群岛,OHM 1936 first-level unit
+region,St Christopher-Nevis-Anguilla,Saint Kitts-Nevis-Anguilla,圣基茨-尼维斯-安圭拉,OHM 1936 first-level unit
+region,St Vincent and the Grenadines,Saint Vincent,圣文森特,OHM 1936 first-level unit
+region,Stalingrad Krai,Stalingrad,斯大林格勒,OHM 1936 first-level unit
+region,Stalino Oblast,Stalino,斯大林诺,OHM 1936 first-level unit
+region,Sultanate of Tidore,Tidore,蒂多雷,OHM 1936 first-level unit
+region,Sverdlovsk Oblast,Sverdlovsk,斯维尔德洛夫斯克,OHM 1936 first-level unit
+region,Tajik SSR,Tajikistan,塔吉克,OHM 1936 first-level unit
+region,Tarnopol Voivodeship,Tarnopol,塔尔诺波尔,OHM 1936 first-level unit
+region,Tatar ASSR,Tatarstan,鞑靼,OHM 1936 first-level unit
+region,Taymyr Dolgano-Nenets Autonomous Okrug,Taymyr,泰梅尔,OHM 1936 first-level unit
+region,Territorio nacional de La Pampa,La Pampa,拉潘帕,OHM 1936 first-level unit
+region,Territorio nacional del Río Negro,Río Negro,内格罗河,OHM 1936 first-level unit
+region,Turkmen SSR,Turkmenistan,土库曼,OHM 1936 first-level unit
+region,Turks and Caicos Islands,Turks and Caicos Islands,特克斯和凯科斯群岛,OHM 1936 first-level unit
+region,Tuscany,Tuscany,托斯卡纳,OHM 1936 first-level unit
+region,Ubangi-Shari-Chad,Ubangi-Shari,乌班吉沙里,OHM 1936 first-level unit
+region,Udmurt ASSR,Udmurtia,乌德穆尔特,OHM 1936 first-level unit
+region,Van Province,Van,凡城,OHM 1936 first-level unit
+region,Veneto,Veneto,威尼托,OHM 1936 first-level unit
+region,Vinnytsia Oblast,Vinnytsia,文尼察,OHM 1936 first-level unit
+region,Virgin Islands,Virgin Islands,维尔京群岛,OHM 1936 first-level unit
+region,Volhynian Voivodeship,Volhynia,沃里尼亚,OHM 1936 first-level unit
+region,Voronezh Oblast,Voronezh,沃罗涅日,OHM 1936 first-level unit
+region,Warsaw Voivodeship,Warsaw,华沙,OHM 1936 first-level unit
+region,West Kazakhstan Oblast,West Kazakhstan,西哈萨克斯坦,OHM 1936 first-level unit
+region,Western Oblast,Western Oblast,西部州,OHM 1936 first-level unit
+region,Wilno Voivodeship,Wilno,维尔诺,OHM 1936 first-level unit
+region,Württemberg,Württemberg,符腾堡,OHM 1936 first-level unit
+region,Xing’an Province (1932-1939),Xing’an,兴安省,OHM 1936 first-level unit
+region,Yakut ASSR,Yakutia,雅库特,OHM 1936 first-level unit
+region,Yukon Territory,Yukon,育空,OHM 1936 first-level unit
+region,Zelaya,Zelaya,塞拉亚,OHM 1936 first-level unit
+region,İzmir Province,İzmir,伊兹密尔,OHM 1936 first-level unit
+region,Łódz Voivodeship,Łódź,罗兹,OHM 1936 first-level unit
+region,Xikang,Xikang,西康,own 1936 unit (units_1936_manual.csv)
+region,Rehe,Rehe,热河,own 1936 unit (units_1936_manual.csv)
+region,Fengtian,Fengtian,奉天,own 1936 unit (units_1936_manual.csv)
+region,Suiyuan,Suiyuan,绥远,own 1936 unit (units_1936_manual.csv)
+region,Chahar,Chahar,察哈尔,own 1936 unit (units_1936_manual.csv)
+region,Drava Banovina,Drava Banovina,德拉瓦省,own 1936 unit (units_1936_manual.csv)
+region,Sava Banovina,Sava Banovina,萨瓦省,own 1936 unit (units_1936_manual.csv)
+region,Danube Banovina,Danube Banovina,多瑙省,own 1936 unit (units_1936_manual.csv)
+region,Littoral Banovina,Littoral Banovina,沿海省,own 1936 unit (units_1936_manual.csv)
+region,Vrbas Banovina,Vrbas Banovina,沃尔巴斯省,own 1936 unit (units_1936_manual.csv)
+region,Drina Banovina,Drina Banovina,德里纳省,own 1936 unit (units_1936_manual.csv)
+region,Zeta Banovina,Zeta Banovina,泽塔省,own 1936 unit (units_1936_manual.csv)
+region,Vardar Banovina,Vardar Banovina,瓦尔达尔省,own 1936 unit (units_1936_manual.csv)
+region,Morava Banovina,Morava Banovina,摩拉瓦省,own 1936 unit (units_1936_manual.csv)
+region,Belgrade,Belgrade,贝尔格莱德,own 1936 unit (units_1936_manual.csv)
+region,Tonkin,Tonkin,北圻,own 1936 unit (units_1936_manual.csv)
+region,Annam,Annam,安南,own 1936 unit (units_1936_manual.csv)
+region,Cochinchina,Cochinchina,南圻,own 1936 unit (units_1936_manual.csv)
+region,Cambodia,Cambodia,柬埔寨,own 1936 unit (units_1936_manual.csv)
+region,Laos,Laos,老挝,own 1936 unit (units_1936_manual.csv)
+region,Ankara Province,Ankara,安卡拉,1936 first-level unit and name
+region,Baden,Baden,巴登,1936 first-level unit and name
+region,Calabrie,Calabria,卡拉布里亚,1936 first-level unit and name
+region,Encarnación,Encarnación,恩卡纳西翁,1936 first-level unit and name
+region,Erzincan Province,Erzincan,埃尔津詹,1936 first-level unit and name
+region,Eskişehir Province,Eskişehir,埃斯基谢希尔,1936 first-level unit and name
+region,Hjørring County,Hjørring,约灵,1936 first-level unit and name
+region,Intendancy of Amazonas,Amazonas Intendancy,亚马孙专区,1936 first-level unit and name
+region,Intendancy of Chocó,Chocó Intendancy,乔科专区,1936 first-level unit and name
+region,Intendancy of Meta,Meta Intendancy,梅塔专区,1936 first-level unit and name
+region,Jewish Autonomous Region,Jewish Autonomous Oblast,犹太自治州,1936 first-level unit and name
+region,Junin,Junín,胡宁,1936 first-level unit and name
+region,Kastamonu Province,Kastamonu,卡斯塔莫努,1936 first-level unit and name
+region,Kyŏngsang-bukto,North Gyeongsang,庆尚北道,1936 first-level unit and name
+region,Las Villas,Las Villas,拉斯比亚斯,1936 first-level unit and name
+region,Madre De Dios,Madre de Dios,马德雷德迪奥斯,1936 first-level unit and name
+region,Mexico State,State of Mexico,墨西哥州,1936 first-level unit and name
+region,Michoacán State,Michoacán,米却肯,1936 first-level unit and name
+region,Orange Walk District,Orange Walk,奥兰治沃克区,1936 first-level unit and name
+region,Parahyba,Parahyba,帕拉伊巴,1936 first-level unit and name
+region,Princely State of Bahawalpur,Bahawalpur,巴哈瓦尔布尔,1936 first-level unit and name
+region,Princely State of Gwalior,Gwalior,瓜廖尔,1936 first-level unit and name
+region,Princely State of Kharan,Kharan,卡兰,1936 first-level unit and name
+region,Saharat Thai Doem,Siam Retained Territories,泰国旧领,1936 first-level unit and name
+region,Southern Cameroon,Southern Cameroons,南喀麦隆,1936 first-level unit and name
+region,Territorio Nacional de Los Andes,Los Andes National Territory,安第斯国家领地,1936 first-level unit and name
+region,Territorio Nacional del Chaco,Chaco National Territory,查科国家领地,1936 first-level unit and name
+region,Territorio Nacional del Chubut,Chubut National Territory,丘布特国家领地,1936 first-level unit and name
+region,Territorio nacional del Neuquén,Neuquén National Territory,内乌肯国家领地,1936 first-level unit and name
+region,Tridentine Venetia,Trentino,特伦蒂诺,1936 first-level unit and name
+region,Urfa Province,Urfa,乌尔法,1936 first-level unit and name
+region,Uva Province,Uva,乌瓦,1936 first-level unit and name
+region,Zambezia Company,Zambezia,赞比西亚,1936 first-level unit and name
+region,Çanakkale Province,Çanakkale,恰纳卡莱,1936 first-level unit and name
+region,Çorum Province,Çorum,乔鲁姆,1936 first-level unit and name
+region,Seyhan Province,Seyhan,塞伊汉,1936 first-level unit and name
+region,Santa Catharina,Santa Catarina,圣卡塔琳娜,1936 first-level unit and name
+city,Quibdó,Quibdó,基布多,1936 first-level unit and name
+city,Buea,Buea,布埃亚,1936 first-level unit and name
+city,Florianopolis,Florianópolis,弗洛里亚诺波利斯,1936 first-level unit and name
+city,Joinville,Joinville,若茵维莱,1936 first-level unit and name
+region,Aconcagua,Aconcagua,阿空加瓜,1936 first-level unit and name
+region,Ajmer-Merwara Province,Ajmer-Merwara,阿杰梅尔-梅尔瓦拉,1936 first-level unit and name
+region,Kars Province,Kars,卡尔斯,1936 first-level unit and name
+region,Manisa Province,Manisa,马尼萨,1936 first-level unit and name
+region,Muğla Province,Muğla,穆拉,1936 first-level unit and name
+region,North Hamkyong,North Hamgyong,咸镜北道,1936 first-level unit and name
+region,Province of Hesse-Nassau,Hesse-Nassau,黑森-拿骚,1936 first-level unit and name
+region,Tokat Province,Tokat,托卡特,1936 first-level unit and name
+region,Afyonkarahisar Province,Afyon,阿菲永,1936 first-level unit and name
+region,Brabant,Brabant,布拉班特,1936 first-level unit and name
+region,Kyŏngsangnam-do,South Gyeongsang,庆尚南道,1936 first-level unit and name
+region,Marche,Marche,马尔凯,1936 first-level unit and name
+region,North Central Province,North Central Province,北中央省,1936 first-level unit and name
+region,Province of Lower Silesia,Lower Silesia,下西里西亚,1936 first-level unit and name
+region,Northern Krai,Northern Krai,北方边疆区,1936 Soviet unit
+region,Yamalo-Nenets National Okrug,Yamalo-Nenets National Okrug,亚马尔-涅涅茨民族专区,1936 Soviet unit
+region,Gorky Krai,Gorky Krai,高尔基边疆区,1936 Soviet unit
+region,Mari Autonomous Oblast,Mari Autonomous Oblast,马里自治州,1936 Soviet unit
+region,Kirov Krai,Kirov Krai,基洛夫边疆区,1936 Soviet unit
+region,Crimean ASSR,Crimean ASSR,克里米亚,1936 Soviet unit
+region,Kabardino-Balkar Autonomous Oblast,Kabardino-Balkar Autonomous Oblast,卡巴尔达-巴尔卡尔自治州,1936 Soviet unit
+region,West Siberian Krai,West Siberian Krai,西西伯利亚边疆区,1936 Soviet unit
+region,East Siberian Krai,East Siberian Krai,东西伯利亚边疆区,1936 Soviet unit
+region,Tuvan People's Republic,Tuvan People's Republic,图瓦人民共和国,1936 Soviet unit
+region,Chernihiv Oblast,Chernihiv Oblast,切尔尼戈夫州,1936 Soviet unit
+region,Byelorussian SSR,Byelorussian SSR,白俄罗斯,1936 Soviet unit
+region,Moldavian ASSR,Moldavian ASSR,摩尔达维亚自治共和国,1936 Soviet unit
+region,Bessarabia,Bessarabia,比萨拉比亚,1936 Soviet unit
+region,Kirghiz ASSR,Kirghiz ASSR,吉尔吉斯,1936 Soviet unit
+region,Uzbek SSR,Uzbek SSR,乌兹别克,1936 Soviet unit
+region,Kara-Kalpak ASSR,Kara-Kalpak ASSR,卡拉卡尔帕克,1936 Soviet unit
+region,Karafuto Prefecture,Karafuto,桦太,Japanese southern Sakhalin

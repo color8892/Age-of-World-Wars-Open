@@ -1,0 +1,32 @@
+/target
+/.validation-resources/
+/game-data/
+/shots
+/trailer
+/wiki/
+/hoi4 wiki icon/
+*.png
+*.aoww
+full-*.log
+t13-verify-run.log
+saves/
+__pycache__/
+*.py[cod]
+/tools/ai-player/node_modules/
+/crates/*/target/
+/.serena/
+/downloads-pending/
+!ui/fonts/*.png
+!ui/gfx/**/*.png
+/content/text-overlay/
+# Generated map pack installed beside the executable (python scripts/aoww.py map-pack install); rebuilt on demand.
+/content/open_map_1936/
+/game-data-archive/
+/game-data-with-dlc/
+/game-data-merged/
+# Google Drive transfer state; its files vanish mid-scan and it is excluded from the
+# accept source fingerprint too.
+/.tmp.driveupload/
+/.tmp.drivedownload/
+# Per-machine Cargo settings (see .cargo/config.toml).
+/.cargo/config.local.toml

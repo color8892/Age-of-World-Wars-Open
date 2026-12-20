@@ -1,0 +1,126 @@
+# The settings window in Material 3. Control names are the ones src/gpu/settings_ui.rs wires; the tabs
+# are subwindows it shows one at a time, the sliders are click-to-set bars with a thumb it moves.
+guiTypes = {
+	containerWindowType = {
+		name = "menu_settings_ingame"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		background = { name = "Scrim" quadTextureSprite = "GFX_m3_scrim" }
+		containerWindowType = {
+			name = "settings_dialog"
+			position = { x = 0 y = 0 }
+			size = { width = 1000 height = 780 }
+			Orientation = center
+			Origo = center
+			background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+			instantTextBoxType = { name = "settings_title" position = { x = 40 y = 28 } font = "m3_title" text = "M3_ST_TITLE" maxWidth = 600 maxHeight = 32 }
+			buttonType = { name = "settings_tab_1" position = { x = 40 y = 88 } size = { width = 140 height = 40 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_ST_TAB_GAME" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "settings_tab_2" position = { x = 190 y = 88 } size = { width = 140 height = 40 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_ST_TAB_VIDEO" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "settings_tab_3" position = { x = 340 y = 88 } size = { width = 140 height = 40 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_ST_TAB_AUDIO" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "settings_tab_4" position = { x = 490 y = 88 } size = { width = 140 height = 40 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_ST_TAB_CONTROLS" buttonFont = "m3_label" clicksound = click_default }
+			containerWindowType = {
+				name = "menu_settings_GAME"
+				position = { x = 40 y = 156 }
+				size = { width = 920 height = 520 }
+				instantTextBoxType = { name = "autosave_label" position = { x = 0 y = 4 } font = "m3_label" text = "M3_ST_AUTOSAVE" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_autosave_button" position = { x = 240 y = 0 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "autosave_value" position = { x = 288 y = 4 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_autosave_button" position = { x = 496 y = 0 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "language_label" position = { x = 0 y = 48 } font = "m3_label" text = "M3_ST_LANGUAGE" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_language_button" position = { x = 240 y = 44 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "language_value" position = { x = 288 y = 48 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_language_button" position = { x = 496 y = 44 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				buttonType = { name = "accessibility_ingameclock" position = { x = 0 y = 116 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "accessibility_ingameclock_label" position = { x = 36 y = 116 } font = "m3_label" text = "M3_ST_CLOCK" maxWidth = 364 maxHeight = 24 }
+				buttonType = { name = "always_show_regions" position = { x = 0 y = 160 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "always_show_regions_label" position = { x = 36 y = 160 } font = "m3_label" text = "M3_ST_REGIONS" maxWidth = 364 maxHeight = 24 }
+				buttonType = { name = "lock_map_tooltip" position = { x = 0 y = 204 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "lock_map_tooltip_label" position = { x = 36 y = 204 } font = "m3_label" text = "M3_ST_TOOLTIP" maxWidth = 364 maxHeight = 24 }
+				buttonType = { name = "nato_counters_active" position = { x = 0 y = 248 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "nato_counters_active_label" position = { x = 36 y = 248 } font = "m3_label" text = "M3_ST_NATO" maxWidth = 364 maxHeight = 24 }
+				buttonType = { name = "pause_on_popup_active" position = { x = 0 y = 292 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "pause_on_popup_active_label" position = { x = 36 y = 292 } font = "m3_label" text = "M3_ST_POPUP_PAUSE" maxWidth = 364 maxHeight = 24 }
+			}
+			containerWindowType = {
+				name = "menu_settings_VIDEO"
+				position = { x = 40 y = 156 }
+				size = { width = 920 height = 520 }
+				instantTextBoxType = { name = "mode_label" position = { x = 0 y = 4 } font = "m3_label" text = "M3_ST_MODE" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_mode_button" position = { x = 240 y = 0 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "mode_value" position = { x = 288 y = 4 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_mode_button" position = { x = 496 y = 0 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "resolution_label" position = { x = 0 y = 44 } font = "m3_label" text = "M3_ST_RESOLUTION" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_resolution_button" position = { x = 240 y = 40 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "resolution_value" position = { x = 288 y = 44 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_resolution_button" position = { x = 496 y = 40 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "ui_scaling_label" position = { x = 0 y = 84 } font = "m3_label" text = "M3_ST_UI_SCALE" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_ui_scaling_button" position = { x = 240 y = 80 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "ui_scaling_value" position = { x = 288 y = 84 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_ui_scaling_button" position = { x = 496 y = 80 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "multisample_label" position = { x = 0 y = 124 } font = "m3_label" text = "M3_ST_MULTISAMPLE" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_multisample_button" position = { x = 240 y = 120 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "multisample_value" position = { x = 288 y = 124 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_multisample_button" position = { x = 496 y = 120 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "tex_quality_label" position = { x = 0 y = 164 } font = "m3_label" text = "M3_ST_TEXTURES" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_tex_quality_button" position = { x = 240 y = 160 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "tex_quality_value" position = { x = 288 y = 164 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_tex_quality_button" position = { x = 496 y = 160 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "refreshrate_label" position = { x = 0 y = 204 } font = "m3_label" text = "M3_ST_REFRESH" maxWidth = 230 maxHeight = 24 }
+				buttonType = { name = "decrease_refreshrate_button" position = { x = 240 y = 200 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "<" buttonFont = "m3_label" clicksound = click_default }
+				instantTextBoxType = { name = "refreshrate_value" position = { x = 288 y = 204 } font = "m3_label" text = "" format = center maxWidth = 200 maxHeight = 24 }
+				buttonType = { name = "increase_refreshrate_button" position = { x = 496 y = 200 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = ">" buttonFont = "m3_label" clicksound = click_default }
+				buttonType = { name = "ui_scale_reset" position = { x = 560 y = 80 } size = { width = 96 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_ST_RESET" buttonFont = "m3_label" clicksound = click_default }
+				buttonType = { name = "vsync_checkbox" position = { x = 0 y = 268 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "vsync_checkbox_label" position = { x = 36 y = 268 } font = "m3_label" text = "M3_ST_VSYNC" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "full_map_res_checkbox" position = { x = 300 y = 268 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "full_map_res_checkbox_label" position = { x = 336 y = 268 } font = "m3_label" text = "M3_ST_FULL_MAP" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "hq_shaders_checkbox" position = { x = 600 y = 268 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "hq_shaders_checkbox_label" position = { x = 636 y = 268 } font = "m3_label" text = "M3_ST_HQ_SHADERS" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "cities_checkbox" position = { x = 0 y = 308 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "cities_checkbox_label" position = { x = 36 y = 308 } font = "m3_label" text = "M3_ST_CITIES" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "shadows_checkbox" position = { x = 300 y = 308 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "shadows_checkbox_label" position = { x = 336 y = 308 } font = "m3_label" text = "M3_ST_SHADOWS" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "water_refl_checkbox" position = { x = 600 y = 308 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "water_refl_checkbox_label" position = { x = 636 y = 308 } font = "m3_label" text = "M3_ST_WATER" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "trees_checkbox" position = { x = 0 y = 348 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "trees_checkbox_label" position = { x = 36 y = 348 } font = "m3_label" text = "M3_ST_TREES" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "buildings_checkbox" position = { x = 300 y = 348 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "buildings_checkbox_label" position = { x = 336 y = 348 } font = "m3_label" text = "M3_ST_BUILDINGS" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "units_checkbox" position = { x = 600 y = 348 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "units_checkbox_label" position = { x = 636 y = 348 } font = "m3_label" text = "M3_ST_UNITS" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "rivers_checkbox" position = { x = 0 y = 388 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "rivers_checkbox_label" position = { x = 36 y = 388 } font = "m3_label" text = "M3_ST_RIVERS" maxWidth = 244 maxHeight = 24 }
+				buttonType = { name = "weather_checkbox" position = { x = 300 y = 388 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "weather_checkbox_label" position = { x = 336 y = 388 } font = "m3_label" text = "M3_ST_WEATHER" maxWidth = 244 maxHeight = 24 }
+			}
+			containerWindowType = {
+				name = "menu_settings_AUDIO"
+				position = { x = 40 y = 156 }
+				size = { width = 920 height = 520 }
+				instantTextBoxType = { name = "mastervolume_slider_title" position = { x = 0 y = 4 } font = "m3_label" text = "M3_ST_MASTER" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "mastervolume_slider" position = { x = 240 y = 0 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				instantTextBoxType = { name = "effectvolume_slider_title" position = { x = 0 y = 52 } font = "m3_label" text = "M3_ST_EFFECTS" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "effectvolume_slider" position = { x = 240 y = 48 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				instantTextBoxType = { name = "musicvolume_slider_title" position = { x = 0 y = 100 } font = "m3_label" text = "M3_ST_MUSIC" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "musicvolume_slider" position = { x = 240 y = 96 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				buttonType = { name = "event_sounds_checkbox" position = { x = 0 y = 164 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "event_sounds_checkbox_label" position = { x = 36 y = 164 } font = "m3_label" text = "M3_ST_EVENT_SOUNDS" maxWidth = 364 maxHeight = 24 }
+			}
+			containerWindowType = {
+				name = "menu_settings_CONTROLS"
+				position = { x = 40 y = 156 }
+				size = { width = 920 height = 520 }
+				instantTextBoxType = { name = "gamma_slider_title" position = { x = 0 y = 4 } font = "m3_label" text = "M3_ST_GAMMA" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "gamma_slider" position = { x = 240 y = 0 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				instantTextBoxType = { name = "scrollspeed_slider_title" position = { x = 0 y = 52 } font = "m3_label" text = "M3_ST_SCROLL" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "scrollspeed_slider" position = { x = 240 y = 48 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				instantTextBoxType = { name = "zoomspeed_slider_title" position = { x = 0 y = 100 } font = "m3_label" text = "M3_ST_ZOOM" maxWidth = 230 maxHeight = 24 }
+				containerWindowType = { name = "zoomspeed_slider" position = { x = 240 y = 96 } size = { width = 300 height = 32 } background = { name = "Background" quadTextureSprite = "GFX_m3_slider_track" } buttonType = { name = "landslider_SliderButton" position = { x = 0 y = 0 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_slider_thumb" } }
+				buttonType = { name = "corner_scrolling_checkbox" position = { x = 0 y = 164 } size = { width = 24 height = 24 } quadTextureSprite = "GFX_m3_checkbox" clicksound = click_default }
+				instantTextBoxType = { name = "corner_scrolling_checkbox_label" position = { x = 36 y = 164 } font = "m3_label" text = "M3_ST_CORNER" maxWidth = 364 maxHeight = 24 }
+			}
+			buttonType = { name = "BackButton" position = { x = 560 y = 708 } size = { width = 180 height = 48 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_ST_BACK" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "ApplyButton" position = { x = 760 y = 708 } size = { width = 200 height = 48 } quadTextureSprite = "GFX_m3_button_primary" buttonText = "M3_ST_APPLY" buttonFont = "m3_label_on_primary" clicksound = click_default }
+		}
+	}
+}

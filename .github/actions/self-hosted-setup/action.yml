@@ -1,0 +1,75 @@
+name: Self-hosted Windows setup
+description: >
+  Prepare one job on the project's self-hosted Windows runner (docs/self-hosted-runner.md):
+  a long temporary directory, a Cargo home and target directory kept outside the checkout,
+  the pinned Rust toolchain and a Python virtual environment for the project's tools.
+  Nothing is installed into the runner account's own Cargo home or Python.
+inputs:
+  toolchain:
+    description: Rust toolchain to install. Keep it in step with rust-toolchain.toml.
+    required: true
+  components:
+    description: Comma-separated rustup components, for example clippy,rustfmt.
+    required: false
+    default: ""
+  target:
+    description: >
+      Name of this job's persistent Cargo target directory. It survives between runs, so a
+      job rebuilds only what changed. Empty keeps Cargo's default target/ inside the checkout.
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: CI folders
+      shell: pwsh
+      env:
+        TARGET_NAME: ${{ inputs.target }}
+      run: |
+        # Everything persistent lives next to the checkouts in the runner's work folder
+        # (<runner>\_work\aoww-ci), never inside the checkout, which actions/checkout cleans.
+        $root = Join-Path (Split-Path $env:RUNNER_WORKSPACE -Parent) 'aoww-ci'
+        $cargoHome = Join-Path $root 'cargo-home'
+        New-Item -ItemType Directory -Force -Path (Join-Path $cargoHome 'bin') | Out-Null
+        # TEMP: the path-identity checks in the validation tools compare against the resolved
+        # long path, so a short 8.3 TEMP would fail them; RUNNER_TEMP is a long path.
+        # CARGO_HOME: CI gets its own registry cache and installed tools (cargo-deny,
+        # cargo-geiger, cargo-llvm-cov), so it never locks or changes the developer's ~/.cargo.
+        # rustc and cargo still come from the account's rustup.
+        $lines = @("TMP=$env:RUNNER_TEMP", "TEMP=$env:RUNNER_TEMP", "CARGO_HOME=$cargoHome")
+        if ($env:TARGET_NAME) {
+          $lines += "CARGO_TARGET_DIR=$(Join-Path $root (Join-Path 'target' $env:TARGET_NAME))"
+        }
+        $lines | Add-Content -Path $env:GITHUB_ENV -Encoding utf8
+        Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $cargoHome 'bin') -Encoding utf8
+    - name: Rust toolchain
+      shell: pwsh
+      env:
+        TOOLCHAIN: ${{ inputs.toolchain }}
+        COMPONENTS: ${{ inputs.components }}
+      run: |
+        # A no-op once the pinned toolchain and components are installed.
+        $rustupArgs = @('toolchain', 'install', $env:TOOLCHAIN, '--profile', 'minimal', '--no-self-update')
+        if ($env:COMPONENTS) { $rustupArgs += @('--component', $env:COMPONENTS) }
+        rustup @rustupArgs
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+        rustc --version
+        cargo --version
+    - name: Python tools
+      shell: pwsh
+      run: |
+        # One virtual environment per version of scripts/requirements-dev.txt (ruff, mypy,
+        # Pillow), created once and put first on PATH so every `python` in the job uses it.
+        $root = Join-Path (Split-Path $env:RUNNER_WORKSPACE -Parent) 'aoww-ci'
+        $hash = (Get-FileHash -LiteralPath scripts/requirements-dev.txt -Algorithm SHA256).Hash.Substring(0, 12).ToLowerInvariant()
+        $venv = Join-Path $root "python-$hash"
+        $ready = Join-Path $venv 'aoww-ready'
+        if (-not (Test-Path -LiteralPath $ready)) {
+          python -m venv --clear $venv
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & (Join-Path $venv 'Scripts\python.exe') -m pip install --disable-pip-version-check -r scripts/requirements-dev.txt
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          New-Item -ItemType File -Path $ready | Out-Null
+        }
+        Add-Content -Path $env:GITHUB_PATH -Value (Join-Path $venv 'Scripts') -Encoding utf8
+        & (Join-Path $venv 'Scripts\python.exe') --version

@@ -1,0 +1,68 @@
+# The decisions panel and its list rows (Material 3). Element names are the ones
+# src/gpu/decision_ui.rs fills: rows are cloned per entry and their names get a "_<row>" suffix.
+guiTypes = {
+	containerWindowType = {
+		name = "countrydecisionview"
+		position = { x = -606 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 300
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+
+		instantTextBoxType = { name = "decisionview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_DECISIONS_TITLE" maxWidth = 380 maxHeight = 32 }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+
+		containerWindowType = {
+			name = "decision_grid_container"
+			position = { x = 12 y = 60 }
+			size = { width = 456 height = -12 }
+			verticalScrollbar = "right_vertical_slider"
+			vertical_scroll_step = 41
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+			gridboxtype = {
+				name = "decision_grid"
+				position = { x = 0 y = 0 }
+				size = { width = 456 height = 100% }
+				slotsize = { width = 456 height = 1 }
+				max_slots_horizontal = 1
+			}
+		}
+	}
+
+	# A category title row.
+	containerWindowType = {
+		name = "category_header"
+		position = { x = 0 y = 0 }
+		size = { width = 3 height = 58 }
+		clipping = no
+		iconType = { name = "icon" position = { x = 8 y = 16 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "name_text" position = { x = 76 y = 18 } font = "m3_title_primary" text = "" maxWidth = 420 maxHeight = 28 format = left }
+	}
+
+	# Spacing after the last row of a category.
+	containerWindowType = {
+		name = "category_end"
+		position = { x = 0 y = 0 }
+		size = { width = 3 height = 20 }
+		clipping = no
+	}
+
+	# One decision, timed decision, mission or targeted offer.
+	containerWindowType = {
+		name = "decision_item"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 41 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "btn_bg" position = { x = 0 y = 0 } spriteType = "GFX_m3_card_select" }
+		iconType = { name = "icon" position = { x = 12 y = 5 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "name_text" position = { x = 60 y = 3 } font = "m3_label" text = "" maxWidth = 260 maxHeight = 32 format = left }
+		instantTextBoxType = { name = "cost_and_timer_text" position = { x = 112 y = 11 } font = "m3_label_variant" text = "" maxWidth = 290 maxHeight = 32 format = right }
+		buttonType = { name = "btn_select" position = { x = 416 y = 6 } size = { width = 28 height = 28 } quadTextureSprite = "GFX_m3_button_primary" noOfFrames = 2 clicksound = click_default }
+	}
+}

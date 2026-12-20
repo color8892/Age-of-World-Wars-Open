@@ -1,0 +1,90 @@
+# The pause menu (Esc) in Material 3. Element names are the ones the game code wires.
+guiTypes = {
+	containerWindowType = {
+		name = "ingamemenu"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		background = { name = "Scrim" quadTextureSprite = "GFX_m3_scrim" }
+
+		containerWindowType = {
+			name = "ingamemenu_dialog"
+			position = { x = 0 y = 0 }
+			size = { width = 360 height = 504 }
+			Orientation = center
+			Origo = center
+			background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+
+			instantTextBoxType = {
+				name = "menu_title"
+				position = { x = 32 y = 20 }
+				font = "m3_title"
+				text = "M3_MENU_TITLE"
+				maxWidth = 296
+				maxHeight = 32
+			}
+			buttonType = {
+				name = "menu_load_button"
+				position = { x = 32 y = 76 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "MENU_BAR_LOAD_GAME"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_save_button"
+				position = { x = 32 y = 124 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "MENU_BAR_SAVE_GAME"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_gamesettings_button"
+				position = { x = 32 y = 172 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "MENU_BAR_GAME_OPTIONS"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_playthrough_stats_button"
+				position = { x = 32 y = 220 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "M3_PLAYTHROUGH_STATS"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_resign_button"
+				position = { x = 32 y = 268 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "MENU_BAR_GAME_RESIGN"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_quit_button"
+				position = { x = 32 y = 316 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_tonal"
+				buttonText = "MENU_BAR_QUIT"
+				buttonFont = "m3_label"
+				clicksound = click_default
+			}
+			buttonType = {
+				name = "menu_close_button"
+				position = { x = 32 y = 420 }
+				size = { width = 296 height = 40 }
+				quadTextureSprite = "GFX_m3_button_primary"
+				buttonText = "CLOSE"
+				buttonFont = "m3_label_on_primary"
+				clicksound = click_default
+			}
+		}
+	}
+}

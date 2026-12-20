@@ -1,0 +1,6 @@
+[toolchain]
+# Pinned so `clippy` (and CI, which uses `-D warnings`) gives the same answer
+# for everyone. Bump it on purpose: fix the new warnings in the same commit.
+channel = "1.100.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

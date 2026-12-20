@@ -1,0 +1,61 @@
+# Doctrines (Material 3). Element names are the ones src/gpu/doctrine_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "country_doctrine_view"
+		position = { x = -1160 y = 60 }
+		show_position = { x = -1120 y = 60 }
+		Orientation = upper_right
+		size = { width = 1120 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "country_doctrine_view_title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_DOCTRINE_TITLE" maxWidth = 1010 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -48 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		gridboxtype = { name = "folders_grid" position = { x = 24 y = 56 } size = { width = 1024 height = 62 } slotsize = { width = 1024 height = 62 } max_slots_horizontal = 1 }
+		containerWindowType = {
+			name = "doctrine_folder_view"
+			position = { x = 0 y = 130 }
+			size = { width = 1120 height = -12 }
+			containerWindowType = {
+			name = "no_grand_doctrine_info"
+			position = { x = 300 y = 20 }
+			size = { width = 500 height = 60 }
+			instantTextBoxType = { name = "no_doctrine_text" position = { x = 0 y = 10 } font = "m3_label_variant" text = "M3_DOCTRINE_NONE" maxWidth = 500 maxHeight = 22 format = center }
+		}
+			containerWindowType = {
+			name = "grand_doctrine"
+			position = { x = 300 y = 10 }
+			size = { width = 520 height = 120 }
+			buttonType = { name = "grand_doctrine_button" position = { x = 0 y = 0 } size = { width = 520 height = 110 } quadTextureSprite = "GFX_m3_button_tonal" buttonFont = "m3_label" clicksound = click_default }
+			iconType = { name = "grand_doctrine_icon" position = { x = 16 y = 16 } spriteType = "GFX_m3_icon_shield" }
+			instantTextBoxType = { name = "grand_doctrine_name" position = { x = 100 y = 12 } font = "m3_title_primary" text = "" maxWidth = 400 maxHeight = 28 format = left }
+			containerWindowType = {
+			name = "bonus_container"
+			position = { x = 100 y = 46 }
+			size = { width = 400 height = 60 }
+			instantTextBoxType = { name = "bonus_text" position = { x = 0 y = 0 } font = "m3_label_variant" text = "" maxWidth = 400 maxHeight = 60 format = left }
+		}
+		}
+		}
+	}
+
+	containerWindowType = {
+		name = "doctrine_folder_tab"
+		position = { x = 0 y = 0 }
+		size = { width = 250 height = 60 }
+		clipping = no
+		buttonType = { name = "folder_button" position = { x = 8 y = 0 } spriteType = "GFX_landdoctrine_tab_large" clicksound = click_default }
+		instantTextBoxType = { name = "folder_name" position = { x = 66 y = 18 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "doctrine_list_item"
+		position = { x = 0 y = 0 }
+		size = { width = 250 height = 75 }
+		clipping = no
+		buttonType = { name = "select_button" position = { x = 0 y = 0 } size = { width = 246 height = 71 } quadTextureSprite = "GFX_m3_button_tonal" buttonFont = "m3_label" clicksound = click_default }
+		iconType = { name = "selected_frame" position = { x = 0 y = 68 } size = { width = 246 height = 4 } quadTextureSprite = "GFX_m3_progress_fill" }
+		iconType = { name = "doctrine_icon" position = { x = 10 y = 4 } spriteType = "GFX_m3_icon_shield" }
+		instantTextBoxType = { name = "doctrine_name" position = { x = 72 y = 8 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "xp_cost_text" position = { x = 72 y = 40 } font = "m3_label_variant" text = "" maxWidth = 170 maxHeight = 22 format = left }
+	}
+}

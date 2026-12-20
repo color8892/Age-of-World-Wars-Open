@@ -1,0 +1,68 @@
+# Events and news (Material 3). Element names are the ones src/gpu/event_ui.rs fills; the code
+# resizes the middle section to the text and moves the bottom one below it.
+guiTypes = {
+	containerWindowType = {
+		name = "EventWindow"
+		position = { x = 0 y = 0 }
+		size = { width = 581 height = 440 }
+		Orientation = center
+		Origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		containerWindowType = {
+			name = "top_Window"
+			position = { x = 0 y = 0 }
+			size = { width = 581 height = 70 }
+			instantTextBoxType = { name = "Title" position = { x = 24 y = 20 } font = "m3_title_primary" text = "" maxWidth = 530 maxHeight = 32 format = left }
+		}
+		containerWindowType = {
+			name = "midsection"
+			position = { x = 0 y = 70 }
+			size = { width = 580 height = 120 }
+			instantTextBoxType = { name = "Description" position = { x = 28 y = 0 } font = "m3_label" text = "" maxWidth = 525 maxHeight = 400 format = left }
+		}
+		containerWindowType = {
+			name = "bottom_Window"
+			position = { x = 0 y = 190 }
+			size = { width = 581 height = 240 }
+			iconType = { name = "event_picture" position = { x = 16 y = 8 } spriteType = "GFX_m3_icon_flag" }
+			gridboxtype = { name = "options_grid" position = { x = 240 y = 8 } size = { width = 320 height = 47 } slotsize = { width = 320 height = 47 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "EventWindow_News"
+		position = { x = 0 y = 0 }
+		size = { width = 581 height = 440 }
+		Orientation = center
+		Origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		containerWindowType = {
+			name = "top_Window"
+			position = { x = 0 y = 0 }
+			size = { width = 581 height = 70 }
+			instantTextBoxType = { name = "Title" position = { x = 24 y = 20 } font = "m3_title_primary" text = "" maxWidth = 530 maxHeight = 32 format = left }
+		}
+		containerWindowType = {
+			name = "midsection"
+			position = { x = 0 y = 70 }
+			size = { width = 580 height = 120 }
+			instantTextBoxType = { name = "Description" position = { x = 28 y = 0 } font = "m3_label" text = "" maxWidth = 525 maxHeight = 400 format = left }
+		}
+		containerWindowType = {
+			name = "bottom_Window"
+			position = { x = 0 y = 190 }
+			size = { width = 581 height = 240 }
+			iconType = { name = "event_picture" position = { x = 16 y = 8 } spriteType = "GFX_m3_icon_flag" }
+			gridboxtype = { name = "options_grid" position = { x = 240 y = 8 } size = { width = 320 height = 47 } slotsize = { width = 320 height = 47 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "event_option_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 320 height = 47 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_button_tonal" }
+		instantTextBoxType = { name = "Name" position = { x = 12 y = 12 } font = "m3_label" text = "" maxWidth = 296 maxHeight = 30 format = left }
+	}
+}

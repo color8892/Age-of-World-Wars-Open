@@ -1,0 +1,440 @@
+{
+  "packs": {
+    "007e1d32d61e4b0d3ef5b38907b17f6314f34d18959bc2b2ec5648d3c969b783": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "dcf10a943d946bd5",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "0f5b0ac2c6685eda2821bb2c25c49a74d542a548ff14555a1bae9dd9a4b4ff0c": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "1c0426fb423e7879",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "250ae0b49ae823daed322591987ee2def5d3499dff493e6f4791a21937474337": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "cfe909503d164bef",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "301bccc8136be9799bce60f13489019848f682d64424854ac8f35226372af6a7": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "c9363e764f9c3538",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "324c39dccaaee314fdb838284fe99a36cc83d51130e7fcbe2e7b6f06c5ab01bf": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "17f9300e9e820da6",
+          "files_parsed": 1646,
+          "pack_files": 2123,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "3307685b43744f89c5d48d99aae97c80e8b1d65495c0c54f8acf478a4b9bc9b0": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "61827cfd3adfa0b9",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "3d4398b5bc3f8ba8be3ed12745f3b5a93aa119b2abe999d1e19576407a843349": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "1c0426fb423e7879",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "4014684dfd3efa2507a6f2ef5a81a6a2c4d42ab65cda9c0a2c3ce8c8a1d6ff29": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "c34b0bcc287c6ad2",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "414e88b1eb1b73aa46a977557bb2662308fea1e07cd51e2c670acb9432e869c5": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "353a6c4ae2ce82a4",
+          "files_parsed": 1654,
+          "pack_files": 2135,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "429827c53409ce5c0950863743f3a9365904f5355c618e34561fd5aaa858cc83": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "95d66377f4c7133c",
+          "files_parsed": 1690,
+          "pack_files": 2173,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "55b5003d93b36aea172a246f1e24490a88b0e585041afd0dea8957e383a8932f": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "1d6f428a7c834cbb",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "5b78dc6a8f07fa67317a9710f002e1eeb23a848ca5e03b9bcf1819fa0e55ba55": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "722d27c2e3058fe0",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "5ec1eead5254c85404504ad3d1ab98f613b235ad6614c82ecd5cdee6045d67a1": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "596362ed8d20deba",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "67ca3a05d34e24b7d3a4080c7669b426bab4573707af0617939738af7ec07c2b": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "df14ea244a0310f5",
+          "files_parsed": 1634,
+          "pack_files": 2115,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "71ee1cd30c65f519ef9940bb49eb8887b5e2e8880cb9da4507974d2999c91782": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "df14ea244a0310f5",
+          "files_parsed": 1634,
+          "pack_files": 2115,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "89311bfa59f305ab13e19dd112bc0182a38faeff7da2fbaa2cd5dd2e62515387": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "95d66377f4c7133c",
+          "files_parsed": 1690,
+          "pack_files": 2173,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "9cc07d2ec86da92209098f991a0777f192238345c8edc7d1be2333a52c6a4289": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "83c9d2e8e56c2ad4",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "9ec083709ffcd43073e3ff6062adf0dc954a59a4a5c330adc9ab6f01c972e23f": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "69e92109bd911092",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "a6cd54da19e7d71ac1dd0a57600c1606c55cf7e66a554bfc470ea0ba5086cbf2": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "6b4bae59762beaaf",
+          "files_parsed": 1692,
+          "pack_files": 2175,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "a83692c92b3248b62fa4d5e68b244f2e6919c22e1e2c1c96632d3bdb9a8a0267": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "65489bf9e69a74dc",
+          "files_parsed": 1630,
+          "pack_files": 2104,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "ae786efa958a78190804c561e9021d0c8c1488035b0133d3df3416e0767304c7": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "6be25a9f1a5552cd",
+          "files_parsed": 1641,
+          "pack_files": 2122,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "bc85192d3c4b50322e2fab8999420e833f1e2d1629ace370225da934eb77d6be": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "1c0426fb423e7879",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "c63993c83c5fdcab0cbf1356ba1c0ca04fe52586654e448442fec9e0e1ebd0a9": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "596362ed8d20deba",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "cfe201fceead165aaf996d7121ee46e953a78e63fdb676698def39abbefb3173": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "43d3c202118ec478",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "d067779cc0eac00be2ffae91d11a495195218bf4c26a240d97c4af7200f0c0dd": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "9af4a66422538c54",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "d8fcb63a86161da2483b97d7e2f98a03ef8b4c89103a5bad2a79e060829a6128": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "7bd9a2a1272bc295",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "df5ffc2812e63a1a2d4716e112de8a40a26d2cd92f8e197016fcce4f16e81959": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "6b4bae59762beaaf",
+          "files_parsed": 1692,
+          "pack_files": 2175,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "ea25ecab25e1ebec5e70c2cbbc20b61da1226d25fe47451b6f9acbea5bdac312": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "a47e7d2fca4b351c",
+          "files_parsed": 1686,
+          "pack_files": 2169,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    },
+    "f15cfdef665e215a64dacfd032d1f4b5df34ab649776a794efb99f6d90f37413": {
+      "bench": {
+        "days=30,war=dynamic": {
+          "checksum": "1c0426fb423e7879",
+          "files_parsed": 1646,
+          "pack_files": 2124,
+          "pack_name": "open_map_1936",
+          "parser_warnings": 0,
+          "threads": [
+            1,
+            8
+          ]
+        }
+      }
+    }
+  },
+  "schema": 1
+}

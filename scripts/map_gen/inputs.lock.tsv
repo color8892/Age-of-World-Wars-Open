@@ -1,0 +1,52 @@
+# inputs.lock.tsv - the raw inputs of the independent map pipeline (scripts/map_gen/run_own_pipeline.py), pinned by size and sha256.
+# Check without network: python -I -B scripts/map_gen/fetch_inputs.py verify. Natural Earth and ETOPO come back with `download`;
+# the OpenHistoricalMap and Wikidata rows can only be re-created as a NEW snapshot (`refresh-ohm`, `refresh-wikidata`), which rewrites them.
+# Columns (tab separated, LF, header row below): id; path relative to target/map-data (forward slashes), or repo:<path> relative to the
+# repository root (a committed text file, measured with LF line ends); bytes; sha256; source_url; license; retrieved (UTC date of the
+# download, or of the Overpass snapshot); used_by (pipeline scripts that read it); note (UNPINNED: a live service, the sha256 is the only pin).
+# license: PUBLIC-DOMAIN; CC0-1.0; CC0-1.0+CC-BY-4.0 for the OpenHistoricalMap border extracts, where fetch_ohm_1936.py screens every
+# relation by its own license tag (docs/design-commercial-independence.md, map data sources).
+#
+# Natural Earth: tag v5.1.2 is commit f1890d9f152c896d250a77557a5751a93d494776, the latest tag of nvkelso/natural-earth-vector (2026-12-10).
+# The git blob SHA-1 and size of each local file equal the blob at v5.1.2 and at master (commit ca96624a56bd078437bca8184e78163e5039ad19,
+# 2022-06-02), compared with the GitHub contents API on 2026-12-10 without downloading. The sha256 below was computed from the files on
+# disk and equals the older natural-earth/SHA256SUMS written at download time. The `retrieved` dates are the file times.
+# ETOPO 2022 v1, 60 arc-second surface: DOI 10.25921/fd45-gt74; NOAA's metadata record states "SPDX License: Creative Commons Zero v1.0
+# Universal (CC0-1.0)" (read 2026-12-10). The server answered Content-Length 465969062 and Last-Modified 2022-10-04, equal to the local size.
+# The URL is versioned by its file name but is NOAA's, not content-addressed: the sha256 decides.
+# OpenHistoricalMap (CC0 by default, some relations CC BY 4.0): live Overpass answers, UNPINNED. The tags, body and way-licence answers are the
+# snapshot of 2026-12-04T22:22:58Z; open_1936_geom.json was fetched again on 2026-12-10 (snapshot 12:22:36Z) after the CC BY 4.0 policy
+# change, so this set mixes two database epochs (the geometry query is keyed by relation id). ohm-1936-railways.geojson comes from a tag
+# list of 2026-12-05T00:03:23Z and a one-off script that was not kept; fetch_ohm_railways.py documents its schema and selection
+# (--check-existing validates the file) but cannot reproduce its bytes. Nothing re-creates these five files byte for byte: archive them
+# if an exact rebuild matters.
+# Wikidata (CC0): the committed snapshot of the SPARQL answers fetched on 2026-12-10, from the live query service, UNPINNED.
+#
+# derived in place (written by the pipeline, never inputs): ohm-1936/ohm-1936-admin2.geojson (only on request now), ohm-1936/SOURCE.txt and
+# ohm-1936/SHA256SUMS (no longer written; this lock replaces them), cities-1936/cities_1936.csv and cities-1936/report.txt.
+# present but read by no stage: natural-earth/ne_10m_coastline.geojson, natural-earth/LICENSE.md, natural-earth/SOURCE.txt,
+# natural-earth/SHA256SUMS, etopo2022/SOURCE.txt, etopo2022/SHA256SUMS, ohm-1936/cc0_1936_geom.json (an orphan),
+# ohm-1936/railways_all_tags.json (the tag-list cache of fetch_ohm_railways.py, read by it only), wikidata-cities/chunk-*.json
+# (replaced by the snapshot), koppen-geiger/Beck_KG_V1_present_0p083.tif and legend.txt (extracted from the zip by hand, read through the zip instead).
+id	path	bytes	sha256	source_url	license	retrieved	used_by	note
+ne-admin0	natural-earth/ne_10m_admin_0_countries.geojson	13287234	239eec57ac17f100a11e2536cffc56752c318b50ae765b0918ff7aab4ce8f255	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_0_countries.geojson	PUBLIC-DOMAIN	2026-12-03	global_stage1.py, global_stage2.py, fetch_cities_1936.py	pinned: tag v5.1.2
+ne-admin1	natural-earth/ne_10m_admin_1_states_provinces.geojson	40726851	22d0e3ad85eb3e27f17cabf8ba2d50e554fbc27a87796ff891d958185da62fb5	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_admin_1_states_provinces.geojson	PUBLIC-DOMAIN	2026-12-03	global_stage2.py, build_own_states.py	pinned: tag v5.1.2
+ne-lakes	natural-earth/ne_10m_lakes.geojson	5043554	2d036f53dedec578001c5c30c2959ee7d4eebc1306900fa4367c49929ec8f2d9	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_lakes.geojson	PUBLIC-DOMAIN	2026-12-03	global_stage1.py	pinned: tag v5.1.2
+ne-land	natural-earth/ne_10m_land.geojson	10157965	1ac90796408bc6ad6911d69448485d3c4dbf2190370080368a09976e1c9f7416	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_land.geojson	PUBLIC-DOMAIN	2026-12-03	global_stage1.py	pinned: tag v5.1.2
+ne-places	natural-earth/ne_10m_populated_places.geojson	19359003	9b8e3de09048ef00dfc70357dbb9fa324493f214b5e0ae4daf1aa79a8d10116b	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_populated_places.geojson	PUBLIC-DOMAIN	2026-12-03	global_stage2.py, build_own_states.py, build_open_railways.py, fetch_cities_1936.py	pinned: tag v5.1.2
+ne-railroads	natural-earth/ne_10m_railroads.geojson	39598080	a0962d7866060ae3e24df255f6d662389ac9ba7e0df40cf329c2281190b861e6	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_railroads.geojson	PUBLIC-DOMAIN	2026-12-05	build_open_railways.py	pinned: tag v5.1.2
+ne-railroads-na	natural-earth/ne_10m_railroads_north_america.geojson	1823478	715e11a0ed89a65a09ff979449bcf8dd7523f62869561b0fd1a43c9061417910	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_railroads_north_america.geojson	PUBLIC-DOMAIN	2026-12-05	build_open_railways.py	pinned: tag v5.1.2
+ne-rivers	natural-earth/ne_10m_rivers_lake_centerlines.geojson	7307743	bb854a900ecbd3b408df46d5e16e3e0f974ba55993f9d8b5c26e855273c0905a	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_rivers_lake_centerlines.geojson	PUBLIC-DOMAIN	2026-12-03	build_rivers.py, terrain_classifier.py	pinned: tag v5.1.2
+ne-urban	natural-earth/ne_10m_urban_areas.geojson	27943663	5136ffd816a9b28c0f295e6797b4c03eaa421be80d78b90f542db4a932dd4497	https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_10m_urban_areas.geojson	PUBLIC-DOMAIN	2026-12-04	terrain_classifier.py	pinned: tag v5.1.2
+etopo-60s	etopo2022/ETOPO_2022_v1_60s_N90W180_surface.tif	465969062	9d27d4b8ea8e76977e2988bca667d7c8fa68b927355feffcddd6b4875a7fd08e	https://www.ngdc.noaa.gov/mgg/global/relief/ETOPO2022/data/60s/60s_surface_elev_gtif/ETOPO_2022_v1_60s_N90W180_surface.tif	CC0-1.0	2026-12-04	terrain_classifier.py, build_adjacencies.py (build_render_textures.py outside run_own_pipeline.py)	pinned by file name (v1); DOI 10.25921/fd45-gt74
+koppen-kg	koppen-geiger/Beck_KG_V1.zip	70961149	a33f861200e32e80d5615bba1350ceeb8b0f5e6a6ffdc18b2d1715a3293d7b4b	https://figshare.com/ndownloader/files/12407516	CC-BY-4.0	2026-12-11	terrain_classifier.py	Beck et al. 2018, Scientific Data 5:180214, present-day 0.083 degree class map (member Beck_KG_V1_present_0p083.tif); downloaded by hand in a browser (the host refuses scripted downloads), so `download` does not fetch it; md5 69594689d3cdd8323a0f74ce658125a1
+ohm-admin2-tags	ohm-1936/all_admin2_tags.json	10624499	973aca259f8464f8029f582137e3cd6f5ce7fd46af1df0d430f27d06e558e68c	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-04	fetch_ohm_1936.py	UNPINNED live Overpass query (fetch_ohm_1936.py)
+ohm-admin2-body	ohm-1936/active_1936_body.json	2033116	c148b3a50bb526efc6890632990e0f89da969dea64b1ebd7617c9aa5b47000ff	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-04	fetch_ohm_1936.py	UNPINNED live Overpass query (fetch_ohm_1936.py)
+ohm-admin2-way-licenses	ohm-1936/active_1936_way_licenses.json	218898	acfb88b085da6d9eaad5c2c2a6184e44585e8eab0d2830da29538f87f32e4eba	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-04	fetch_ohm_1936.py	UNPINNED live Overpass query (fetch_ohm_1936.py)
+ohm-admin2-geom	ohm-1936/open_1936_geom.json	166155953	4fa509316526a42182e5fe19530dcec5d3a4c710bf2030422f8f09c45438d871	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-10	fetch_ohm_1936.py	UNPINNED live Overpass query (fetch_ohm_1936.py)
+ohm-units-tags	ohm-1936/units_admin4_tags.json	8269851	23c301709fe31c47d6c93e8b94129ebf7527d74a830a1ee33b3f8f9e49e16f2b	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-11	fetch_ohm_units_1936.py	UNPINNED live Overpass query (admin_level=4, all admin_level=4 relation tags); a new snapshot is taken with refresh-ohm
+ohm-units-body	ohm-1936/units_1936_body.json	4545039	63d14aed2206725dba32129d6ae2a479a5c414d13f3463bc4d3cefc4c6b0c4c4	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-11	fetch_ohm_units_1936.py	UNPINNED live Overpass query (admin_level=4, bodies of the 1936-active ones); a new snapshot is taken with refresh-ohm
+ohm-units-way-licenses	ohm-1936/units_1936_way_licenses.json	1893842	a8eae3676aa9d56538e66d8f7e10fe001e77554a08d039870114ef656603cf56	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-11	fetch_ohm_units_1936.py	UNPINNED live Overpass query (admin_level=4, way licences); a new snapshot is taken with refresh-ohm
+ohm-units-geom	ohm-1936/units_1936_geom.json	269786413	4d83c6f081b30a877507761d486fbdadf4f0a08ff9fe971d12fd85864e73cf25	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0+CC-BY-4.0	2026-12-11	fetch_ohm_units_1936.py	UNPINNED live Overpass query (admin_level=4, geometry of the open-licence ones); a new snapshot is taken with refresh-ohm
+ohm-railways	ohm-1936/ohm-1936-railways.geojson	95709660	1a9b9773dd1728691c25aa68868bd5d45d2fb8d0cbc1305ab79f5e2925db4d9e	https://overpass-api.openhistoricalmap.org/api/interpreter	CC0-1.0	2026-12-05	build_open_railways.py	UNPINNED live Overpass; one-off producer, see fetch_ohm_railways.py
+wikidata-cities	repo:scripts/map_gen/data/wikidata_cities_1936.tsv	1471351	e34f57ae86e174beb6e5c58d7c518273b194f7dae1c56f926b33a86996838a69	https://query.wikidata.org/sparql	CC0-1.0	2026-12-10	fetch_cities_1936.py	UNPINNED live SPARQL; the snapshot is committed

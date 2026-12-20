@@ -1,0 +1,21 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-economy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Pure deterministic economy rules (resource market matching) independent of World and application code"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-logistics = { path = "../logistics" }
+aoww-save = { path = "../save" }
+aoww-types = { path = "../types" }
+serde = { workspace = true }
+
+[features]
+# Record save-layout extensions for Core's schema tests.
+layout-proofs = ["aoww-save/layout-proofs"]

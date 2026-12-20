@@ -1,0 +1,16 @@
+# The division designer frame (Material 3). src/gpu/division_designer_ui.rs draws the content.
+guiTypes = {
+	containerWindowType = {
+		name = "countrydivisiondesignerview"
+		position = { x = 0 y = 0 }
+		size = { width = 1200 height = 720 }
+		Orientation = center
+		Origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "x" buttonFont = "m3_label" shortcut = "ESCAPE" clicksound = click_close }
+		instantTextBoxType = { name = "division_title" position = { x = 400 y = 14 } font = "m3_title" text = "" maxWidth = 400 maxHeight = 32 format = center }
+		buttonType = { name = "reset_button" position = { x = 24 y = 664 } size = { width = 130 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_DESIGNER_RESET" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "duplicate_button" position = { x = 162 y = 664 } size = { width = 130 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_DESIGNER_DUPLICATE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "save_button" position = { x = 480 y = 664 } size = { width = 240 height = 36 } quadTextureSprite = "GFX_m3_button_primary" buttonFont = "m3_label_on_primary" clicksound = click_default }
+	}
+}

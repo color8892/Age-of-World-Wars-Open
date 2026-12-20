@@ -1,0 +1,5 @@
+name = minimal_own
+pack_format = 1
+start_date = 1936.1.1
+languages = { english simp_chinese }
+source = own

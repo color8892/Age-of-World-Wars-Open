@@ -1,0 +1,6 @@
+# Own 1936 owner corrections applied after the OpenHistoricalMap polygons and the country table.
+# A province whose centre lies in the box and whose current owner is in `from` takes `tag`.
+# Facts only (treaty/administrative geography); boxes are our own, in degrees.
+name,tag,lon_min,lon_max,lat_min,lat_max,from,note
+Kwantung Leased Territory,JAP,121.0,122.3,38.7,39.5,MAN|CHI|JAP,Leased from China 1905 (Treaty of Portsmouth); southern tip of Liaodong
+Macau,POR,113.4,113.7,22.0,22.3,CHI|MAC,Portuguese colony since 1887

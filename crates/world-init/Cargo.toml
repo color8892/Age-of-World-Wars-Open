@@ -1,0 +1,22 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-world-init"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Initial state construction from shared world and scenario data"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-intel = { path = "../intel" }
+aoww-logistics = { path = "../logistics" }
+aoww-tactics = { path = "../tactics" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }

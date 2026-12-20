@@ -1,0 +1,67 @@
+# The top bar (Material 3): resources on the left, navigation tabs on the right. Value boxes are named as src/gpu/mod.rs topbar_values fills them.
+guiTypes = {
+	containerWindowType = {
+		name = "topbar"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 48 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_bar" }
+
+		buttonType = { name = "player_flag" position = { x = 16 y = 6 } size = { width = 40 height = 36 } quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+
+		iconType = { name = "pol_power_icon" position = { x = 66 y = 12 } spriteType = "GFX_m3_icon_account_balance" }
+		instantTextBoxType = { name = "pol_power" position = { x = 94 y = 14 } font = "m3_label" text = "" maxWidth = 72 maxHeight = 20 }
+
+		iconType = { name = "manpower_icon" position = { x = 158 y = 12 } spriteType = "GFX_m3_icon_groups" }
+		instantTextBoxType = { name = "manpower" position = { x = 186 y = 14 } font = "m3_label" text = "" maxWidth = 72 maxHeight = 20 }
+
+		iconType = { name = "industrial_capacity_icon" position = { x = 250 y = 12 } spriteType = "GFX_m3_icon_factory" }
+		instantTextBoxType = { name = "industrial_capacity" position = { x = 278 y = 14 } font = "m3_label" text = "" maxWidth = 104 maxHeight = 20 }
+
+		iconType = { name = "stability_icon" position = { x = 376 y = 12 } spriteType = "GFX_m3_icon_monitoring" }
+		instantTextBoxType = { name = "stability" position = { x = 404 y = 14 } font = "m3_label" text = "" maxWidth = 56 maxHeight = 20 }
+
+		iconType = { name = "war_support_icon" position = { x = 454 y = 12 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "war_support" position = { x = 482 y = 14 } font = "m3_label" text = "" maxWidth = 56 maxHeight = 20 }
+
+		# Navigation tabs: one per management drawer (src/gpu/bottom_nav.rs lights the open one).
+		buttonType = { name = "technology_button" position = { x = -616 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "technology_button_indicator" position = { x = -610 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "technology_button_icon" position = { x = -590 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "technology_button_label" position = { x = -616 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_RESEARCH" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "production_button" position = { x = -540 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "production_button_indicator" position = { x = -534 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "production_button_icon" position = { x = -514 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_factory" }
+		instantTextBoxType = { name = "production_button_label" position = { x = -540 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_PRODUCTION" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "construction_button" position = { x = -464 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "construction_button_indicator" position = { x = -458 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "construction_button_icon" position = { x = -438 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_construction" }
+		instantTextBoxType = { name = "construction_button_label" position = { x = -464 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_CONSTRUCTION" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "diplomacy_button" position = { x = -388 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "diplomacy_button_indicator" position = { x = -382 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "diplomacy_button_icon" position = { x = -362 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_handshake" }
+		instantTextBoxType = { name = "diplomacy_button_label" position = { x = -388 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_DIPLOMACY" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "army_button" position = { x = -312 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "army_button_indicator" position = { x = -306 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "army_button_icon" position = { x = -286 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_shield" }
+		instantTextBoxType = { name = "army_button_label" position = { x = -312 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_ARMY" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "navy_button" position = { x = -236 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "navy_button_indicator" position = { x = -230 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "navy_button_icon" position = { x = -210 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_directions_boat" }
+		instantTextBoxType = { name = "navy_button_label" position = { x = -236 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_NAVY" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "air_button" position = { x = -160 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "air_button_indicator" position = { x = -154 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "air_button_icon" position = { x = -134 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_flight" }
+		instantTextBoxType = { name = "air_button_label" position = { x = -160 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_AIR" format = center maxWidth = 76 maxHeight = 18 }
+
+		buttonType = { name = "politics_button" position = { x = -84 y = 2 } size = { width = 76 height = 44 } Orientation = upper_right quadTextureSprite = "GFX_m3_nav_item" clicksound = click_default }
+		iconType = { name = "politics_button_indicator" position = { x = -78 y = 0 } Orientation = upper_right spriteType = "GFX_m3_nav_indicator" }
+		iconType = { name = "politics_button_icon" position = { x = -58 y = 4 } Orientation = upper_right spriteType = "GFX_m3_icon_account_balance" }
+		instantTextBoxType = { name = "politics_button_label" position = { x = -84 y = 28 } Orientation = upper_right font = "m3_label" text = "M3_NAV_POLITICS" format = center maxWidth = 76 maxHeight = 18 }
+	}
+}

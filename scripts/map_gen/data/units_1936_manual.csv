@@ -1,0 +1,103 @@
+# Own 1936 first-level units for places OpenHistoricalMap has no unit for (China, Yugoslavia, French Indochina).
+# A land province with no OpenHistoricalMap unit whose present-day country is `a3`, whose present-day unit is `unit`
+# (`*` = any) and whose centre lies in the box (blank = anywhere) takes `unit_1936`; the first matching row wins.
+# Facts only (the administrative geography of 1 January 1936: Yugoslav banovinas, Indochinese lands, Chinese provinces
+# and the special regions); boxes are our own, in degrees. Names that need a Chinese form are rows of names_1936.csv.
+a3,unit,lon_min,lon_max,lat_min,lat_max,unit_1936,note
+CHN,Chongqing,,,,,Sichuan,Chongqing was part of Sichuan until 1997
+CHN,Hainan,,,,,Guangdong,Hainan was part of Guangdong until 1988
+CHN,Beijing,,,,,Hebei,Peiping was a special city inside Hebei
+CHN,Tianjin,,,,,Hebei,Tientsin was a special city inside Hebei
+CHN,Sichuan,97,102.2,27,34.6,Xikang,Xikang special region (Garze, Ya'an)
+CHN,Hebei,116.6,121,40.3,43,Rehe,Jehol (Chengde)
+CHN,Liaoning,,,,,Fengtian,Manchukuo's Fengtian province
+CHN,Inner Mongol,70,106.5,35,48,Ningxia,Alxa
+CHN,Inner Mongol,106.5,113.2,35,48,Suiyuan,Suiyuan province
+CHN,Inner Mongol,113.2,118.2,35,48,Chahar,Chahar province
+CHN,Inner Mongol,118.2,130,35,48,Rehe,Jehol (Chifeng)
+SVN,*,,,,,Drava Banovina,Drava Banovina
+HRV,Varaždinska,,,,,Sava Banovina,
+HRV,Zagrebacka,,,,,Sava Banovina,
+HRV,Bjelovarsko-bilogorska,,,,,Sava Banovina,
+HRV,Viroviticko-Podravska,,,,,Sava Banovina,
+HRV,Osjecko-Baranjska,,,,,Sava Banovina,
+HRV,Sisacko-Moslavacka,,,,,Sava Banovina,
+HRV,Karlovacka,,,,,Sava Banovina,
+HRV,Brodsko-Posavska,,,,,Sava Banovina,
+HRV,Vukovarsko-Srijemska,,,,,Danube Banovina,Syrmia
+HRV,*,,,,,Littoral Banovina,Dalmatia; Lika; the Croatian coast
+BIH,Banja Luka,,,,,Vrbas Banovina,
+BIH,Una-Sana,,,,,Vrbas Banovina,
+BIH,West Bosnia,,,,,Vrbas Banovina,
+BIH,Central Bosnia,,,,,Vrbas Banovina,
+BIH,Herzegovina-Neretva,,,,,Littoral Banovina,
+BIH,Trebinje,,,,,Zeta Banovina,
+BIH,Foča,,,,,Zeta Banovina,
+BIH,*,,,,,Drina Banovina,
+SRB,Severno-Backi,,,,,Danube Banovina,
+SRB,Zapadno-Backi,,,,,Danube Banovina,
+SRB,Južno-Backi,,,,,Danube Banovina,
+SRB,Severno-Banatski,,,,,Danube Banovina,
+SRB,Srednje-Banatski,,,,,Danube Banovina,
+SRB,Južno-Banatski,,,,,Danube Banovina,
+SRB,Sremski,,,,,Danube Banovina,
+SRB,Grad Beograd,,,,,Belgrade,Belgrade with Zemun and Pancevo
+SRB,Macvanski,,,,,Drina Banovina,
+SRB,Kolubarski,,,,,Drina Banovina,
+SRB,Zlatiborski,,,,,Drina Banovina,
+SRB,Moravicki,,,,,Drina Banovina,
+SRB,Raški,,,,,Zeta Banovina,
+SRB,Pcinjski,,,,,Vardar Banovina,
+SRB,*,,,,,Morava Banovina,
+KOS,Dragaš,,,,,Vardar Banovina,
+KOS,*,,,,,Zeta Banovina,
+MNE,*,,,,,Zeta Banovina,
+MKD,*,,,,,Vardar Banovina,
+VNM,*,,,20.1,30,Tonkin,Tonkin (north of Thanh Hoa)
+VNM,*,,107.6,,12,Cochinchina,Cochinchina (the Mekong delta and the south-east)
+VNM,*,,,,,Annam,Annam
+KHM,*,,,,,Cambodia,Protectorate of Cambodia
+LAO,*,,,,,Laos,Protectorate of Laos
+# Soviet Union (1 January 1936: krais and oblasts before the December 1936 reform; the Baltic states keep their present-day counties)
+RUS,Arkhangel'sk,,,,,Northern Krai,Northern Krai
+RUS,Nenets,,,,,Northern Krai,Northern Krai
+RUS,Vologda,,,,,Northern Krai,Northern Krai
+RUS,Yamal-Nenets,,,,,Yamalo-Nenets National Okrug,Yamalo-Nenets National Okrug
+RUS,Tula,,,,,Moscow Oblast,Moscow Oblast
+RUS,Kaluga,,,,,Moscow Oblast,Moscow Oblast
+RUS,Ryazan',,,,,Moscow Oblast,Moscow Oblast
+RUS,Ivanovo,,,,,Ivanovo Industrial Oblast,Ivanovo Industrial Oblast
+RUS,Kostroma,,,,,Ivanovo Industrial Oblast,Ivanovo Industrial Oblast
+RUS,Yaroslavl',,,,,Ivanovo Industrial Oblast,Ivanovo Industrial Oblast
+RUS,Nizhegorod,,,,,Gorky Krai,Gorky Krai
+RUS,Mariy-El,,,,,Mari Autonomous Oblast,Mari Autonomous Oblast
+RUS,Kirov,,,,,Kirov Krai,Kirov Krai
+RUS,Penza,,,,,Kuybyshev Oblast,Kuybyshev Oblast
+RUS,Karelia,,,,,Autonomous Karelian Soviet Socialist Republic,Autonomous Karelian Soviet Socialist Republic
+RUS,Crimea,,,,,Crimean ASSR,Crimean ASSR
+RUS,Sevastopol,,,,,Crimean ASSR,Crimean ASSR
+RUS,Kabardin-Balkar,,,,,Kabardino-Balkar Autonomous Oblast,Kabardino-Balkar Autonomous Oblast
+RUS,Altay,,,,,West Siberian Krai,West Siberian Krai
+RUS,Kemerovo,,,,,West Siberian Krai,West Siberian Krai
+RUS,Novosibirsk,,,,,West Siberian Krai,West Siberian Krai
+RUS,Tomsk,,,,,West Siberian Krai,West Siberian Krai
+RUS,Irkutsk,,,,,East Siberian Krai,East Siberian Krai
+RUS,Chita,,,,,East Siberian Krai,East Siberian Krai
+RUS,Amur,,,,,Far Eastern Krai,Far Eastern Krai
+RUS,Sakhalin,,,,50.0,Karafuto Prefecture,southern Sakhalin was Japanese Karafuto
+RUS,Sakhalin,,,,,Far Eastern Krai,Far Eastern Krai
+RUS,Tuva,,,,,Tuvan People's Republic,Tuvan People's Republic
+RUS,Sakha (Yakutia),,,,,Yakut ASSR,Yakut ASSR
+UKR,Chernihiv,,,,,Chernihiv Oblast,Chernihiv Oblast
+UKR,Sumy,,,,,Kharkiv Oblast,Kharkiv Oblast
+UKR,Kirovohrad,,,,,Odesa Oblast,Odesa Oblast
+UKR,Odessa,,,,,Odesa Oblast,Odesa Oblast
+UKR,Chernivtsi,,,,,Chernivtsi Oblast,Chernivtsi Oblast
+BLR,*,,,,,Byelorussian SSR,Byelorussian SSR
+MDA,Camenca,,,,,Moldavian ASSR,Moldavian ASSR
+MDA,*,,,,,Bessarabia,Bessarabia
+KAZ,Mangghystau,,,,,Kazakh ASSR,Kazakh ASSR
+KAZ,Qyzylorda,,,,,Kazakh ASSR,Kazakh ASSR
+KGZ,*,,,,,Kirghiz ASSR,Kirghiz ASSR
+UZB,Karakalpakstan,,,,,Kara-Kalpak ASSR,Kara-Kalpak ASSR
+UZB,*,,,,,Uzbek SSR,Uzbek SSR

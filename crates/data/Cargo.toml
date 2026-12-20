@@ -1,0 +1,18 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-data"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Independent game data parsers and pure data selectors"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-types = { path = "../types" }
+aoww-script = { path = "../script" }
+
+[features]
+real-data-tests = ["aoww-script/real-data-tests"]

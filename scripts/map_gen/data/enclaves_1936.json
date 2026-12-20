@@ -1,0 +1,12 @@
+{
+  "_note": "Territories whose 1936 owner differs from the present-day unit they lie in and that are smaller than a province (own polygons, [lon, lat], rough: about 6 km per pixel). Facts: treaty and administrative geography. Land pixels inside become a province of their own with the given owner tag. Daman, Diu and Karikal are under one pixel and are left out; the Saar was German again in 1935 and needs no entry.",
+  "enclaves": [
+    {"name": "Tangier", "zh": "丹吉尔", "tag": "TNG", "polygon": [[-6.0, 35.8], [-5.72, 35.8], [-5.72, 35.68], [-6.0, 35.7]], "from_a3": ["MAR"]},
+    {"name": "Spanish Morocco", "zh": "西属摩洛哥", "tag": "ESP", "polygon": [[-6.3, 35.25], [-6.0, 34.85], [-5.3, 34.75], [-4.4, 34.55], [-3.5, 34.85], [-2.35, 35.15], [-2.2, 36.05], [-6.3, 36.05]], "from_a3": ["MAR"]},
+    {"name": "Ifni", "zh": "伊夫尼", "tag": "ESP", "polygon": [[-10.25, 29.6], [-9.6, 29.6], [-9.6, 29.3], [-10.25, 29.3]], "from_a3": ["MAR"]},
+    {"name": "Cape Juby", "zh": "朱比角", "tag": "ESP", "polygon": [[-12.95, 28.05], [-11.2, 28.05], [-11.2, 27.67], [-12.95, 27.67]], "from_a3": ["MAR", "ESH"]},
+    {"name": "Goa", "zh": "果阿", "tag": "POR", "polygon": [[73.66, 15.8], [74.05, 15.8], [74.28, 15.62], [74.34, 15.3], [74.3, 14.9], [73.92, 14.9], [73.66, 15.5]], "from_a3": ["IND"]},
+    {"name": "Pondicherry", "zh": "本地治里", "tag": "FRA", "polygon": [[79.74, 11.78], [79.9, 11.78], [79.9, 12.05], [79.74, 12.05]], "from_a3": ["IND"]},
+    {"name": "Panama Canal Zone", "zh": "巴拿马运河区", "tag": "USA", "polygon": [[-79.95, 9.38], [-79.82, 9.4], [-79.46, 8.98], [-79.54, 8.88], [-79.65, 8.92], [-79.9, 9.2]], "from_a3": ["PAN"]}
+  ]
+}

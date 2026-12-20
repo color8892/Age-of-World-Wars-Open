@@ -1,0 +1,25 @@
+# Own land unit definitions. The infantry battalion is the only combat unit.
+sub_units = {
+	infantry = {
+		abbreviation = "INF"
+		sprite = infantry
+		map_icon_category = infantry
+		priority = 600
+		ai_priority = 200
+		active = no
+		type = { infantry }
+		group = infantry
+		categories = { category_front_line category_all_infantry category_army }
+		combat_width = 2
+		# A 1930s rifle battalion held roughly 800 to 900 men.
+		manpower = 850
+		max_strength = 20
+		max_organisation = 50
+		default_morale = 0.3
+		training_time = 70
+		suppression = 1.5
+		weight = 0.5
+		supply_consumption = 0.05
+		need = { infantry_equipment = 90 }
+	}
+}

@@ -1,0 +1,23 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-intel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Deterministic intelligence rules and state (source pools, geographic networks, operation tokens) independent of World and application code"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-data = { path = "../data" }
+aoww-logistics = { path = "../logistics" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+serde = { workspace = true }
+
+[features]
+# Record save-layout extensions for Core's schema tests.
+layout-proofs = ["aoww-save/layout-proofs", "aoww-logistics/layout-proofs"]

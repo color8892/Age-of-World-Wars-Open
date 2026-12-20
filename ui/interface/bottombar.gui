@@ -1,0 +1,25 @@
+# The bottom status bar (Material 3): time controls and the date on the left, help and menu on the right.
+# The main tabs live in topbar.gui. Secondary panels sit beside the date.
+guiTypes = {
+	containerWindowType = {
+		name = "bottombar"
+		position = { x = 0 y = -40 }
+		size = { width = 100% height = 40 }
+		Orientation = lower_left
+		background = { name = "Background" quadTextureSprite = "GFX_m3_bar" }
+
+		buttonType = { name = "button_speeddown" position = { x = 8 y = 4 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "-" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "pause_button_date" position = { x = 52 y = 4 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" clicksound = click_default }
+		iconType = { name = "pause_icon" position = { x = 60 y = 8 } spriteType = "GFX_m3_icon_pause" }
+		buttonType = { name = "button_speedup" position = { x = 96 y = 4 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "DateText" position = { x = 148 y = 10 } font = "m3_label" text = "" format = left maxWidth = 260 maxHeight = 20 }
+
+		buttonType = { name = "decisionview_button" position = { x = 416 y = 4 } size = { width = 104 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_DECISIONS_TITLE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "intel_agency_button" position = { x = 528 y = 4 } size = { width = 112 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_NAV_INTELLIGENCE" buttonFont = "m3_label" clicksound = click_default }
+
+		buttonType = { name = "help_button" position = { x = -104 y = 4 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" clicksound = click_default }
+		iconType = { name = "help_button_icon" position = { x = -96 y = 8 } Orientation = upper_right spriteType = "GFX_m3_icon_help" }
+		buttonType = { name = "menu_button" position = { x = -56 y = 4 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" clicksound = click_default }
+		iconType = { name = "menu_button_icon" position = { x = -48 y = 8 } Orientation = upper_right spriteType = "GFX_m3_icon_more_vert" }
+	}
+}

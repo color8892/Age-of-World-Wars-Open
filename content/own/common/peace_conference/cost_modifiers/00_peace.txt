@@ -1,0 +1,118 @@
+peace_action_modifiers = {
+  generic_is_core = {
+    category = is_core
+    peace_action_type = take_states
+    enable = {
+    FROM.FROM.FROM = { is_core_of = ROOT.FROM }
+    FROM = { pc_is_puppeted = no }
+    }
+    cost_multiplier = 0.3
+  }
+  generic_is_core_of_puppet = {
+    category = is_core
+    peace_action_type = take_states
+    enable = {
+    FROM.FROM.FROM = { is_core_of = ROOT.FROM }
+    ROOT.FROM = { pc_is_puppeted = yes }
+    }
+    cost_multiplier = 0.6
+  }
+  generic_is_not_losers_core = {
+    category = is_core
+    peace_action_type = take_states
+    enable = {
+    FROM.FROM.FROM = { is_core_of = ROOT.FROM }
+    NOT = { FROM.FROM.FROM = { is_core_of = ROOT.FROM.FROM } }
+    }
+    cost_multiplier = 1.1
+  }
+  generic_has_claim = {
+    category = has_claim
+    peace_action_type = take_states
+    enable = {
+    FROM.FROM.FROM = { is_claimed_by = ROOT.FROM }
+    ROOT.FROM = { is_subject = no }
+    }
+    cost_multiplier = 0.75
+  }
+  generic_occupies_state = {
+    category = occupation
+    peace_action_type = { take_states puppet liberate force_government }
+    enable = {
+    FROM.FROM.FROM = { is_controlled_by = ROOT }
+    }
+    cost_multiplier = 0.7
+  }
+  fascism_take_state = {
+    category = ideology
+    peace_action_type = take_states
+    enable = {
+    ROOT = { has_government = fascism }
+    }
+    cost_multiplier = 0.85
+  }
+  fascism_puppet = {
+    category = ideology
+    peace_action_type = puppet
+    enable = {
+    ROOT = { has_government = fascism }
+    }
+    cost_multiplier = 0.85
+  }
+  fascism_liberate = {
+    category = ideology
+    peace_action_type = liberate
+    enable = {
+    ROOT = { has_government = fascism }
+    }
+    cost_multiplier = 0.8
+  }
+  communism_take_state = {
+    category = ideology
+    peace_action_type = take_states
+    enable = {
+    ROOT = { has_government = communism }
+    }
+    cost_multiplier = 0.85
+  }
+  communism_puppet = {
+    category = ideology
+    peace_action_type = puppet
+    enable = {
+    ROOT = { has_government = communism }
+    }
+    cost_multiplier = 0.85
+  }
+  communism_liberate = {
+    category = ideology
+    peace_action_type = liberate
+    enable = {
+    ROOT = { has_government = communism }
+    }
+    cost_multiplier = 0.8
+  }
+  democracy_take_state = {
+    category = ideology
+    peace_action_type = take_states
+    enable = {
+    ROOT = { has_government = democratic }
+    }
+    cost_multiplier = 0.85
+  }
+  democracy_puppet = {
+    category = ideology
+    peace_action_type = puppet
+    enable = {
+    ROOT = { has_government = democratic }
+    }
+    cost_multiplier = 1.35
+  }
+  democracy_liberate = {
+    category = ideology
+    peace_action_type = liberate
+    enable = {
+    ROOT = { has_government = democratic }
+    }
+    cost_multiplier = 0.8
+  }
+}

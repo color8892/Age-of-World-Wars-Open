@@ -1,0 +1,17 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-air-combat"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Pure air-combat settlement rules"
+
+[features]
+test-support = []
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-types = { path = "../types" }

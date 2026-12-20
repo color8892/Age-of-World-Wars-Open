@@ -1,0 +1,64 @@
+{
+  "_note": "Geography facts for the independent map pipeline (no game data). Points are [lon, lat].",
+  "carve": [
+    {
+      "name": "Bosporus",
+      "rule": "TURKISH_STRAITS",
+      "a": [29.20, 41.40],
+      "b": [28.90, 40.85],
+      "note": "Black Sea to the Sea of Marmara; the 0.7 km narrows are closed by the 6 km pixel"
+    },
+    {
+      "name": "Dardanelles",
+      "rule": "TURKISH_STRAITS",
+      "a": [25.95, 40.05],
+      "b": [27.20, 40.55],
+      "note": "Aegean to the Sea of Marmara"
+    },
+    {
+      "name": "Kerch Strait",
+      "rule": "KERCH_STRAIT",
+      "a": [36.55, 44.85],
+      "b": [36.85, 45.70],
+      "note": "Black Sea to the Sea of Azov"
+    }
+  ],
+  "canals": [
+    {
+      "name": "Suez Canal",
+      "rule": "SUEZ_CANAL",
+      "opened": 1869,
+      "a": [32.30, 31.55],
+      "b": [32.60, 29.80],
+      "note": "Mediterranean to the Gulf of Suez"
+    },
+    {
+      "name": "Panama Canal",
+      "rule": "PANAMA_CANAL",
+      "opened": 1914,
+      "a": [-79.90, 9.65],
+      "b": [-79.50, 8.75],
+      "note": "Caribbean to the Gulf of Panama"
+    },
+    {
+      "name": "Kiel Canal",
+      "rule": "KIEL_CANAL",
+      "opened": 1895,
+      "a": [8.70, 53.95],
+      "b": [10.30, 54.50],
+      "note": "Elbe mouth to Kiel Bay"
+    }
+  ],
+  "keep_links": [
+    {"name": "Johor causeway to Singapore (1924)", "at": [103.77, 1.46], "radius_px": 12},
+    {"name": "Little Belt bridge, Jutland to Funen (1935)", "at": [9.73, 55.50], "radius_px": 12}
+  ],
+  "passes": [
+    {"name": "Khyber Pass", "at": [71.09, 34.09]},
+    {"name": "Bolan Pass", "at": [67.35, 29.85]},
+    {"name": "Nathu La", "at": [88.83, 27.39]},
+    {"name": "Karakoram Pass route", "at": [77.80, 35.52]},
+    {"name": "Shipki La", "at": [78.75, 31.80]},
+    {"name": "Uspallata Pass", "at": [-70.05, -32.83]}
+  ]
+}

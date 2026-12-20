@@ -1,0 +1,246 @@
+# The technology tree (Material 3). src/gpu/research_ui.rs places the technologies itself:
+# with no anchors in a folder it lays the roots out one under another.
+guiTypes = {
+	containerWindowType = {
+		name = "countrytechtreeview"
+		position = { x = -1140 y = 60 }
+		show_position = { x = 0 y = 60 }
+		size = { width = -12 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countrytechtreeview_title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_NAV_RESEARCH" maxWidth = 900 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -48 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		buttonType = { name = "infantry_folder_tab" position = { x = 24 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_0" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "support_folder_tab" position = { x = 154 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_1" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "armour_folder_tab" position = { x = 284 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_2" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "artillery_folder_tab" position = { x = 414 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_3" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "naval_folder_tab" position = { x = 544 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_4" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "air_techs_folder_tab" position = { x = 674 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_5" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "electronics_folder_tab" position = { x = 804 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_6" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "industry_folder_tab" position = { x = 934 y = 60 } size = { width = 124 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TECH_7" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "infantry_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "support_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "armour_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "artillery_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "naval_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "air_techs_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "electronics_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+		containerWindowType = {
+			name = "industry_folder"
+			position = { x = 12 y = 100 }
+			size = { width = -12 height = -12 }
+		}
+	}
+
+	containerWindowType = {
+		name = "techtree_infantry_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_infantry_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_support_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_support_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_armour_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_armour_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_artillery_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_artillery_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_naval_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_naval_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_air_techs_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_air_techs_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_electronics_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_electronics_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_industry_folder_small_item"
+		position = { x = 0 y = 0 }
+		size = { width = 72 height = 72 }
+		clipping = no
+		iconType = { name = "bg" position = { x = 0 y = 0 } spriteType = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 3 y = 3 } spriteType = "GFX_technology_medium" }
+		iconType = { name = "bonus_icon" position = { x = -1 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 20 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "techtree_industry_folder_item"
+		position = { x = -56 y = -7 }
+		size = { width = 183 height = 84 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_technology_unavailable_item_bg" }
+		iconType = { name = "Icon" position = { x = 91 y = 50 } spriteType = "GFX_technology_medium" centerposition = yes }
+		instantTextBoxType = { name = "Name" position = { x = 6 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 20 format = left }
+		iconType = { name = "bonus_icon" position = { x = 111 y = -22 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "bonus" position = { x = 132 y = -20 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = left }
+	}
+}

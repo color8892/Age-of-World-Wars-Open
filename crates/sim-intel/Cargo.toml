@@ -1,0 +1,33 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-sim-intel"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Intelligence, cryptology, networks, operations, and operative lifecycle simulation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-intel = { path = "../intel" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-operatives = { path = "../operatives" }
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+rayon = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+layout-proofs = ["aoww-save/layout-proofs"]
+test-support = []

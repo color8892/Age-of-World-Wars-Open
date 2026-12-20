@@ -1,0 +1,29 @@
+# Own technologies: the infantry rifle line and one construction technology.
+technologies = {
+	infantry_weapons = {
+		enable_equipments = { infantry_equipment_1 }
+		enable_subunits = { infantry }
+		path = { leads_to_tech = infantry_weapons1 research_cost_coeff = 1 }
+		research_cost = 1.0
+		start_year = 1918
+		folder = { name = infantry_folder position = { x = 0 y = 0 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 1 }
+	}
+	infantry_weapons1 = {
+		enable_equipments = { infantry_equipment_2 }
+		research_cost = 1.5
+		start_year = 1937
+		folder = { name = infantry_folder position = { x = 0 y = 2 } }
+		categories = { infantry_weapons }
+		ai_will_do = { factor = 2 }
+	}
+	construction1 = {
+		construction_speed = 0.1
+		research_cost = 1.0
+		start_year = 1936
+		folder = { name = industry_folder position = { x = 0 y = 0 } }
+		categories = { industry }
+		ai_will_do = { factor = 1 }
+	}
+}

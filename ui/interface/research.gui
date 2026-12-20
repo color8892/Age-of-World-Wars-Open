@@ -1,0 +1,49 @@
+# Research slots (Material 3). Element names are the ones src/gpu/research_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countrytechnologyview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countrytechnologyview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_NAV_RESEARCH" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		buttonType = { name = "research_slots_tab" position = { x = 12 y = 60 } size = { width = 160 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_RESEARCH_SLOTS" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "facilities_tab" position = { x = 180 y = 60 } size = { width = 160 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_RESEARCH_FACILITIES" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "research_slots"
+			position = { x = 0 y = 100 }
+			size = { width = 480 height = -5 }
+			iconType = { name = "speed_icon" position = { x = 16 y = 4 } spriteType = "GFX_m3_icon_science" }
+			instantTextBoxType = { name = "research_speed_value" position = { x = 48 y = 6 } font = "m3_label" text = "" maxWidth = 90 maxHeight = 22 format = left }
+			containerWindowType = {
+			name = "slots_window"
+			position = { x = 0 y = 40 }
+			size = { width = 480 height = -1 }
+			gridboxtype = { name = "research_slots_grid" position = { x = 12 y = 0 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 100 } max_slots_horizontal = 1 }
+		}
+		}
+		containerWindowType = {
+			name = "facilities"
+			position = { x = 0 y = 100 }
+			size = { width = 480 height = -5 }
+		}
+	}
+
+	containerWindowType = {
+		name = "research_slot_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 96 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "empty_research_slot_glow" position = { x = 12 y = 12 } spriteType = "GFX_m3_icon_science" }
+		instantTextBoxType = { name = "title" position = { x = 16 y = 10 } font = "m3_label" text = "" maxWidth = 280 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "year" position = { x = 16 y = 38 } font = "m3_label_variant" text = "" maxWidth = 80 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "eta" position = { x = 104 y = 38 } font = "m3_label_variant" text = "" maxWidth = 120 maxHeight = 22 format = left }
+		iconType = { name = "technology" position = { x = 368 y = 44 } spriteType = "GFX_m3_icon_science" centerposition = yes }
+		iconType = { name = "research_progressbar_frame_icon" position = { x = 200 y = 78 } size = { width = 240 height = 8 } quadTextureSprite = "GFX_m3_progress_track" }
+		iconType = { name = "research_progressbar" position = { x = 200 y = 78 } size = { width = 240 height = 8 } quadTextureSprite = "GFX_m3_progress_fill" }
+	}
+}

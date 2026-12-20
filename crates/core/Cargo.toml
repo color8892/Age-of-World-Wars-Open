@@ -1,0 +1,295 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-core"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Age of World Wars headless data loading, simulation and semantic queries"
+
+[lib]
+test = false
+
+[[test]]
+name = "core_runtime"
+path = "tests/core_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "army_runtime"
+path = "tests/army_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "catalog_runtime"
+path = "tests/catalog_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "country_runtime"
+path = "tests/country_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "industry_runtime"
+path = "tests/industry_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "operations_runtime"
+path = "tests/operations_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "script_runtime"
+path = "tests/script_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "world_runtime"
+path = "tests/world_runtime.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "deployment_contracts"
+path = "tests/deployment_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "inventory_contracts"
+path = "tests/inventory_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "cache_contracts"
+path = "tests/cache_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "data_contracts"
+path = "tests/data_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "public_contracts"
+path = "tests/public_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "diplomacy_contracts"
+path = "tests/diplomacy_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "equipment_contracts"
+path = "tests/equipment_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "sim_contracts"
+path = "tests/sim_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "parallel_paths"
+path = "tests/parallel_paths.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "logistics_contracts"
+path = "tests/logistics_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "content_contracts"
+path = "tests/content_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "relations_contracts"
+path = "tests/relations_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "progression_contracts"
+path = "tests/progression_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "operations_contracts"
+path = "tests/operations_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "industry_contracts"
+path = "tests/industry_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "aviation_contracts"
+path = "tests/aviation_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "agency_contracts"
+path = "tests/agency_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "maritime_contracts"
+path = "tests/maritime_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "statecraft_contracts"
+path = "tests/statecraft_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "airspace_contracts"
+path = "tests/airspace_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "airfleet_contracts"
+path = "tests/airfleet_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "fleet_contracts"
+path = "tests/fleet_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "shipyard_contracts"
+path = "tests/shipyard_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "strike_contracts"
+path = "tests/strike_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "campaign_contracts"
+path = "tests/campaign_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "fronts_contracts"
+path = "tests/fronts_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "readiness_contracts"
+path = "tests/readiness_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "mobilization_contracts"
+path = "tests/mobilization_contracts.rs"
+required-features = ["test-support"]
+
+[[test]]
+name = "modifiers_contracts"
+path = "tests/modifiers_contracts.rs"
+required-features = ["test-support"]
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-sim-personnel = { path = "../sim-personnel" }
+aoww-profile = { path = "../profile" }
+aoww-mount = { path = "../mount" }
+aoww-commands = { path = "../commands" }
+aoww-air-combat = { path = "../air-combat" }
+aoww-air-service = { path = "../air-service" }
+aoww-operatives = { path = "../operatives" }
+aoww-types = { path = "../types" }
+aoww-data = { path = "../data" }
+aoww-economy = { path = "../economy" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-country = { path = "../country" }
+aoww-intel = { path = "../intel" }
+aoww-logistics = { path = "../logistics" }
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-save-io = { path = "../save-io" }
+aoww-script = { path = "../script" }
+aoww-script-ops = { path = "../script-ops" }
+aoww-ai-api = { path = "../ai-api" }
+aoww-sim-ai = { path = "../sim-ai", optional = true }
+aoww-sim-economy = { path = "../sim-economy" }
+aoww-sim-intel = { path = "../sim-intel" }
+aoww-sim-land = { path = "../sim-land" }
+aoww-sim-naval-air = { path = "../sim-naval-air" }
+aoww-sim-politics = { path = "../sim-politics" }
+aoww-navy = { path = "../navy" }
+aoww-tactics = { path = "../tactics" }
+aoww-world = { path = "../world" }
+aoww-world-init = { path = "../world-init" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rayon = { workspace = true }
+postcard = { workspace = true }
+
+
+[features]
+default = ["builtin-ai"]
+builtin-ai = ["dep:aoww-sim-ai"]
+# Reads an original game install (cache copy, native fingerprint). Development only:
+# release builds leave it off and accept own content packs. `real-data-tests` builds
+# read the original install too, without naming this feature (so their resolved
+# feature lists stay what the validation scripts expect).
+original-data = ["aoww-mount/original-data","aoww-navy/original-data","aoww-sim-personnel/original-data"]
+real-data-tests = ["aoww-sim-personnel/original-data", "aoww-mount/real-data-tests", "aoww-data/real-data-tests", "aoww-operatives/real-data-tests", "aoww-air-service/real-data-tests", "aoww-script/real-data-tests", "aoww-navy/real-data-tests", "aoww-tactics/real-data-tests", "aoww-sim-politics/real-data-tests"]
+# App tests and Core integration targets share the same dependency features.
+# Keep this list in sync with dev-dependencies. Normal builds enable neither.
+test-support = [
+    "aoww-script-ops/test-support",
+    "aoww-sim-personnel/test-support",
+    "aoww-mount/test-support",
+    "builtin-ai",
+    "aoww-air-combat/test-support",
+    "aoww-economy/layout-proofs",
+    "aoww-intel/layout-proofs",
+    "aoww-logistics/layout-proofs",
+    "aoww-operatives/test-support",
+    "aoww-save/layout-proofs",
+    "aoww-sim-economy/layout-proofs",
+    "aoww-sim-economy/test-support",
+    "aoww-sim-intel/layout-proofs",
+    "aoww-sim-intel/test-support",
+    "aoww-sim-land/layout-proofs",
+    "aoww-sim-naval-air/layout-proofs",
+    "aoww-sim-naval-air/test-support",
+    "aoww-sim-politics/layout-proofs",
+    "aoww-sim-politics/test-support",
+    "aoww-world/layout-proofs",
+]
+# The ~30 long real-data simulations (hundreds of days, several thread counts): final acceptance only.
+slow-tests = ["real-data-tests"]
+
+[dev-dependencies]
+aoww-script-ops = { path = "../script-ops", features = ["test-support"] }
+aoww-sim-personnel = { path = "../sim-personnel", features = ["test-support"] }
+aoww-mount = { path = "../mount", features = ["test-support"] }
+aoww-sim-ai = { path = "../sim-ai" }
+aoww-save = { path = "../save", features = ["layout-proofs"] }
+aoww-intel = { path = "../intel", features = ["layout-proofs"] }
+aoww-logistics = { path = "../logistics", features = ["layout-proofs"] }
+aoww-economy = { path = "../economy", features = ["layout-proofs"] }
+aoww-air-combat = { path = "../air-combat", features = ["test-support"] }
+aoww-operatives = { path = "../operatives", features = ["test-support"] }
+aoww-world = { path = "../world", features = ["layout-proofs"] }
+aoww-sim-intel = { path = "../sim-intel", features = ["layout-proofs", "test-support"] }
+aoww-sim-economy = { path = "../sim-economy", features = ["layout-proofs", "test-support"] }
+aoww-sim-land = { path = "../sim-land", features = ["layout-proofs"] }
+aoww-sim-politics = { path = "../sim-politics", features = ["layout-proofs", "test-support"] }
+aoww-sim-naval-air = { path = "../sim-naval-air", features = ["layout-proofs", "test-support"] }
+
+# Only the test executables opt into the game's allocator. Keep the
+# allocator and its native build out of normal Core dependency graphs.
+[target.'cfg(windows)'.dev-dependencies]
+mimalloc = { workspace = true }

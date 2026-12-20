@@ -1,0 +1,18 @@
+# Starting estimates by country tag (the engine's own hand-set figures, 1936 start). A content pack replaces this
+# whole file by shipping common/start_tables/*.txt; a tag with no entry, or a field left out, takes the size-based
+# rule of sim/world/start.rs (majors are the seven largest economies, minors scale with their factories).
+#
+# fighters, cas        starting fighters and close-air-support aircraft (only when the data has no air OOB files)
+# fuel_capacity, fuel  fuel stockpile maximum and starting amount
+# ships, submarines, convoys   starting surface ships, submarines and convoys
+# conscription         starting law when the country history names none (idea id)
+# research_slots       starting research slots when the country history writes none
+# light_recon          the history's light reconnaissance designs are replayed at the start
+# grandfather_radio    those designs keep an earlier tank radio without the technology
+GER = { fighters = 800 cas = 400 fuel_capacity = 800000 fuel = 500000 ships = 30 submarines = 30 convoys = 200 research_slots = 4 }
+ENG = { fighters = 700 cas = 300 fuel_capacity = 1000000 fuel = 800000 ships = 150 submarines = 50 convoys = 1000 research_slots = 4 conscription = volunteer_only }
+SOV = { fighters = 900 cas = 400 fuel_capacity = 1000000 fuel = 800000 ships = 30 submarines = 60 convoys = 100 research_slots = 4 }
+USA = { fighters = 600 cas = 300 fuel_capacity = 1500000 fuel = 1500000 ships = 120 submarines = 50 convoys = 400 research_slots = 4 conscription = disarmed_nation light_recon = yes grandfather_radio = yes }
+FRA = { fighters = 500 cas = 200 fuel_capacity = 600000 fuel = 400000 ships = 70 submarines = 40 convoys = 200 research_slots = 4 }
+ITA = { fighters = 400 cas = 200 fuel_capacity = 500000 fuel = 300000 ships = 60 submarines = 50 convoys = 150 research_slots = 4 }
+JAP = { fighters = 400 cas = 200 fuel_capacity = 600000 fuel = 350000 ships = 110 submarines = 60 convoys = 400 research_slots = 4 light_recon = yes }

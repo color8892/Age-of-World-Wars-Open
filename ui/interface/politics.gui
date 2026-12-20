@@ -1,0 +1,98 @@
+# Subject manager and governments in exile (Material 3). Element names are the ones
+# src/gpu/politics_ui.rs fills; rows are cloned per entry and their names get a "_<tag>" suffix.
+guiTypes = {
+	containerWindowType = {
+		name = "manage_subjects_window"
+		position = { x = -356 y = 80 }
+		show_position = { x = -1086 y = 80 }
+		Orientation = upper_right
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 300
+		size = { width = 549 height = 620 }
+		clipping = yes
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "manage_subjects_title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_SUBJECTS_TITLE" maxWidth = 400 maxHeight = 32 }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -48 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "subject_items_window"
+			position = { x = 12 y = 64 }
+			size = { width = 524 height = 540 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+			gridboxtype = {
+				name = "subjects_grid"
+				position = { x = 14 y = 2 }
+				size = { width = 100% height = 100% }
+				slotsize = { width = 494 height = 76 }
+				max_slots_horizontal = 1
+				format = UPPER_LEFT
+			}
+		}
+	}
+
+	# One subject: flag, name, autonomy state and the two step buttons.
+	containerWindowType = {
+		name = "subject_item"
+		position = { x = 0 y = 0 }
+		size = { width = 494 height = 72 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "autonomy_country_flag" position = { x = 16 y = 18 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "autonomy_country_name" position = { x = 76 y = 10 } font = "m3_label" text = "" maxWidth = 280 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "current_autonomy_name" position = { x = 76 y = 38 } font = "m3_label_variant" text = "" maxWidth = 320 maxHeight = 22 format = left }
+		buttonType = { name = "prev_autonomy_level" position = { x = 400 y = 20 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "-" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "next_autonomy_level" position = { x = 444 y = 20 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "exiles_window"
+		position = { x = -356 y = 80 }
+		show_position = { x = -1086 y = 80 }
+		Orientation = upper_right
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 300
+		size = { width = 549 height = 620 }
+		clipping = yes
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_EXILES_TITLE" maxWidth = 400 maxHeight = 32 }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -48 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "exile_items_window"
+			position = { x = 12 y = 64 }
+			size = { width = 524 height = 540 }
+			clipping = yes
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 40
+			smooth_scrolling = yes
+			gridboxtype = {
+				name = "exiles_grid"
+				position = { x = 14 y = 2 }
+				size = { width = 100% height = 100% }
+				slotsize = { width = 494 height = 1 }
+			}
+		}
+	}
+
+	# One government in exile.
+	containerWindowType = {
+		name = "exile_item"
+		position = { x = 0 y = 0 }
+		size = { width = 494 height = 95 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "exile_country_flag" position = { x = 16 y = 12 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "exile_country_name" position = { x = 76 y = 10 } font = "m3_label" text = "" maxWidth = 240 maxHeight = 22 format = left }
+		iconType = { name = "legitimacy_icon" position = { x = 76 y = 38 } spriteType = "GFX_m3_icon_monitoring" }
+		instantTextBoxType = { name = "legitimacy" position = { x = 104 y = 40 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 22 format = left }
+		iconType = { name = "manpower_icon" position = { x = 190 y = 38 } spriteType = "GFX_m3_icon_groups" }
+		instantTextBoxType = { name = "manpower_text" position = { x = 218 y = 40 } font = "m3_label" text = "" maxWidth = 100 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "occupier_text" position = { x = 16 y = 70 } font = "m3_label_variant" text = "" maxWidth = 300 maxHeight = 22 format = left }
+		buttonType = { name = "reinstate_btn" position = { x = 330 y = 10 } size = { width = 155 height = 40 } quadTextureSprite = "GFX_m3_button_primary" buttonText = "EXILE_REINSTATE" buttonFont = "m3_label_on_primary" clicksound = click_default }
+	}
+}

@@ -1,0 +1,3 @@
+AAA = "countries/AAA.txt"
+BBB = "countries/BBB.txt"
+CCC = "countries/CCC.txt"

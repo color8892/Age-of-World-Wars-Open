@@ -1,0 +1,41 @@
+# The law and advisor picker (Material 3). src/gpu/politics_ui.rs and officer_ui.rs fill it.
+guiTypes = {
+	containerWindowType = {
+		name = "political_ideas_window"
+		position = { x = -520 y = 60 }
+		show_position = { x = -1060 y = 60 }
+		Orientation = upper_right
+		size = { width = 500 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "title" position = { x = 24 y = 16 } font = "m3_title" text = "" maxWidth = 400 maxHeight = 32 format = left }
+		buttonType = { name = "close" position = { x = -56 y = 12 } size = { width = 40 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "x" buttonFont = "m3_label" clicksound = click_default Orientation = upper_right }
+		containerWindowType = {
+			name = "ideas"
+			position = { x = 0 y = 50 }
+			size = { width = 500 height = -12 }
+			containerWindowType = {
+			name = "grid"
+			position = { x = 0 y = 8 }
+			size = { width = 500 height = -4 }
+		}
+		}
+	}
+
+	containerWindowType = {
+		name = "political_selectable_idea_entry_list"
+		position = { x = 0 y = 0 }
+		size = { width = 462 height = 74 }
+		clipping = no
+		buttonType = { name = "idea_entry_bg" position = { x = 0 y = 0 } size = { width = 462 height = 72 } quadTextureSprite = "GFX_m3_button_tonal" buttonFont = "m3_label" clicksound = click_default }
+		iconType = { name = "icon" position = { x = 42 y = 36 } spriteType = "GFX_m3_icon_account_balance" centerposition = yes }
+		containerWindowType = {
+			name = "traits_container"
+			position = { x = 84 y = 0 }
+			size = { width = 240 height = 72 }
+			instantTextBoxType = { name = "name" position = { x = 0 y = 15 } font = "m3_label" text = "" maxWidth = 240 maxHeight = 22 format = left }
+			instantTextBoxType = { name = "traits" position = { x = 0 y = 40 } font = "m3_label_variant" text = "" maxWidth = 240 maxHeight = 22 format = left }
+		}
+		instantTextBoxType = { name = "cost" position = { x = 340 y = 26 } font = "m3_label_variant" text = "" maxWidth = 50 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "stats" position = { x = 396 y = 26 } font = "m3_label_variant" text = "" maxWidth = 60 maxHeight = 22 format = right }
+	}
+}

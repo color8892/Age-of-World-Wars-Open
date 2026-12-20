@@ -1,0 +1,128 @@
+# The front end in Material 3: main menu, scenario choice and country choice.
+# Element names are the ones src/gpu/frontend.rs and app_session.rs fill and wire.
+guiTypes = {
+	containerWindowType = {
+		name = "frontend_background"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_background" }
+		instantTextBoxType = { name = "m3_game_title" position = { x = 0 y = -200 } Orientation = center Origo = center font = "m3_display" text = "M3_GAME_TITLE" format = center maxWidth = 900 maxHeight = 56 }
+		instantTextBoxType = { name = "m3_game_tagline" position = { x = 0 y = -140 } Orientation = center Origo = center font = "m3_label_variant" text = "M3_GAME_TAGLINE" format = center maxWidth = 900 maxHeight = 24 }
+	}
+
+	containerWindowType = {
+		name = "mainmenu_panel_bottom"
+		position = { x = 0 y = 80 }
+		size = { width = 320 height = 304 }
+		Orientation = center
+		Origo = center
+		buttonType = { name = "single_player_button" position = { x = 0 y = 0 } size = { width = 320 height = 48 } quadTextureSprite = "GFX_m3_button_primary" buttonText = "M3_FE_PLAY" buttonFont = "m3_label_on_primary" clicksound = click_default }
+		buttonType = { name = "settings_button" position = { x = 0 y = 64 } size = { width = 320 height = 48 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_SETTINGS" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "credits_button" position = { x = 0 y = 128 } size = { width = 320 height = 48 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_CREDITS" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "nudge_button" position = { x = 0 y = 192 } size = { width = 320 height = 48 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_NUDGE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "exit_button" position = { x = 0 y = 256 } size = { width = 320 height = 48 } quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_QUIT" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "gamesetup_scenario_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		instantTextBoxType = { name = "title" position = { x = 64 y = 48 } font = "m3_title" text = "M3_FE_SCENARIO_TITLE" maxWidth = 900 maxHeight = 32 }
+		containerWindowType = { name = "bookmarks" position = { x = 64 y = 112 } size = { width = 1792 height = 380 } }
+		instantTextBoxType = { name = "history_title" position = { x = 64 y = 490 } font = "m3_label_variant" text = "M3_FE_HISTORY" maxWidth = 400 maxHeight = 24 }
+		instantTextBoxType = { name = "bookmark_title" position = { x = 64 y = 518 } font = "m3_title" text = "" maxWidth = 1000 maxHeight = 32 }
+		instantTextBoxType = { name = "bookmark_desc" position = { x = 64 y = 556 } font = "m3_label" text = "" maxWidth = 1152 maxHeight = 72 }
+		buttonType = { name = "back_button" position = { x = 64 y = -88 } size = { width = 160 height = 48 } Orientation = lower_left quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_BACK" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "select_button" position = { x = -224 y = -88 } size = { width = 160 height = 48 } Orientation = lower_right quadTextureSprite = "GFX_m3_button_primary" buttonText = "M3_FE_SELECT" buttonFont = "m3_label_on_primary" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "bookmark_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 250 height = 370 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "icon" position = { x = 16 y = 16 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "date" position = { x = 16 y = 330 } font = "m3_label" text = "" maxWidth = 218 maxHeight = 24 }
+		iconType = { name = "bookmark_entry_select" position = { x = 0 y = 0 } spriteType = "GFX_m3_card_select" }
+	}
+
+	containerWindowType = {
+		name = "gamesetup_interesting_countries_window"
+		position = { x = 0 y = 0 }
+		size = { width = 100% height = 100% }
+		instantTextBoxType = { name = "title" position = { x = 64 y = 48 } font = "m3_title" text = "M3_FE_COUNTRY_TITLE" maxWidth = 900 maxHeight = 32 }
+		containerWindowType = {
+			name = "info_card"
+			position = { x = 64 y = 112 }
+			size = { width = 520 height = 780 }
+			background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		}
+		instantTextBoxType = { name = "nation_title" position = { x = 96 y = 136 } font = "m3_title" text = "" maxWidth = 456 maxHeight = 32 }
+		iconType = { name = "minor_country_leader" position = { x = 96 y = 184 } size = { width = 96 height = 96 } spriteType = "GFX_m3_icon_groups" }
+		containerWindowType = {
+			name = "info"
+			position = { x = 208 y = 184 }
+			size = { width = 344 height = 150 }
+			instantTextBoxType = { name = "leader_label" position = { x = 0 y = 0 } font = "m3_label_variant" text = "M3_FE_LEADER" maxWidth = 110 maxHeight = 22 }
+			instantTextBoxType = { name = "leader" position = { x = 116 y = 0 } font = "m3_label" text = "" maxWidth = 228 maxHeight = 22 }
+			instantTextBoxType = { name = "ideology_label" position = { x = 0 y = 30 } font = "m3_label_variant" text = "M3_FE_IDEOLOGY" maxWidth = 110 maxHeight = 22 }
+			instantTextBoxType = { name = "ideology" position = { x = 116 y = 30 } font = "m3_label" text = "" maxWidth = 228 maxHeight = 22 }
+			instantTextBoxType = { name = "government_label" position = { x = 0 y = 60 } font = "m3_label_variant" text = "M3_FE_GOVERNMENT" maxWidth = 110 maxHeight = 22 }
+			instantTextBoxType = { name = "government" position = { x = 116 y = 60 } font = "m3_label" text = "" maxWidth = 228 maxHeight = 22 }
+			instantTextBoxType = { name = "elections_label" position = { x = 0 y = 90 } font = "m3_label_variant" text = "M3_FE_ELECTIONS" maxWidth = 110 maxHeight = 22 }
+			instantTextBoxType = { name = "elections" position = { x = 116 y = 90 } font = "m3_label" text = "" maxWidth = 228 maxHeight = 22 }
+			instantTextBoxType = { name = "party_label" position = { x = 0 y = 120 } font = "m3_label_variant" text = "M3_FE_PARTY" maxWidth = 110 maxHeight = 22 }
+			instantTextBoxType = { name = "party" position = { x = 116 y = 120 } font = "m3_label" text = "" maxWidth = 228 maxHeight = 22 }
+		}
+		instantTextBoxType = { name = "history_title" position = { x = 96 y = 360 } font = "m3_label_variant" text = "M3_FE_HISTORY" maxWidth = 400 maxHeight = 24 }
+		instantTextBoxType = { name = "history" position = { x = 96 y = 390 } font = "m3_label" text = "" maxWidth = 456 maxHeight = 250 }
+		containerWindowType = {
+			name = "spirit"
+			position = { x = 96 y = 650 }
+			size = { width = 456 height = 220 }
+			containerWindowType = { name = "ideas" position = { x = 0 y = 0 } size = { width = 456 height = 64 } }
+			containerWindowType = { name = "focus" position = { x = 0 y = 80 } size = { width = 456 height = 64 } }
+		}
+		instantTextBoxType = { name = "m3_major_title" position = { x = 640 y = 120 } font = "m3_label_variant" text = "M3_FE_MAJOR" maxWidth = 600 maxHeight = 24 }
+		containerWindowType = { name = "countries" position = { x = 640 y = 152 } size = { width = 1216 height = 200 } }
+		instantTextBoxType = { name = "m3_minor_title" position = { x = 640 y = 392 } font = "m3_label_variant" text = "M3_FE_MINOR" maxWidth = 600 maxHeight = 24 }
+		containerWindowType = { name = "countries_medium" position = { x = 640 y = 424 } size = { width = 1216 height = 120 } }
+		containerWindowType = { name = "countries_mini" position = { x = 640 y = 560 } size = { width = 1216 height = 40 } }
+		buttonType = { name = "back_button" position = { x = 616 y = -88 } size = { width = 160 height = 48 } Orientation = lower_left quadTextureSprite = "GFX_m3_button_tonal" buttonText = "M3_FE_BACK" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "select_button" position = { x = -224 y = -88 } size = { width = 160 height = 48 } Orientation = lower_right quadTextureSprite = "GFX_m3_button_primary" buttonText = "M3_FE_START" buttonFont = "m3_label_on_primary" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "country_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 144 height = 196 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "country_leader" position = { x = 24 y = 12 } size = { width = 96 height = 96 } quadTextureSprite = "GFX_m3_nav_item" }
+		iconType = { name = "country_flag" position = { x = 24 y = 120 } size = { width = 96 height = 40 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "country_name" position = { x = 6 y = 166 } font = "m3_label" text = "" format = center maxWidth = 132 maxHeight = 24 }
+		buttonType = { name = "country" position = { x = 0 y = 0 } size = { width = 144 height = 196 } quadTextureSprite = "GFX_m3_card_select" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "country_entry_medium"
+		position = { x = 0 y = 0 }
+		size = { width = 144 height = 100 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "country_flag" position = { x = 24 y = 30 } size = { width = 96 height = 40 } spriteType = "GFX_m3_icon_flag" }
+		buttonType = { name = "country" position = { x = 0 y = 0 } size = { width = 144 height = 100 } quadTextureSprite = "GFX_m3_card_select" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "spirit_idea_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 64 height = 64 }
+		iconType = { name = "icon" position = { x = 0 y = 0 } size = { width = 64 height = 64 } spriteType = "GFX_m3_icon_flag" }
+	}
+
+	containerWindowType = {
+		name = "focus_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 64 height = 64 }
+		iconType = { name = "icon" position = { x = 0 y = 0 } size = { width = 64 height = 64 } spriteType = "GFX_m3_icon_flag" }
+	}
+}

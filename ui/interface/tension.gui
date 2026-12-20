@@ -1,0 +1,36 @@
+# World tension (Material 3). Element names are the ones src/gpu/tension_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "world_tension_popup"
+		position = { x = 0 y = 0 }
+		size = { width = 527 height = 534 }
+		Orientation = center
+		Origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "world_tension_title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_TENSION_TITLE" maxWidth = 400 maxHeight = 32 format = left }
+		buttonType = { name = "sort_date_button" position = { x = 24 y = 64 } size = { width = 110 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TENSION_SORT_DATE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "sort_country_button" position = { x = 140 y = 64 } size = { width = 110 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TENSION_SORT_COUNTRY" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "sort_value_button" position = { x = 256 y = 64 } size = { width = 110 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TENSION_SORT_VALUE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "show_wars_button" position = { x = 372 y = 64 } size = { width = 130 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_TENSION_WARS" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "tension_entries_wnd"
+			position = { x = 13 y = 100 }
+			size = { width = 500 height = 370 }
+			instantTextBoxType = { name = "no_surces_info" position = { x = 0 y = 50 } font = "m3_label_variant" text = "M3_TENSION_EMPTY" maxWidth = 500 maxHeight = 22 format = center }
+		}
+		buttonType = { name = "close_button" position = { x = 204 y = 482 } size = { width = 120 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "CLOSE" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "world_tension_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 490 height = 41 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "country_flag" position = { x = 8 y = 8 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "country_name" position = { x = 60 y = 2 } font = "m3_label" text = "" maxWidth = 170 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "date" position = { x = 60 y = 20 } font = "m3_label_variant" text = "" maxWidth = 170 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "value" position = { x = 236 y = 10 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "reason" position = { x = 304 y = 10 } font = "m3_label_variant" text = "" maxWidth = 180 maxHeight = 22 format = left }
+	}
+}

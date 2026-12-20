@@ -1,0 +1,20 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-navy"
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-data = { path = "../data" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+serde = { workspace = true }
+
+[features]
+original-data = []
+real-data-tests = ["aoww-script/real-data-tests"]

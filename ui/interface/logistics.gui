@@ -1,0 +1,62 @@
+# Logistics (Material 3). Element names are the ones src/gpu/logistics_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countrylogisticsview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countrylogisticsview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_LOGISTICS_TITLE" maxWidth = 360 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "viewing_flag"
+			position = { x = 376 y = 16 }
+			size = { width = 41 height = 26 }
+		}
+		containerWindowType = {
+			name = "materiel"
+			position = { x = 0 y = 92 }
+			size = { width = 480 height = 370 }
+			gridboxtype = { name = "materiel_grid" position = { x = 12 y = 0 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 58 } max_slots_horizontal = 1 }
+			instantTextBoxType = { name = "column_produced" position = { x = 152 y = 8 } font = "m3_label_variant" text = "M3_LOGISTICS_PRODUCED" maxWidth = 60 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "column_needs" position = { x = 216 y = 8 } font = "m3_label_variant" text = "M3_LOGISTICS_NEEDS" maxWidth = 60 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "column_balance" position = { x = 280 y = 8 } font = "m3_label_variant" text = "M3_LOGISTICS_BALANCE" maxWidth = 60 maxHeight = 22 format = right }
+			instantTextBoxType = { name = "column_stock" position = { x = 344 y = 8 } font = "m3_label_variant" text = "M3_LOGISTICS_STOCK" maxWidth = 64 maxHeight = 22 format = right }
+		}
+		containerWindowType = {
+			name = "fuel_info"
+			position = { x = 12 y = 476 }
+			size = { width = 456 height = 80 }
+			background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+			containerWindowType = {
+			name = "general_info"
+			position = { x = 8 y = 4 }
+			size = { width = 130 height = 68 }
+			instantTextBoxType = { name = "type_text" position = { x = 8 y = 8 } font = "m3_label" text = "" maxWidth = 200 maxHeight = 22 format = left }
+			buttonType = { name = "expand_button" position = { x = 8 y = 40 } size = { width = 104 height = 23 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		}
+			iconType = { name = "mil_icon" position = { x = 216 y = 26 } spriteType = "GFX_m3_icon_factory" }
+			instantTextBoxType = { name = "military_factories_usage" position = { x = 248 y = 28 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+			iconType = { name = "dock_icon" position = { x = 312 y = 26 } spriteType = "GFX_m3_icon_directions_boat" }
+			instantTextBoxType = { name = "naval_factories_usage" position = { x = 344 y = 28 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+			instantTextBoxType = { name = "nuke_count" position = { x = 408 y = 28 } font = "m3_label_variant" text = "" maxWidth = 40 maxHeight = 22 format = left }
+		}
+	}
+
+	containerWindowType = {
+		name = "logistics_overview_land_equipment_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 54 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "equipment_icon" position = { x = 44 y = 32 } spriteType = "GFX_m3_icon_factory" centerposition = yes }
+		instantTextBoxType = { name = "equipment_type" position = { x = 12 y = 3 } font = "m3_label" text = "" maxWidth = 140 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "produced" position = { x = 140 y = 16 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "needs" position = { x = 204 y = 16 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "balance" position = { x = 268 y = 16 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = right }
+		instantTextBoxType = { name = "in_stock" position = { x = 332 y = 16 } font = "m3_label" text = "" maxWidth = 64 maxHeight = 22 format = right }
+		iconType = { name = "status_progressbar" position = { x = 402 y = 24 } size = { width = 46 height = 6 } quadTextureSprite = "GFX_m3_progress_fill" }
+	}
+}

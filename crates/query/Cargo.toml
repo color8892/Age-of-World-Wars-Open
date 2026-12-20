@@ -1,0 +1,49 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-query"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Age of World Wars read-only queries, snapshots and presentation views"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-air-service = { path = "../air-service" }
+aoww-commands = { path = "../commands" }
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-intel = { path = "../intel" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-operatives = { path = "../operatives" }
+aoww-query-model = { path = "../query-model" }
+aoww-script = { path = "../script" }
+aoww-sim-economy = { path = "../sim-economy" }
+aoww-sim-intel = { path = "../sim-intel" }
+aoww-sim-land = { path = "../sim-land" }
+aoww-sim-naval-air = { path = "../sim-naval-air" }
+aoww-sim-politics = { path = "../sim-politics" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+rayon = { workspace = true }
+
+[features]
+default = []
+test-support = []
+
+# Match the workspace test graph without enabling test hooks in desktop builds.
+[dev-dependencies]
+aoww-intel = { path = "../intel", features = ["layout-proofs"] }
+aoww-operatives = { path = "../operatives", features = ["test-support"] }
+aoww-sim-intel = { path = "../sim-intel", features = ["layout-proofs", "test-support"] }
+aoww-sim-naval-air = { path = "../sim-naval-air", features = ["layout-proofs", "test-support"] }
+aoww-sim-politics = { path = "../sim-politics", features = ["layout-proofs", "test-support"] }
+aoww-sim-economy = { path = "../sim-economy", features = ["layout-proofs", "test-support"] }
+aoww-sim-land = { path = "../sim-land", features = ["layout-proofs"] }

@@ -1,0 +1,31 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-sim-land"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Age of World Wars land warfare, templates, armies, reserves, and logistics simulation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-air-service = { path = "../air-service" }
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-tactics = { path = "../tactics" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+rayon = { workspace = true }
+
+[features]
+layout-proofs = ["aoww-save/layout-proofs"]
+test-support = []

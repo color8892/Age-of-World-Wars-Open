@@ -1,0 +1,84 @@
+# Deployment (Material 3): the training queue and, beside it, the template list.
+# Element names are the ones src/gpu/deployment_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countrydeploymentview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countrydeploymentview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_DEPLOY_TITLE" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "divisions"
+			position = { x = 0 y = 60 }
+			size = { width = 480 height = -2 }
+			gridboxtype = { name = "deployments_list_gridbox" position = { x = 12 y = 5 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 84 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "templatedeploymentwindow"
+		position = { x = -415 y = 60 }
+		show_position = { x = -861 y = 60 }
+		Orientation = upper_right
+		size = { width = 375 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "templatedeploymentwindow_title" position = { x = 24 y = 16 } font = "m3_title" text = "M3_DEPLOY_TEMPLATES" maxWidth = 265 maxHeight = 32 format = left }
+		buttonType = { name = "open_designer_button" position = { x = 24 y = 56 } size = { width = 200 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_DEPLOY_DESIGNER" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "templates"
+			position = { x = 2 y = 138 }
+			size = { width = 370 height = -12 }
+			gridboxtype = { name = "templates_grid" position = { x = 14 y = 0 } size = { width = 341 height = 100% } slotsize = { width = 341 height = 74 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "military_deployment_conveyor_view"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 80 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "template_icon" position = { x = 10 y = 18 } spriteType = "GFX_m3_icon_groups" }
+		instantTextBoxType = { name = "generic_name_edit" position = { x = 58 y = 8 } font = "m3_label" text = "" maxWidth = 200 maxHeight = 22 format = left }
+		buttonType = { name = "deploy_location_button" position = { x = 58 y = 42 } size = { width = 190 height = 30 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "decrease_amount" position = { x = 268 y = 8 } size = { width = 30 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "-" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "amount" position = { x = 302 y = 12 } font = "m3_label" text = "" maxWidth = 40 maxHeight = 22 format = center }
+		buttonType = { name = "increase_amount" position = { x = 346 y = 8 } size = { width = 30 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "low_prio" position = { x = 384 y = 8 } size = { width = 20 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "1" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "medium_prio" position = { x = 406 y = 8 } size = { width = 20 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "2" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "high_prio" position = { x = 428 y = 8 } size = { width = 20 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "3" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "add_button" position = { x = 268 y = 42 } size = { width = 108 height = 30 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "add_limit" position = { x = 272 y = 48 } font = "m3_label_variant" text = "" maxWidth = 100 maxHeight = 22 format = center }
+		buttonType = { name = "cancel_conveyor_button" position = { x = 418 y = 42 } size = { width = 30 height = 30 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "x" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "military_deployment_line_view"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 36 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		instantTextBoxType = { name = "editbox" position = { x = 12 y = 7 } font = "m3_label" text = "" maxWidth = 154 maxHeight = 22 format = left }
+		iconType = { name = "equipment_progressbar" position = { x = 172 y = 14 } size = { width = 64 height = 8 } quadTextureSprite = "GFX_m3_progress_fill" }
+		iconType = { name = "training_progressbar" position = { x = 246 y = 14 } size = { width = 64 height = 8 } quadTextureSprite = "GFX_m3_progress_fill" }
+		instantTextBoxType = { name = "series_number" position = { x = 318 y = 7 } font = "m3_label_variant" text = "" maxWidth = 96 maxHeight = 22 format = left }
+		buttonType = { name = "cancel_line_button" position = { x = 420 y = 4 } size = { width = 28 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "x" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "named_division_template_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 341 height = 70 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "counter" position = { x = 8 y = 14 } spriteType = "GFX_m3_icon_groups" clicksound = click_default }
+		instantTextBoxType = { name = "name" position = { x = 82 y = 8 } font = "m3_label" text = "" maxWidth = 250 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "template_cap" position = { x = 82 y = 34 } font = "m3_label_variant" text = "" maxWidth = 72 maxHeight = 22 format = left }
+		buttonType = { name = "add_template_button" position = { x = 158 y = 34 } size = { width = 88 height = 28 } quadTextureSprite = "GFX_m3_button_primary" buttonText = "M3_DEPLOY_TRAIN" buttonFont = "m3_label_on_primary" clicksound = click_default }
+		buttonType = { name = "edit_button" position = { x = 250 y = 34 } size = { width = 84 height = 28 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_DEPLOY_EDIT" buttonFont = "m3_label" clicksound = click_default }
+	}
+}

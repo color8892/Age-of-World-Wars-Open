@@ -1,0 +1,26 @@
+# Font names the GUI code asks for, mapped to our own bitmap fonts: Noto Sans TC
+# first, Noto Sans SC for the simplified characters the TC font lacks. Three
+# sizes (16, 22, 40 px) are built in ui/fonts/ and wired to Ui::font / labels.
+bitmapfonts = {
+	bitmapfont = { name = "hoi_14mbs" fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "hoi_16mbs" fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "hoi_18" fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "hoi_18mbs" fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "hoi_20b" fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "hoi_24header" fontfiles = { "fonts/ui_sans_tc_22" "fonts/ui_sans_sc_22" } }
+	bitmapfont = { name = "hoi_36header" fontfiles = { "fonts/ui_sans_tc_22" "fonts/ui_sans_sc_22" } }
+	bitmapfont = { name = "tahoma_60" fontfiles = { "fonts/ui_sans_tc_40" "fonts/ui_sans_sc_40" } }
+}
+
+# Material 3 text styles (colour is 0xAABBGGRR): on-surface, on-surface-variant, on-primary.
+bitmapfonts = {
+	bitmapfont = { name = "m3_label" color = 0xFFD4E2E8 fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "m3_label_variant" color = 0xFF9BABB2 fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "m3_label_on_primary" color = 0xFF002E3E fontfiles = { "fonts/ui_sans_tc_16" "fonts/ui_sans_sc_16" } }
+	bitmapfont = { name = "m3_title" color = 0xFFD4E2E8 fontfiles = { "fonts/ui_sans_tc_22" "fonts/ui_sans_sc_22" } }
+}
+
+bitmapfonts = {
+	bitmapfont = { name = "m3_display" color = 0xFFD4E2E8 fontfiles = { "fonts/ui_sans_tc_40" "fonts/ui_sans_sc_40" } }
+	bitmapfont = { name = "m3_title_primary" color = 0xFF6CC1E9 fontfiles = { "fonts/ui_sans_tc_22" "fonts/ui_sans_sc_22" } }
+}

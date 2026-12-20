@@ -1,0 +1,11 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-profile"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Runtime counters and per-thread timing"
+
+[lints]
+workspace = true

@@ -1,0 +1,146 @@
+[package]
+license = "MPL-2.0"
+name = "aoww"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+description = "Age of World Wars: single-player grand strategy game and engine"
+
+[workspace]
+members = ["crates/core", "crates/profile", "crates/assets", "crates/audio", "crates/mount", "crates/commands", "crates/query-model", "crates/query", "crates/save", "crates/save-io", "crates/economy", "crates/diplomacy", "crates/country", "crates/intel", "crates/logistics", "crates/script", "crates/script-ops", "crates/navy", "crates/types", "crates/data", "crates/rules", "crates/tactics", "crates/air-combat", "crates/operatives", "crates/air-service", "crates/world", "crates/world-init", "crates/sim-intel", "crates/sim-economy", "crates/sim-politics", "crates/sim-naval-air", "crates/sim-land", "crates/sim-personnel", "crates/ai-api", "crates/sim-ai"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+[workspace.dependencies]
+mimalloc = { version = "0.1.50", default-features = false }
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.151"
+rayon = "1.12.0"
+postcard = { version = "1.1.3", default-features = false, features = ["use-std"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+# HashMap/HashSet iteration order changes from run to run (RandomState).
+# Simulation results must not depend on it; see docs/architecture.md#randomness.
+[workspace.lints.clippy]
+iter_over_hash_type = "deny"
+
+[[bin]]
+name = "aoww"
+path = "src/main.rs"
+# The launcher only installs the allocator and calls the tested library.
+test = false
+bench = false
+required-features = ["app"]
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-assets = { path = "crates/assets", default-features = false, optional = true }
+aoww-sim-ai = { path = "crates/sim-ai" }
+aoww-types = { path = "crates/types" }
+aoww-audio = { path = "crates/audio", optional = true }
+aoww-core = { path = "crates/core", default-features = false }
+aoww-query = { path = "crates/query", default-features = false }
+serde = { workspace = true }
+serde_json = { workspace = true }
+accesskit = { version = "0.21.1", optional = true }
+accesskit_winit = { version = "0.29.1", optional = true }
+bytemuck = { version = "1.25.2", features = ["derive"], optional = true }
+glam = { version = "0.33.9", optional = true }
+minifb = { version = "0.28.0", optional = true }
+png = { version = "0.18.1", optional = true }
+pollster = { version = "1.0.1", optional = true }
+postcard = { workspace = true, optional = true }
+rayon = { workspace = true }
+mimalloc = { workspace = true, optional = true }
+wgpu = { version = "30.0.1", optional = true }
+winit = { version = "0.30.13", optional = true }
+
+[features]
+# Proprietary-data cases; local verification enables them explicitly.
+original-data = ["aoww-core/original-data"]
+real-data-tests = ["aoww-core/real-data-tests"]
+slow-tests = ["real-data-tests", "aoww-core/slow-tests"]
+default = ["gui", "accessibility"]
+app = ["dep:aoww-assets", "dep:png", "dep:mimalloc", "dep:postcard"]
+audio = ["dep:aoww-audio"]
+gui = ["app", "dep:glam", "aoww-assets/gui", "audio", "dep:bytemuck", "dep:minifb", "dep:pollster", "dep:wgpu", "dep:winit"]
+accessibility = ["gui", "dep:accesskit", "dep:accesskit_winit"]
+
+[dev-dependencies]
+aoww-commands = { path = "crates/commands" }
+aoww-world = { path = "crates/world" }
+aoww-sim-intel = { path = "crates/sim-intel" }
+aoww-sim-economy = { path = "crates/sim-economy" }
+aoww-sim-politics = { path = "crates/sim-politics" }
+aoww-core = { path = "crates/core", features = ["test-support"] }
+aoww-query = { path = "crates/query", features = ["test-support"] }
+
+
+[profile.release]
+opt-level = 3
+# Arithmetic overflow panics instead of wrapping silently. Added 2026-11-15 as a
+# memory/data-safety guard. Measured 2026-11-21: no measurable speed cost
+# (within 0.2% on a 3-day dynamic bench; see docs/development.md).
+overflow-checks = true
+lto = "thin"
+# 1 keeps the simulation 1.5-2.5% faster and the binary about a third smaller than
+# 16, at the cost of a slower cold build (measured 2026-11-29). `fast` uses 16.
+codegen-units = 1
+debug = "line-tables-only"
+
+# Optional compilation-first release build: parallel LLVM codegen, no
+# incremental cache. Daily iteration uses `iterate` below; benchmark runtime
+# speed with release.
+[profile.fast]
+inherits = "release"
+opt-level = 3
+lto = "thin"
+codegen-units = 16
+incremental = false
+debug = "line-tables-only"
+
+[profile.fast.package."*"]
+opt-level = 2
+
+[profile.fast.build-override]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 2
+
+# Opt-in compilation/runtime tradeoff for local iterations; release is the control.
+# Incremental is on for the single main worktree (2026-10-24 measurement: a
+# one-line test edit rebuilds the core test binary in ~180 s instead of ~332 s).
+# The old ~45 GB problem came from many worktrees; scripts/trim_incremental.py
+# caps the cache.
+# `lto = false` still runs crate-local ThinLTO; "off" skips it. With 256 codegen
+# units a one-line edit re-codegens far less (2026-11-01: core test binary after
+# a test-only edit 100 s -> 14 s, after a production edit 123 s -> 60 s; tests run
+# ~10% slower). Evidence: target/validation/core-split-step3/.
+# No debug info: inserting a line no longer re-codegens every later function in
+# the file (production edit 56 -> 48 s core lib, 57 -> 52 s core test binary).
+# Panic messages keep file:line; backtraces lose line numbers.
+# Evidence: target/validation/core-split-debug/.
+[profile.iterate]
+inherits = "dev"
+opt-level = 1
+lto = "off"
+codegen-units = 256
+incremental = true
+debug = false
+
+[profile.iterate.package."*"]
+opt-level = 2
+
+[profile.iterate.build-override]
+opt-level = 2

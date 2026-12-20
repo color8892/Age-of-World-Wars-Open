@@ -1,0 +1,24 @@
+ideas = {
+	mobilization_laws = {
+		law = yes
+		use_list_view = yes
+		volunteer_only = {
+			cost = 100
+			removal_cost = -1
+			level = 6
+			cancel_if_invalid = no
+		}
+		limited_conscription = {
+			cost = 100
+			removal_cost = -1
+			level = 5
+			cancel_if_invalid = no
+		}
+		extensive_conscription = {
+			cost = 100
+			removal_cost = -1
+			level = 4
+			cancel_if_invalid = no
+		}
+	}
+}

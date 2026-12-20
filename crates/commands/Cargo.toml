@@ -1,0 +1,29 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-commands"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Player command types and diagnostics shared by simulation and queries"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-country = { path = "../country" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-logistics = { path = "../logistics" }
+aoww-sim-intel = { path = "../sim-intel" }
+aoww-sim-naval-air = { path = "../sim-naval-air" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+serde = { workspace = true }
+
+# Match the workspace test graph without enabling test hooks in desktop builds.
+[dev-dependencies]
+aoww-intel = { path = "../intel", features = ["layout-proofs"] }
+aoww-operatives = { path = "../operatives", features = ["test-support"] }
+aoww-sim-intel = { path = "../sim-intel", features = ["layout-proofs", "test-support"] }
+aoww-sim-naval-air = { path = "../sim-naval-air", features = ["layout-proofs", "test-support"] }

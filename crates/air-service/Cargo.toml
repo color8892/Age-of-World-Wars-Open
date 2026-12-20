@@ -1,0 +1,23 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-air-service"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Aircraft service runtime: named airframes, crews and deterministic service state"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-save = { path = "../save" }
+serde = { workspace = true }
+
+[dev-dependencies]
+aoww-data = { path = "../data" }
+aoww-script = { path = "../script" }
+
+[features]
+# Proprietary-data cases; local verification enables them explicitly.
+real-data-tests = []

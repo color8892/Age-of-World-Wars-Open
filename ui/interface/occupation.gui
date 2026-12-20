@@ -1,0 +1,55 @@
+# Occupation (Material 3). Element names are the ones src/gpu/occupation_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countryoccupationview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countryoccupationview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_OCCUPATION_TITLE" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		instantTextBoxType = { name = "garrison_template_text" position = { x = 16 y = 58 } font = "m3_label" text = "" maxWidth = 448 maxHeight = 22 format = left }
+		containerWindowType = {
+			name = "garrison"
+			position = { x = 12 y = 86 }
+			size = { width = 160 height = 32 }
+			buttonType = { name = "garrison_template_button" position = { x = 0 y = 0 } size = { width = 160 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OCCUPATION_TEMPLATE" buttonFont = "m3_label" clicksound = click_default }
+		}
+		buttonType = { name = "select_law_button" position = { x = 178 y = 86 } size = { width = 188 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		iconType = { name = "select_law_icon" position = { x = 182 y = 88 } spriteType = "GFX_occupation_policy_icon_strip" }
+		instantTextBoxType = { name = "selected_law" position = { x = 216 y = 92 } font = "m3_label" text = "" maxWidth = 144 maxHeight = 22 format = left }
+		buttonType = { name = "resistance_tab_button" position = { x = 372 y = 86 } size = { width = 46 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OCCUPATION_RESISTANCE" buttonFont = "m3_label" clicksound = click_default }
+		buttonType = { name = "compliance_tab_button" position = { x = 422 y = 86 } size = { width = 46 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OCCUPATION_COMPLIANCE" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "occupation_territories_list_container"
+			position = { x = 12 y = 130 }
+			size = { width = 456 height = -12 }
+			gridboxtype = { name = "occupation_territories_list" position = { x = 0 y = 0 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 60 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "occupied_territory_country_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 42 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "flag" position = { x = 8 y = 8 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "country_name" position = { x = 58 y = 2 } font = "m3_label" text = "" maxWidth = 200 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "occupied_state_count" position = { x = 58 y = 20 } font = "m3_label_variant" text = "" maxWidth = 100 maxHeight = 22 format = left }
+		buttonType = { name = "select_law_button" position = { x = 262 y = 20 } size = { width = 186 height = 20 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+		iconType = { name = "select_law_icon" position = { x = 266 y = 21 } spriteType = "GFX_occupation_policy_icon_strip" scale = 0.5 }
+		instantTextBoxType = { name = "selected_law" position = { x = 292 y = 24 } font = "m3_label_variant" text = "" maxWidth = 150 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "occupied_territory_state_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 56 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		instantTextBoxType = { name = "state_name" position = { x = 16 y = 4 } font = "m3_label" text = "" maxWidth = 424 maxHeight = 22 format = left }
+	}
+}

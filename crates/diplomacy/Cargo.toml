@@ -1,0 +1,16 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-diplomacy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Pure deterministic diplomacy rules (opinion amounts and decay) subject and world-tension state independent of World and application code"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-save = { path = "../save" }
+aoww-types = { path = "../types" }
+serde = { workspace = true }

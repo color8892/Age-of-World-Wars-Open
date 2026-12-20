@@ -1,0 +1,59 @@
+# Help, the find box, the map context menu and the alert row (Material 3).
+guiTypes = {
+	containerWindowType = {
+		name = "tutorial_screen_1"
+		position = { x = 0 y = 0 }
+		size = { width = 607 height = 520 }
+		Orientation = center
+		Origo = center
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "name" position = { x = 24 y = 16 } font = "m3_title" text = "" maxWidth = 500 maxHeight = 32 format = left }
+		instantTextBoxType = { name = "tut_1_text_1" position = { x = 24 y = 64 } font = "m3_label" text = "" maxWidth = 559 maxHeight = 400 format = left }
+		buttonType = { name = "close_button" position = { x = 243 y = 466 } size = { width = 120 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "CLOSE" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "find_view"
+		position = { x = -300 y = 60 }
+		Orientation = upper_right
+		size = { width = 285 height = 300 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "to_find_text" position = { x = 20 y = 20 } font = "m3_label" text = "" maxWidth = 210 maxHeight = 22 format = left }
+		buttonType = { name = "back_button" position = { x = 240 y = 14 } size = { width = 32 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "x" buttonFont = "m3_label" clicksound = click_default }
+		containerWindowType = {
+			name = "results_window"
+			position = { x = 12 y = 54 }
+			size = { width = 258 height = 230 }
+			gridboxtype = { name = "results_grid_box" position = { x = 8 y = 2 } size = { width = 240 height = 100% } slotsize = { width = 240 height = 30 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "find_view_item"
+		position = { x = 0 y = 0 }
+		size = { width = 240 height = 30 }
+		clipping = no
+		instantTextBoxType = { name = "name" position = { x = 4 y = 5 } font = "m3_label" text = "" maxWidth = 230 maxHeight = 22 format = left }
+	}
+
+	containerWindowType = {
+		name = "right_click_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 250 height = 25 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 250 height = 25 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "global_alerticon_window"
+		position = { x = 0 y = 0 }
+		size = { width = 43 height = 38 }
+		clipping = no
+		buttonType = { name = "icon" position = { x = 0 y = 0 } spriteType = "GFX_global_alert_icons" clicksound = click_default }
+		iconType = { name = "red_alert_glow" position = { x = 0 y = 0 } spriteType = "GFX_m3_icon_error" }
+		iconType = { name = "yellow_alert_glow" position = { x = 0 y = 0 } spriteType = "GFX_m3_icon_error" }
+	}
+
+	positionType = { name = "alerticon_startposition_extended" position = { x = 660 y = 5 } }
+	positionType = { name = "alerticon_offset" position = { x = 48 y = 0 } }
+}

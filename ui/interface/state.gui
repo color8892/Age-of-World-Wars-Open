@@ -1,0 +1,49 @@
+# A state (Material 3). Element names are the ones src/gpu/state_ui.rs fills; the code draws
+# its live details from 255 px on, so the left column stays narrower than that.
+guiTypes = {
+	containerWindowType = {
+		name = "countrystateview"
+		position = { x = 0 y = -616 }
+		Orientation = lower_left
+		size = { width = 740 height = 520 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		buttonType = { name = "close_button" position = { x = -56 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -48 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "state_info_window"
+			position = { x = 0 y = 0 }
+			size = { width = 740 height = 520 }
+			instantTextBoxType = { name = "state_name" position = { x = 24 y = 16 } font = "m3_title" text = "" maxWidth = 400 maxHeight = 32 format = left }
+			containerWindowType = {
+			name = "state_owners"
+			position = { x = 24 y = 60 }
+			size = { width = 45 height = 32 }
+		}
+			containerWindowType = {
+			name = "controller_flag"
+			position = { x = 76 y = 60 }
+			size = { width = 45 height = 32 }
+		}
+			instantTextBoxType = { name = "owner" position = { x = 130 y = 66 } font = "m3_label" text = "" maxWidth = 120 maxHeight = 22 format = left }
+			iconType = { name = "manpower_icon" position = { x = 24 y = 104 } spriteType = "GFX_m3_icon_groups" }
+			instantTextBoxType = { name = "manpower" position = { x = 56 y = 106 } font = "m3_label" text = "" maxWidth = 80 maxHeight = 22 format = left }
+			iconType = { name = "vp_icon" position = { x = 140 y = 104 } spriteType = "GFX_m3_icon_flag" }
+			instantTextBoxType = { name = "victory_points" position = { x = 172 y = 106 } font = "m3_label" text = "" maxWidth = 60 maxHeight = 22 format = left }
+			instantTextBoxType = { name = "shared_slot_count" position = { x = 24 y = 134 } font = "m3_label_variant" text = "" maxWidth = 200 maxHeight = 22 format = left }
+			containerWindowType = {
+			name = "state_building_entries"
+			position = { x = 16 y = 160 }
+			size = { width = 236 height = 150 }
+		}
+		}
+	}
+
+	containerWindowType = {
+		name = "state_building_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 60 height = 70 }
+		clipping = no
+		buttonType = { name = "building_picture" position = { x = 6 y = 4 } spriteType = "GFX_buildings_strip" clicksound = click_default }
+		instantTextBoxType = { name = "level" position = { x = 6 y = 48 } font = "m3_label" text = "" maxWidth = 50 maxHeight = 22 format = center }
+	}
+}

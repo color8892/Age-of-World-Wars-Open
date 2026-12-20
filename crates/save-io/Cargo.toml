@@ -1,0 +1,19 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-save-io"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Save file integrity, staged writes and autosave rotation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-data = { path = "../data" }
+aoww-save = { path = "../save" }
+
+[dev-dependencies]
+# Share the codec artifact with Core and App tests.
+aoww-save = { path = "../save", features = ["layout-proofs"] }

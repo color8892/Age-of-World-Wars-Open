@@ -1,0 +1,36 @@
+# Faction (Material 3). Element names are the ones src/gpu/faction_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countryfactionview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countryfactionview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_FACTION_TITLE" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		instantTextBoxType = { name = "faction_name" position = { x = 16 y = 60 } font = "m3_title_primary" text = "" maxWidth = 448 maxHeight = 32 format = left }
+		containerWindowType = {
+			name = "faction_members"
+			position = { x = 16 y = 104 }
+			size = { width = 448 height = 240 }
+			gridboxtype = { name = "countries_grid" position = { x = 0 y = 0 } size = { width = 275 height = 240 } slotsize = { width = 275 height = 80 } max_slots_horizontal = 1 }
+		}
+	}
+
+	containerWindowType = {
+		name = "faction_influence_item"
+		position = { x = 0 y = 0 }
+		size = { width = 55 height = 80 }
+		clipping = no
+		buttonType = { name = "flag" position = { x = 7 y = 8 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "ratio" position = { x = 0 y = 40 } font = "m3_label_variant" text = "" maxWidth = 55 maxHeight = 22 format = center }
+		containerWindowType = {
+			name = "leader_items_container"
+			position = { x = 0 y = 0 }
+			size = { width = 55 height = 80 }
+			iconType = { name = "leader_crown" position = { x = 18 y = 56 } spriteType = "GFX_m3_icon_flag" }
+		}
+	}
+}

@@ -1,0 +1,44 @@
+# Our own approximate 1936 city populations for places where the generic estimate (fetch_cities_1936.py) is far off,
+# mostly northern or fast-growing towns. Rounded from memory of the 1930-41 censuses, not looked up one by one.
+# Matched on Natural Earth name and country code; the figure replaces the generic estimate and the row's "how" is "override".
+name,adm0_a3,pop_1936
+Anchorage,USA,3500
+Fairbanks,USA,3500
+Juneau,USA,5700
+Whitehorse,CAN,700
+Yellowknife,CAN,1000
+Dawson City,CAN,800
+Arkhangelsk,RUS,280000
+Murmansk,RUS,115000
+Petrozavodsk,RUS,70000
+Syktyvkar,RUS,25000
+Vologda,RUS,95000
+Yakutsk,RUS,53000
+Petropavlovsk-Kamchatsky,RUS,20000
+Yuzhno-Sakhalinsk,RUS,28000
+Blagoveshchensk,RUS,58000
+Khabarovsk,RUS,200000
+Irkutsk,RUS,250000
+Chita,RUS,102000
+Ulan-Ude,RUS,100000
+Abakan,RUS,20000
+Tyumen,RUS,60000
+Kurgan,RUS,50000
+Kirov,RUS,150000
+Magadan,RUS,10000
+Norilsk,RUS,10000
+Vorkuta,RUS,10000
+Igarka,RUS,10000
+Salekhard,RUS,5000
+Nome,USA,1200
+Kotzebue,USA,400
+Bethel,USA,300
+Ketchikan,USA,4000
+Sitka,USA,1000
+Nuuk,GRL,1300
+Godthåb,GRL,1300
+Qaqortoq,GRL,1100
+Ilulissat,GRL,900
+Sisimiut,GRL,800
+Iqaluit,CAN,100
+Inuvik,CAN,100

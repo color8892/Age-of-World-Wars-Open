@@ -1,0 +1,6 @@
+# Wider than the default 100 and "Max" heuristics keep short calls, struct
+# literals and chains on one line, close to the existing dense style.
+# CI runs `cargo fmt --all --check`.
+max_width = 140
+use_small_heuristics = "Max"
+style_edition = "2024"

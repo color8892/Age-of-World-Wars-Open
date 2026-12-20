@@ -1,0 +1,20 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-ai-api"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Shared host and planner interfaces for country AI"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }

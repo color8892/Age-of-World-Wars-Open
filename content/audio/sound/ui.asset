@@ -1,0 +1,15 @@
+# Own UI sounds: a subset of Kenney "Interface Sounds" (CC0). See LICENSE-kenney-interface-sounds.txt.
+sound = { name = ui_click_001 file = "ui/click_001.ogg" volume = 0.6 }
+sound = { name = ui_click_002 file = "ui/click_002.ogg" volume = 0.6 }
+sound = { name = ui_click_003 file = "ui/click_003.ogg" volume = 0.6 }
+sound = { name = ui_back_001 file = "ui/back_001.ogg" volume = 0.6 }
+sound = { name = ui_confirmation_001 file = "ui/confirmation_001.ogg" volume = 0.6 }
+sound = { name = ui_error_001 file = "ui/error_001.ogg" volume = 0.6 }
+sound = { name = ui_tick_001 file = "ui/tick_001.ogg" volume = 0.6 }
+sound = { name = ui_toggle_001 file = "ui/toggle_001.ogg" volume = 0.6 }
+soundeffect = { name = click_default volume = 1.0 sounds = { sound = ui_click_001 sound = ui_click_002 sound = ui_click_003 } }
+soundeffect = { name = ui_back volume = 1.0 sounds = { sound = ui_back_001 } }
+soundeffect = { name = ui_confirm volume = 1.0 sounds = { sound = ui_confirmation_001 } }
+soundeffect = { name = ui_error volume = 1.0 sounds = { sound = ui_error_001 } }
+soundeffect = { name = ui_tick volume = 1.0 sounds = { sound = ui_tick_001 } }
+soundeffect = { name = ui_toggle volume = 1.0 sounds = { sound = ui_toggle_001 } }

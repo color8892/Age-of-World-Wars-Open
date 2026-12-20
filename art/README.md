@@ -1,0 +1,1 @@
+The public snapshot uses empty compatibility tables and the built-in fallback for unmapped sprites. No external game inventory is included. See [asset terms](../ASSETS.md) and the [asset ledger](licenses.tsv).

@@ -1,0 +1,18 @@
+{
+  "about": "Corridors whose railway opened after 1 January 1936. Natural Earth railway vertices inside these boxes (lon/lat degrees, our own rough extents of each corridor) are not traced; OpenHistoricalMap and the curated trunks are unaffected. Opening years are facts of railway history.",
+  "corridors": [
+    {"name": "Qinghai-Tibet (Xining-Lhasa)", "opened": 2006, "boxes": [[91.0, 29.2, 102.2, 36.8], [88.0, 28.5, 91.0, 30.5]]},
+    {"name": "Lanzhou-Urumqi-Kashgar", "opened": 1962, "boxes": [[80.0, 36.8, 103.5, 44.5], [76.0, 37.0, 87.0, 41.5]]},
+    {"name": "Tianshui-Lanzhou (Longhai west)", "opened": 1952, "boxes": [[103.5, 34.3, 106.3, 36.2]]},
+    {"name": "Chengdu-Chongqing", "opened": 1952, "boxes": [[104.0, 29.3, 107.0, 31.0]]},
+    {"name": "Trans-Mongolian (Ulan-Ude-Ulaanbaatar-Jining, Erenhot)", "opened": 1955, "boxes": [[106.0, 41.5, 114.5, 51.0]]},
+    {"name": "Baikal-Amur Mainline", "opened": 1984, "boxes": [[98.5, 56.0, 107.0, 57.5], [107.0, 55.8, 124.0, 57.5], [124.4, 54.6, 133.0, 57.0], [132.0, 48.9, 141.0, 51.8]]},
+    {"name": "Pechora (Kotlas-Vorkuta)", "opened": 1943, "boxes": [[49.5, 61.0, 67.5, 68.5]]},
+    {"name": "Dammam-Riyadh", "opened": 1951, "boxes": [[46.0, 24.0, 50.3, 27.0]]},
+    {"name": "TAZARA (Dar es Salaam-Kapiri Mposhi)", "opened": 1975, "boxes": [[29.2, -14.5, 37.0, -7.8]]},
+    {"name": "Trans-Gabon", "opened": 1987, "boxes": [[9.6, -2.0, 13.8, 0.6]]},
+    {"name": "Mauritania iron ore line", "opened": 1963, "boxes": [[-17.2, 20.5, -11.5, 23.3]]},
+    {"name": "Pilbara iron ore lines", "opened": 1966, "boxes": [[116.0, -23.5, 120.5, -20.5]]},
+    {"name": "Quebec North Shore and Labrador", "opened": 1954, "boxes": [[-68.5, 50.0, -65.5, 55.5]]}
+  ]
+}

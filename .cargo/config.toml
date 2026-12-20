@@ -1,0 +1,78 @@
+# Optional per-machine settings, never committed: for example
+# `[build]` / `build-dir = "D:/aoww-build"` keeps intermediates outside the checkout.
+include = [{ path = "config.local.toml", optional = true }]
+
+[build]
+jobs = 16
+
+[alias]
+world-init-tests = "test --locked --offline --profile iterate -p aoww-world-init --lib"
+personnel-tests = "test --locked --offline --profile iterate -p aoww-sim-personnel --lib"
+# Share the normal iterate cache with targeted tests and headless checks.
+save-io = "test --locked --offline --profile iterate -p aoww-save-io --no-default-features --lib"
+constants = "test --locked --offline --profile iterate -p aoww-data --lib --no-default-features numeric_constants::tests::"
+parser-tests = "test --locked --offline --profile iterate -p aoww-data --no-default-features --lib world_data::parser_tests::"
+command-tests = "test --locked --offline --profile iterate -p aoww-commands --no-default-features --lib"
+asset-tests = "test --locked --offline --profile iterate -p aoww-assets --lib --no-default-features --features gui"
+profile-tests = "test --locked --offline --profile iterate -p aoww-profile --lib"
+audio-tests = "test --locked --offline --profile iterate -p aoww-audio --lib"
+mount-tests = "test --locked --offline --profile iterate -p aoww-mount --features original-data --lib"
+model-tests = "test --locked --offline --profile iterate -p aoww-query-model --no-default-features --lib"
+app-tests = "test --locked --offline --profile iterate -p aoww -p aoww-audio -p aoww-assets --lib --no-default-features --features aoww/gui,aoww/accessibility"
+country-tests = "test --locked --offline --profile iterate -p aoww-data --no-default-features --lib country_declaration::tests::"
+query-tests = "test --locked --offline --profile iterate -p aoww --test query_contracts --no-default-features"
+query-check = "check --locked --offline --profile iterate -p aoww-query-model -p aoww-query --lib --no-default-features"
+ai-check = "check --locked --offline --profile iterate -p aoww-sim-ai --lib --tests --no-default-features"
+ai-tests = "test --locked --offline --profile iterate -p aoww-sim-ai --lib --no-default-features"
+economy-tests = "test --locked --offline --profile iterate -p aoww-sim-economy --no-default-features --lib"
+diplomacy-tests = "test --locked --offline --profile iterate -p aoww-core --features test-support --test diplomacy_contracts"
+equipment-tests = "test --locked --offline --profile iterate -p aoww-core --features test-support --test equipment_contracts"
+logistics-tests = "test --locked --offline --profile iterate -p aoww-core --features test-support --test logistics_contracts"
+core-tests = "test --locked --offline --profile iterate -p aoww-core --features test-support --test core_runtime"
+content-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test content_contracts"
+relations-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test relations_contracts"
+progression-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test progression_contracts"
+operations-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test operations_contracts"
+industry-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test industry_contracts"
+aviation-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test aviation_contracts"
+agency-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test agency_contracts"
+maritime-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test maritime_contracts"
+statecraft-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test statecraft_contracts"
+modifiers-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test modifiers_contracts"
+mobilization-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test mobilization_contracts"
+readiness-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test readiness_contracts"
+fronts-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test fronts_contracts"
+campaign-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test campaign_contracts"
+strike-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test strike_contracts"
+shipyard-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test shipyard_contracts"
+cache-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test cache_contracts"
+inventory-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test inventory_contracts"
+deployment-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test deployment_contracts"
+fleet-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test fleet_contracts"
+airfleet-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test airfleet_contracts"
+airspace-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test airspace_contracts"
+army-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test army_runtime"
+catalog-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test catalog_runtime"
+country-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test country_runtime"
+industry-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test industry_runtime"
+operations-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test operations_runtime"
+script-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test script_runtime"
+world-runtime = "test --locked --offline --profile iterate -p aoww-core --features test-support --test world_runtime"
+core-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test public_contracts --test data_contracts --test sim_contracts --test parallel_paths --test logistics_contracts --test equipment_contracts --test diplomacy_contracts --test content_contracts --test relations_contracts --test progression_contracts --test operations_contracts --test industry_contracts --test aviation_contracts --test agency_contracts --test maritime_contracts --test statecraft_contracts --test airspace_contracts --test airfleet_contracts --test fleet_contracts --test shipyard_contracts --test strike_contracts --test campaign_contracts --test fronts_contracts --test readiness_contracts --test mobilization_contracts --test modifiers_contracts --test cache_contracts --test inventory_contracts --test deployment_contracts --test command_display --test core_runtime --test army_runtime --test catalog_runtime --test country_runtime --test industry_runtime --test operations_runtime --test script_runtime --test world_runtime"
+data-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test data_contracts"
+sim-contracts = "test --locked --offline --profile iterate -p aoww-core --features test-support --test sim_contracts"
+logic-tests = "check --locked --offline --profile iterate -p aoww-core --features test-support --lib --tests"
+logic = "check --locked --offline --profile iterate -p aoww-core --no-default-features"
+# Keep library artifacts shared. Only the final Windows executable uses rust-lld.
+desktop-check = "check --locked --offline --profile iterate -p aoww --features original-data --bin aoww"
+desktop-fast = "rustc --locked --offline --profile iterate -p aoww --features original-data --bin aoww -- -C linker=rust-lld"
+# Trade binary size for shorter local links. No effect on dependency flags or release.
+desktop-edit = "rustc --locked --offline --profile iterate -p aoww --features original-data --bin aoww -- -C linker=rust-lld -C link-arg=/OPT:NOICF,NOREF -C link-arg=/DEBUG:NONE"
+# For long playtests. Optimize workspace code, keeping incremental compilation
+# and the same external dependency settings as iterate. No release LTO.
+playtest-build = "build --locked --offline --profile iterate --config profile.iterate.opt-level=3 -p aoww --features original-data --bin aoww"
+sim-build = "build --locked --offline --profile iterate -p aoww --no-default-features --features app,original-data --bin aoww"
+
+sim-fast = "rustc --locked --offline --profile iterate -p aoww --no-default-features --features app,original-data --bin aoww -- -C linker=rust-lld"
+
+sim-edit = "rustc --locked --offline --profile iterate -p aoww --no-default-features --features app,original-data --bin aoww -- -C linker=rust-lld -C link-arg=/OPT:NOICF,NOREF -C link-arg=/DEBUG:NONE"

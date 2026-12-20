@@ -1,0 +1,60 @@
+{
+  "_comment": "Recipes for the replay corpus (docs/world-split.md). Each one is a text-CLI script run once with `--record`. Recordings are written outside the repository (scripts/replay_corpus.py --dir), because those made from the original game data contain its saves.",
+  "recordings": [
+    {
+      "name": "own-dynamic-training",
+      "data": "own",
+      "country": "AAA",
+      "war": "historical",
+      "covers": "training queue, deployment and manpower over 140 days",
+      "steps": [
+        "auto-events on",
+        "recruit template=1 expected_template_id=1 count=3",
+        "step 40",
+        "recruit template=4 expected_template_id=4 count=2",
+        "step 60",
+        "step 40"
+      ]
+    },
+    {
+      "name": "own-chaos",
+      "data": "own",
+      "country": "BBB",
+      "war": "chaos",
+      "covers": "wars between all three countries, land combat and occupation for up to 120 days (a peace negotiation ends a step early)",
+      "steps": ["auto-events on", "step 30", "step 30", "step 30", "step 30"]
+    },
+    {
+      "name": "own-historical-switch",
+      "data": "own",
+      "country": "CCC",
+      "war": "historical",
+      "covers": "a historical start and a change of the player's country mid-game",
+      "steps": ["auto-events on", "step 45", "player AAA", "step 45"]
+    },
+    {
+      "name": "game-ger-historical",
+      "data": "game",
+      "country": "GER",
+      "war": "historical",
+      "covers": "the historical start with events, focuses and the AI of every country over 180 days",
+      "steps": ["auto-events on", "step 30", "step 30", "step 30", "step 30", "step 30", "step 30"]
+    },
+    {
+      "name": "game-jap-chaos",
+      "data": "game",
+      "country": "JAP",
+      "war": "chaos",
+      "covers": "early wars everywhere: land, naval and air combat over 120 days",
+      "steps": ["auto-events on", "step 30", "step 30", "step 30", "step 30"]
+    },
+    {
+      "name": "game-sov-dynamic",
+      "data": "game",
+      "country": "SOV",
+      "war": "historical",
+      "covers": "dynamic wars, diplomacy and politics over 150 days",
+      "steps": ["auto-events on", "step 30", "step 30", "step 30", "step 30", "step 30"]
+    }
+  ]
+}

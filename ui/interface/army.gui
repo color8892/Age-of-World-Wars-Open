@@ -1,0 +1,24 @@
+# The army panel (Material 3), a 480 px drawer. src/gpu/army_ui.rs draws its lists inside army_content.
+guiTypes = {
+	containerWindowType = {
+		name = "countryarmyview"
+		position = { x = -600 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countryarmyview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_NAV_ARMY" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "info"
+			position = { x = 0 y = 60 }
+			size = { width = 480 height = 60 }
+			iconType = { name = "units_icon" position = { x = 16 y = 4 } spriteType = "GFX_m3_icon_shield" }
+			instantTextBoxType = { name = "unit_count" position = { x = 48 y = 6 } font = "m3_label" text = "" maxWidth = 220 maxHeight = 22 format = left }
+			instantTextBoxType = { name = "battalion_count" position = { x = 48 y = 30 } font = "m3_label_variant" text = "" maxWidth = 220 maxHeight = 22 format = left }
+		}
+		containerWindowType = { name = "tactics_area" position = { x = 16 y = 124 } size = { width = 448 height = 100 } }
+		containerWindowType = { name = "army_content" position = { x = 16 y = 232 } size = { width = 448 height = 700 } }
+	}
+}

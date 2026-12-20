@@ -1,0 +1,12 @@
+state={
+	id=2
+	name="STATE_2"
+	manpower = 4000000
+	state_category = town
+	history={
+		owner = BBB
+		buildings = { infrastructure = 3 arms_factory = 3 industrial_complex = 3 }
+		add_core_of = BBB
+	}
+	provinces={ 10 11 12 }
+}

@@ -1,0 +1,30 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-sim-economy"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Licensing, international market, lend-lease, and equipment simulation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-profile = { path = "../profile" }
+aoww-air-service = { path = "../air-service" }
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-rules = { path = "../rules" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+rayon = { workspace = true }
+
+[features]
+layout-proofs = ["aoww-world/layout-proofs"]
+test-support = []

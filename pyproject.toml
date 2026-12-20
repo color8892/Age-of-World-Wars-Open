@@ -1,0 +1,27 @@
+# Python tooling configuration. Only the scripts/ tools use Python; the game itself is Rust.
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+src = ["scripts"]
+extend-exclude = ["target"]
+
+[tool.ruff.lint]
+# Correctness-oriented rules only; style churn is not worth rewriting stable tools.
+select = ["E4", "E7", "E9", "F", "B", "PLE", "RUF100"]
+# E701/E702/E741: compact one-line statements and short names are the house style.
+# B023: loop-variable closures here are called inside the iteration that defines them.
+ignore = ["B011", "B023", "B905", "E701", "E702", "E731", "E741"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["scripts"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+ignore_missing_imports = true
+exclude = ["^target/"]
+
+# aoww.py is the single entry point, so its signatures are fully annotated.
+[[tool.mypy.overrides]]
+module = ["aoww", "check_python", "map_pack"]
+disallow_untyped_defs = true
+disallow_incomplete_defs = true

@@ -1,0 +1,132 @@
+# Officer corps (Material 3). Element names are the ones src/gpu/officer_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "countryofficercorpview"
+		position = { x = -590 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		instantTextBoxType = { name = "countryofficercorpview_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_OFFICER_TITLE" maxWidth = 380 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+		containerWindowType = {
+			name = "high_command"
+			position = { x = 12 y = 56 }
+			size = { width = 222 height = 110 }
+			instantTextBoxType = { name = "hc_text" position = { x = 0 y = 0 } font = "m3_label_variant" text = "M3_OFFICER_HIGH_COMMAND" maxWidth = 240 maxHeight = 22 format = left }
+			gridboxtype = { name = "high_command_advisors" position = { x = 0 y = 24 } size = { width = 222 height = 84 } slotsize = { width = 222 height = 84 } max_slots_horizontal = 1 }
+		}
+		containerWindowType = {
+			name = "theorist"
+			position = { x = 246 y = 56 }
+			size = { width = 222 height = 110 }
+			instantTextBoxType = { name = "th_text" position = { x = 0 y = 0 } font = "m3_label_variant" text = "M3_OFFICER_THEORIST" maxWidth = 240 maxHeight = 22 format = left }
+			gridboxtype = { name = "theorist_advisors" position = { x = 0 y = 24 } size = { width = 222 height = 84 } slotsize = { width = 222 height = 53 } max_slots_horizontal = 1 }
+		}
+		containerWindowType = {
+			name = "army_header"
+			position = { x = 12 y = 174 }
+			size = { width = 456 height = 132 }
+			background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+			instantTextBoxType = { name = "army_header_text" position = { x = 8 y = 6 } font = "m3_title_primary" text = "M3_NAV_ARMY" maxWidth = 300 maxHeight = 28 format = left }
+			containerWindowType = {
+			name = "army_chief"
+			position = { x = 8 y = 34 }
+			size = { width = 90 height = 92 }
+			gridboxtype = { name = "army_chief_advisors" position = { x = 0 y = 0 } size = { width = 84 height = 92 } slotsize = { width = 84 height = 92 } max_slots_horizontal = 1 }
+		}
+			containerWindowType = {
+			name = "land_doctrine_button"
+			position = { x = 110 y = 34 }
+			size = { width = 120 height = 44 }
+			buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 120 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_DOCTRINE" buttonFont = "m3_label" clicksound = click_default }
+		}
+			buttonType = { name = "commander_roster_army" position = { x = 236 y = 40 } size = { width = 100 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_FIELD" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "commander_roster_division" position = { x = 344 y = 40 } size = { width = 100 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_DIVISION" buttonFont = "m3_label" clicksound = click_default }
+		}
+		containerWindowType = {
+			name = "navy_header"
+			position = { x = 12 y = 312 }
+			size = { width = 456 height = 132 }
+			background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+			instantTextBoxType = { name = "navy_header_text" position = { x = 8 y = 6 } font = "m3_title_primary" text = "M3_NAV_NAVY" maxWidth = 300 maxHeight = 28 format = left }
+			containerWindowType = {
+			name = "navy_chief"
+			position = { x = 8 y = 34 }
+			size = { width = 90 height = 92 }
+			gridboxtype = { name = "navy_chief_advisors" position = { x = 0 y = 0 } size = { width = 84 height = 92 } slotsize = { width = 84 height = 92 } max_slots_horizontal = 1 }
+		}
+			containerWindowType = {
+			name = "naval_doctrine_button"
+			position = { x = 110 y = 34 }
+			size = { width = 120 height = 44 }
+			buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 120 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_DOCTRINE" buttonFont = "m3_label" clicksound = click_default }
+		}
+			buttonType = { name = "commander_roster_navy" position = { x = 236 y = 40 } size = { width = 100 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_FLEET" buttonFont = "m3_label" clicksound = click_default }
+			buttonType = { name = "commander_roster_ship" position = { x = 344 y = 40 } size = { width = 100 height = 32 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_SHIP" buttonFont = "m3_label" clicksound = click_default }
+		}
+		containerWindowType = {
+			name = "air_header"
+			position = { x = 12 y = 450 }
+			size = { width = 456 height = 132 }
+			background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+			instantTextBoxType = { name = "air_header_text" position = { x = 8 y = 6 } font = "m3_title_primary" text = "M3_NAV_AIR" maxWidth = 300 maxHeight = 28 format = left }
+			containerWindowType = {
+			name = "air_chief"
+			position = { x = 8 y = 34 }
+			size = { width = 90 height = 92 }
+			gridboxtype = { name = "air_chief_advisors" position = { x = 0 y = 0 } size = { width = 84 height = 92 } slotsize = { width = 84 height = 92 } max_slots_horizontal = 1 }
+		}
+			containerWindowType = {
+			name = "air_doctrine_button"
+			position = { x = 110 y = 34 }
+			size = { width = 120 height = 44 }
+			buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 120 height = 36 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "M3_OFFICER_DOCTRINE" buttonFont = "m3_label" clicksound = click_default }
+		}
+		}
+	}
+
+	containerWindowType = {
+		name = "army_chief_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 84 height = 110 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 8 y = 0 } size = { width = 60 height = 60 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "leader_text" position = { x = 0 y = 66 } font = "m3_label_variant" text = "" maxWidth = 84 maxHeight = 22 format = center }
+	}
+
+	containerWindowType = {
+		name = "navy_chief_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 84 height = 110 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 8 y = 0 } size = { width = 60 height = 60 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "leader_text" position = { x = 0 y = 66 } font = "m3_label_variant" text = "" maxWidth = 84 maxHeight = 22 format = center }
+	}
+
+	containerWindowType = {
+		name = "air_chief_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 84 height = 110 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 8 y = 0 } size = { width = 60 height = 60 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+		instantTextBoxType = { name = "leader_text" position = { x = 0 y = 66 } font = "m3_label_variant" text = "" maxWidth = 84 maxHeight = 22 format = center }
+	}
+
+	containerWindowType = {
+		name = "high_command_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 60 height = 84 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 56 height = 56 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+	}
+
+	containerWindowType = {
+		name = "country_view_advisor_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 53 height = 53 }
+		clipping = no
+		buttonType = { name = "button" position = { x = 0 y = 0 } size = { width = 50 height = 50 } quadTextureSprite = "GFX_m3_button_tonal_small" buttonText = "+" buttonFont = "m3_label" clicksound = click_default }
+	}
+}

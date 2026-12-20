@@ -1,0 +1,21 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-audio"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Audio asset resolution, decoding and playback without the desktop renderer"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-data = { path = "../data" }
+aoww-script = { path = "../script" }
+aoww-types = { path = "../types" }
+lewton = "0.10.2"
+
+# Windows is the only supported platform (WASAPI); other targets build without an audio device.
+[target.'cfg(windows)'.dependencies]
+cpal = "0.18.2"

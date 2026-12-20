@@ -1,0 +1,34 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-sim-naval-air"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Naval, air, carrier, and amphibious/airborne simulation"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-air-combat = { path = "../air-combat" }
+aoww-air-service = { path = "../air-service" }
+aoww-country = { path = "../country" }
+aoww-data = { path = "../data" }
+aoww-diplomacy = { path = "../diplomacy" }
+aoww-economy = { path = "../economy" }
+aoww-logistics = { path = "../logistics" }
+aoww-navy = { path = "../navy" }
+aoww-rules = { path = "../rules" }
+aoww-save = { path = "../save" }
+aoww-script = { path = "../script" }
+aoww-tactics = { path = "../tactics" }
+aoww-types = { path = "../types" }
+aoww-world = { path = "../world" }
+rayon = { workspace = true }
+serde = { workspace = true }
+
+[features]
+layout-proofs = ["aoww-save/layout-proofs", "aoww-world/layout-proofs"]
+real-data-tests = []
+test-support = ["aoww-air-combat/test-support"]

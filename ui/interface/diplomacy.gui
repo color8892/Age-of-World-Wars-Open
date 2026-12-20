@@ -1,0 +1,97 @@
+# The diplomacy panel (Material 3): a country list, or one country's details and the actions
+# towards it. Element names are the ones src/gpu/diplomacy_ui.rs fills; rows are cloned per entry.
+guiTypes = {
+	containerWindowType = {
+		name = "countrydiplomacyview"
+		position = { x = -606 y = 60 }
+		show_position = { x = -480 y = 60 }
+		Orientation = upper_right
+		show_animation_type = decelerated
+		hide_animation_type = accelerated
+		animation_time = 300
+		size = { width = 480 height = -96 }
+		background = { name = "Background" quadTextureSprite = "GFX_m3_dialog" }
+		buttonType = { name = "close_button" position = { x = -52 y = 12 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -44 y = 16 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+
+		# The player's own diplomacy: every country with the standing towards it.
+		instantTextBoxType = { name = "diplomacy_title" position = { x = 16 y = 16 } font = "m3_title" text = "M3_DIPLOMACY_TITLE" maxWidth = 380 maxHeight = 32 }
+		containerWindowType = {
+			name = "country_list"
+			position = { x = 12 y = 64 }
+			size = { width = 456 height = -12 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 45
+			smooth_scrolling = yes
+			gridboxtype = { name = "countries_grid" position = { x = 0 y = 0 } size = { width = 456 height = 100% } slotsize = { width = 456 height = 45 } max_slots_horizontal = 1 }
+		}
+
+		# One country's details.
+		containerWindowType = {
+			name = "country_info"
+			position = { x = 0 y = 0 }
+			size = { width = 100% height = 100% }
+			iconType = { name = "diplo_country_flag" position = { x = 16 y = 20 } spriteType = "GFX_m3_icon_flag" }
+			instantTextBoxType = { name = "country_name" position = { x = 84 y = 18 } font = "m3_title_primary" text = "" maxWidth = 330 maxHeight = 32 format = left }
+			iconType = { name = "leader_portrait" position = { x = 16 y = 64 } spriteType = "GFX_m3_icon_account_balance" }
+			instantTextBoxType = { name = "leader_name" position = { x = 184 y = 66 } font = "m3_label" text = "" maxWidth = 280 maxHeight = 24 format = left }
+			instantTextBoxType = { name = "party_name" position = { x = 184 y = 92 } font = "m3_label_variant" text = "" maxWidth = 280 maxHeight = 24 format = left }
+			iconType = { name = "ideology_icon" position = { x = 184 y = 120 } spriteType = "GFX_m3_icon_flag" }
+			instantTextBoxType = { name = "ideology_name" position = { x = 256 y = 124 } font = "m3_label" text = "" maxWidth = 210 maxHeight = 24 format = left }
+			instantTextBoxType = { name = "ruling_party_info/elections" position = { x = 256 y = 150 } font = "m3_label_variant" text = "" maxWidth = 210 maxHeight = 24 format = left }
+
+			iconType = { name = "stability_icon" position = { x = 184 y = 200 } spriteType = "GFX_m3_icon_monitoring" }
+			instantTextBoxType = { name = "stability_value" position = { x = 214 y = 202 } font = "m3_label" text = "" maxWidth = 80 maxHeight = 24 format = left }
+			iconType = { name = "war_support_icon" position = { x = 184 y = 232 } spriteType = "GFX_m3_icon_flag" }
+			instantTextBoxType = { name = "war_support_value" position = { x = 214 y = 234 } font = "m3_label" text = "" maxWidth = 80 maxHeight = 24 format = left }
+
+			containerWindowType = { name = "chart" position = { x = 372 y = 184 } size = { width = 92 height = 92 } }
+			containerWindowType = {
+				name = "estimated_forces"
+				position = { x = 12 y = 288 }
+				size = { width = 456 height = 76 }
+				background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+				iconType = { name = "military_icon" position = { x = 12 y = 12 } spriteType = "GFX_m3_icon_groups" }
+				instantTextBoxType = { name = "estimated_military_forces" position = { x = 44 y = 14 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 24 format = left }
+				iconType = { name = "navy_icon" position = { x = 126 y = 12 } spriteType = "GFX_m3_icon_directions_boat" }
+				instantTextBoxType = { name = "estimated_navy_forces" position = { x = 158 y = 14 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 24 format = left }
+				iconType = { name = "air_icon" position = { x = 240 y = 12 } spriteType = "GFX_m3_icon_flight" }
+				instantTextBoxType = { name = "estimated_airforce" position = { x = 272 y = 14 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 24 format = left }
+				iconType = { name = "civ_icon" position = { x = 12 y = 42 } spriteType = "GFX_m3_icon_construction" }
+				instantTextBoxType = { name = "estimated_civil_industry_size" position = { x = 44 y = 44 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 24 format = left }
+				iconType = { name = "mil_icon" position = { x = 126 y = 42 } spriteType = "GFX_m3_icon_factory" }
+				instantTextBoxType = { name = "estimated_mil_industry_size" position = { x = 158 y = 44 } font = "m3_label" text = "" maxWidth = 70 maxHeight = 24 format = left }
+			}
+
+			iconType = { name = "goal_icon" position = { x = 16 y = 376 } spriteType = "GFX_m3_icon_flag" }
+			instantTextBoxType = { name = "national_focus_label" position = { x = 52 y = 378 } font = "m3_label" text = "" maxWidth = 410 maxHeight = 24 format = left }
+			iconType = { name = "progress" position = { x = 16 y = 408 } size = { width = 448 height = 8 } spriteType = "GFX_m3_progress_fill" }
+
+			containerWindowType = { name = "national_spirit_ideas_grid" position = { x = 16 y = 426 } size = { width = 448 height = 50 } }
+			containerWindowType = { name = "actions_grid" position = { x = 12 y = 486 } size = { width = 456 height = 400 } }
+		}
+	}
+
+	# One diplomatic action: name and cost.
+	containerWindowType = {
+		name = "diplomacy_action_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 29 }
+		clipping = no
+		buttonType = { name = "diplo_actions_entry_bg" position = { x = 0 y = 0 } size = { width = 456 height = 29 } quadTextureSprite = "GFX_m3_button_tonal_small" clicksound = click_default }
+		instantTextBoxType = { name = "name" position = { x = 12 y = 5 } font = "m3_label" text = "" maxWidth = 370 maxHeight = 22 format = left }
+		instantTextBoxType = { name = "cost" position = { x = 390 y = 5 } font = "m3_label_variant" text = "" maxWidth = 55 maxHeight = 22 format = right }
+	}
+
+	# One country in the list.
+	containerWindowType = {
+		name = "diplomacy_country_list_country_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 456 height = 44 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		iconType = { name = "diplolist_country_flag" position = { x = 12 y = 9 } size = { width = 41 height = 26 } spriteType = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "name" position = { x = 68 y = 10 } font = "m3_label" text = "" maxWidth = 220 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "relations" position = { x = 256 y = 10 } font = "m3_label_variant" text = "" maxWidth = 190 maxHeight = 24 format = right }
+	}
+}

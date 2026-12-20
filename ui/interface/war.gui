@@ -1,0 +1,62 @@
+# The war overview (Material 3): the player's side on the left, the enemies on the right.
+# Element names are the ones src/gpu/war_ui.rs fills.
+guiTypes = {
+	containerWindowType = {
+		name = "waroverview_window"
+		size = { width = 1167 height = 90% }
+		position = { x = 0 y = 0 }
+		Origo = center
+		Orientation = center
+		moveable = yes
+		clipping = no
+		background = { name = "waroverview_bg" quadTextureSprite = "GFX_m3_dialog" }
+
+		instantTextBoxType = { name = "header_desc" position = { x = 32 y = 20 } font = "m3_title" text = "" maxWidth = 900 maxHeight = 32 format = left }
+		buttonType = { name = "close_button" position = { x = -64 y = 16 } size = { width = 40 height = 32 } Orientation = upper_right quadTextureSprite = "GFX_m3_button_tonal_small" shortcut = "ESCAPE" clicksound = click_close }
+		iconType = { name = "close_button_icon" position = { x = -56 y = 20 } Orientation = upper_right spriteType = "GFX_m3_icon_close" }
+
+		instantTextBoxType = { name = "attacker_fielded_man" position = { x = 32 y = 84 } font = "m3_label" text = "" maxWidth = 420 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "attacker_losses" position = { x = 32 y = 112 } font = "m3_label_variant" text = "" maxWidth = 420 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "defender_fielded_man" position = { x = 600 y = 84 } font = "m3_label" text = "" maxWidth = 420 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "defender_losses" position = { x = 600 y = 112 } font = "m3_label_variant" text = "" maxWidth = 420 maxHeight = 24 format = left }
+
+		iconType = { name = "attacker_divisions_icon" position = { x = 450 y = 150 } spriteType = "GFX_m3_icon_groups" }
+		iconType = { name = "attacker_ic_icon" position = { x = 520 y = 150 } spriteType = "GFX_m3_icon_factory" }
+		iconType = { name = "defender_divisions_icon" position = { x = 1018 y = 150 } spriteType = "GFX_m3_icon_groups" }
+		iconType = { name = "defender_ic_icon" position = { x = 1088 y = 150 } spriteType = "GFX_m3_icon_factory" }
+
+		containerWindowType = {
+			name = "attacker_window"
+			size = { width = 555 height = 90% }
+			position = { x = 20 y = 188 }
+			margin = { top = 5 bottom = 5 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 42
+			smooth_scrolling = yes
+			gridboxtype = { name = "attacker_grid" position = { x = 0 y = 0 } size = { width = 100% height = 100% } slotsize = { width = 556 height = 42 } max_slots_horizontal = 1 }
+		}
+		containerWindowType = {
+			name = "defender_window"
+			size = { width = 555 height = 90% }
+			position = { x = 588 y = 188 }
+			margin = { top = 5 bottom = 5 }
+			verticalScrollbar = "right_vertical_slider"
+			scroll_wheel_factor = 42
+			smooth_scrolling = yes
+			gridboxtype = { name = "defender_grid" position = { x = 0 y = 0 } size = { width = 100% height = 100% } slotsize = { width = 556 height = 42 } max_slots_horizontal = 1 }
+		}
+	}
+
+	# One country on a side of the war.
+	containerWindowType = {
+		name = "war_ally_entry"
+		position = { x = 0 y = 0 }
+		size = { width = 552 height = 41 }
+		clipping = no
+		background = { name = "Background" quadTextureSprite = "GFX_m3_card" }
+		buttonType = { name = "country_flag" position = { x = 12 y = 7 } size = { width = 41 height = 26 } quadTextureSprite = "GFX_m3_icon_flag" }
+		instantTextBoxType = { name = "country_name" position = { x = 68 y = 9 } font = "m3_label" text = "" maxWidth = 260 maxHeight = 24 format = left }
+		instantTextBoxType = { name = "divisions" position = { x = 340 y = 9 } font = "m3_label" text = "" maxWidth = 80 maxHeight = 24 format = right }
+		instantTextBoxType = { name = "ic" position = { x = 430 y = 9 } font = "m3_label" text = "" maxWidth = 90 maxHeight = 24 format = right }
+	}
+}

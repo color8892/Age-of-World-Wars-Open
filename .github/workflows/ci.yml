@@ -1,0 +1,442 @@
+name: ci
+
+# Manual reference only. No private runner is connected to this snapshot.
+on:
+  workflow_dispatch:
+    inputs:
+      final_accept:
+        description: Run final synthetic verification for a candidate completion build
+        required: true
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && github.ref != 'refs/heads/master' }}
+
+env:
+  CARGO_BUILD_JOBS: "4"
+
+# Windows PowerShell 5.1 turns redirected native stderr (`2>&1 | Tee-Object`) into a terminating
+# error, so every step uses PowerShell 7.
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  # Static checks, builds and lints.
+  lint:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      # Long TEMP, CI Cargo home, persistent target, pinned toolchain and Python tools.
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          components: clippy,rustfmt
+          target: lint
+      - name: Toolchain sync
+        run: python scripts/check_hygiene.py
+      - name: PR commit message body
+        if: github.event_name == 'pull_request'
+        run: python scripts/check_commit_msg.py --rev-range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+      # rustfmt.toml; include!-ed test fragments are outside cargo fmt's module walk.
+      - name: Formatting
+        run: cargo fmt --all --check
+      - name: Independent core check
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: "-Z threads=4"
+        run: cargo check --locked --package aoww-core --profile iterate --no-default-features --jobs 4
+      # `cargo tree --offline` reads manifests for every platform's dependencies (cpal pulls
+      # alsa/coreaudio on other targets), so fetch them all once before the offline graph checks.
+      - name: Fetch all-platform dependencies
+        run: cargo fetch --locked
+      - name: Core and GUI architecture
+        run: python scripts/check_architecture.py
+      - name: Default build (GUI, app, audio and accessibility)
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: "-Z threads=4"
+        run: cargo check --locked --workspace --profile iterate --jobs 4
+      - name: Headless app
+        run: cargo clippy --locked -p aoww --profile iterate --no-default-features --features app --jobs 4 -- -D warnings
+      - name: Crate credits
+        run: python scripts/rust_crate_licenses.py --check
+      - name: Strict Clippy
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: "-Z threads=4"
+        run: cargo clippy --locked --workspace --lib --tests --profile iterate --no-default-features --features gui,accessibility --jobs 4 -- -D warnings
+      # Panic-prone indexing/unwrap/cast counts may only fall (scripts/clippy_safety_baseline.json).
+      - name: Clippy safety ratchet
+        run: python scripts/clippy_safety.py
+      # `aoww.py quick` is not run here: its selectors are a subset of test-core, test-leaf-app and
+      # core-contracts, and it took 23-31 of this job's 27-36 minutes (measured 2026-11-21). It stays
+      # available locally; the test-count floors in those jobs replace its lost-module guard.
+      # ruff, mypy and Pillow come from scripts/requirements-dev.txt in the setup action's virtual environment.
+      - name: Python tool lint and types
+        run: python scripts/check_python.py --require
+      - name: Workflow tools and documentation links
+        run: |
+          python -m unittest discover -s scripts -p "test_*.py"
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_doc_links.py
+
+  test-leaf-app:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    # opt-level 0 for the workspace crates only (dependencies keep `iterate`'s level 2). Measured locally
+    # (--jobs 4, no incremental, no sccache, 2026-11-21): the leaf crates and the App build took 143 s instead of 250 s; test counts and results are identical.
+    env:
+      CARGO_PROFILE_ITERATE_OPT_LEVEL: "0"
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: test-leaf-app
+      - run: cargo fetch --locked
+      - name: Independent leaf-crate synthetic tests
+        run: |
+          cargo test --locked -p aoww-profile -p aoww-types -p aoww-script -p aoww-script-ops -p aoww-save -p aoww-save-io -p aoww-data -p aoww-rules -p aoww-economy -p aoww-diplomacy -p aoww-country -p aoww-intel -p aoww-logistics -p aoww-tactics -p aoww-air-combat -p aoww-operatives -p aoww-air-service -p aoww-navy -p aoww-world -p aoww-sim-intel -p aoww-sim-economy -p aoww-sim-politics -p aoww-sim-naval-air -p aoww-sim-land -p aoww-ai-api -p aoww-sim-ai -p aoww-commands -p aoww-mount -p aoww-query-model -p aoww-query --features aoww-query/test-support --lib --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath leaf-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          # The original combined floor includes the client/Core contracts.
+          cargo query-tests --jobs 4 2>&1 | Tee-Object -FilePath query-contracts.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py query-contracts.log 89
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Get-Content query-contracts.log | Add-Content leaf-tests.log
+          python scripts/check_test_floor.py leaf-tests.log 860
+      - name: Synthetic mount cache and publication tests
+        run: |
+          cargo mount-tests --jobs 4 2>&1 | Tee-Object -FilePath mount-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py mount-tests.log 47
+      # The App/GUI library tests are headless (no window or GPU); proprietary-data cases are ignored.
+      # Build audio with the desktop feature graph to share Windows dependencies.
+      - name: App GUI and audio synthetic tests
+        run: |
+          cargo test --locked -p aoww -p aoww-audio -p aoww-assets --lib --no-default-features --features aoww/gui,aoww/accessibility --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath app-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py app-tests.log 407
+      # The App's real-data journey tests only compile with `real-data-tests`; keep them building and lint-clean
+      # without running them here (the real-data-determinism job runs the data). Type-check only, no codegen.
+      - name: App real-data test check (no codegen)
+        run: cargo check --locked -p aoww --lib --tests --no-default-features --features gui,accessibility,real-data-tests --profile iterate --jobs 4
+      - name: Add clippy
+        run: rustup component add clippy
+      - name: App real-data test Clippy
+        run: cargo clippy --locked -p aoww --lib --tests --no-default-features --features gui,accessibility,real-data-tests --profile iterate --jobs 4 -- -D warnings
+
+  test-core:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: test-core
+      # Proprietary-data cases are ignored here; they run locally with AOWW_REQUIRE_DATA=1.
+      # Keep the extracted Core runtime, cache, inventory and deployment tests in the original floor.
+      # The other contracts run exactly once in the job below.
+      # opt-level 0 for the workspace crates only (dependencies keep `iterate`'s level 2): measured locally
+      # with --jobs 4 and no incremental cache, the core test build took 78 s instead of 207 s and all
+      # 2609 tests still pass in 9 s (evidence: target/validation/optlevel/).
+      - name: Core synthetic tests
+        env:
+          CARGO_PROFILE_ITERATE_OPT_LEVEL: "0"
+        run: |
+          cargo test --locked -p aoww-core --test core_runtime --test cache_contracts --test inventory_contracts --test deployment_contracts --test army_runtime --test catalog_runtime --test country_runtime --test industry_runtime --test operations_runtime --test script_runtime --test world_runtime --features test-support --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath core-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py core-tests.log 429
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p aoww-sim-personnel --lib --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath personnel-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py personnel-tests.log 18
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          cargo test --locked -p aoww-world-init --lib --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath world-init-tests.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py world-init-tests.log 3
+
+  # Type-check only: the proprietary-data test modules are gated behind real-data-tests and must keep compiling.
+  core-real-data-build:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: core-real-data
+      # Type-check only: the full test build took ~15.5 min of codegen (measured 2026-11-21) and this job
+      # only has to prove the gated modules still compile. Linking is covered by the test-core job.
+      - name: Core real-data test check (no codegen)
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: "-Z threads=4"
+        run: cargo check --locked -p aoww-core --lib --tests --features real-data-tests,test-support --profile iterate --jobs 4
+      # Also lint the native-data branches of the contract tests.
+      - name: Add clippy
+        run: rustup component add clippy
+      - name: Core real-data test Clippy
+        env:
+          RUSTC_BOOTSTRAP: "1"
+          RUSTFLAGS: "-Z threads=4"
+        run: cargo clippy --locked -p aoww-core --lib --tests --features real-data-tests,test-support --profile iterate --jobs 4 -- -D warnings
+
+  # Public core contracts: the exported World save/load boundary (typed errors, atomic
+  # rejection of corrupt saves) and the save codec, on synthetic fixtures only.
+  core-contracts:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    # opt-level 0 for the workspace crates only (dependencies keep `iterate`'s level 2). Measured locally
+    # (--jobs 4, no incremental, no sccache, 2026-11-21): the contracts build took 57 s instead of 114 s; test counts and results are identical.
+    env:
+      CARGO_PROFILE_ITERATE_OPT_LEVEL: "0"
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: core-contracts
+      - name: Core contracts and command display
+        # The extracted Core suites run in test-core with core_runtime.
+        run: |
+          cargo test --locked -p aoww-core --test public_contracts --test data_contracts --test sim_contracts --test parallel_paths --test logistics_contracts --test equipment_contracts --test diplomacy_contracts --test content_contracts --test relations_contracts --test progression_contracts --test operations_contracts --test industry_contracts --test aviation_contracts --test agency_contracts --test maritime_contracts --test statecraft_contracts --test airspace_contracts --test airfleet_contracts --test fleet_contracts --test shipyard_contracts --test strike_contracts --test campaign_contracts --test fronts_contracts --test readiness_contracts --test mobilization_contracts --test modifiers_contracts --test command_display --features test-support --profile iterate --jobs 4 2>&1 | Tee-Object -FilePath core-contracts.log
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python scripts/check_test_floor.py core-contracts.log 2331
+
+  # Supply chain: dependency policy and the unsafe ratchet.
+  supply-chain:
+    if: github.event_name != 'workflow_dispatch' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: supply-chain
+      # Pinned like cargo-geiger, so a new cargo-deny release cannot change the policy check
+      # without a commit. Built once into the CI Cargo home and reused; a different installed
+      # version is replaced. To upgrade, change CARGO_DENY_VERSION here.
+      - name: Install cargo-deny
+        env:
+          CARGO_DENY_VERSION: 0.22.3
+        run: |
+          $have = ''
+          if (Test-Path -LiteralPath (Join-Path $env:CARGO_HOME 'bin\cargo-deny.exe')) { $have = (cargo deny --version) -join '' }
+          if ($have -ne "cargo-deny $env:CARGO_DENY_VERSION") {
+            cargo install cargo-deny --version $env:CARGO_DENY_VERSION --locked --force
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+          cargo deny --version
+      # deny.toml: advisories, licenses, banned wildcards and unknown registries.
+      - name: Dependency policy
+        run: cargo deny check
+      # Unsafe code in dependencies may only fall (scripts/geiger_baseline.json); our own crates forbid it.
+      # The CI Cargo home keeps cargo-geiger, so the install step is a no-op after the first run.
+      # `cargo geiger` scans the whole dependency tree and took 6-7 min (measured 2026-11-21), while the
+      # install step is a no-op. The ratchet only depends on the dependency graph, so a pull request runs it
+      # only when a manifest, the lockfile, the toolchain, the policy or the geiger tooling changed; every
+      # push to master still runs it.
+      - name: Did the dependency graph change?
+        id: deps
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          $run = 'true'
+          if ($env:EVENT_NAME -eq 'pull_request') {
+            git fetch --no-tags --depth=1 origin $env:BASE_SHA
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $changed = git diff --name-only $env:BASE_SHA HEAD
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+            $graph = '^(Cargo\.lock|Cargo\.toml|crates/[^/]+/Cargo\.toml|deny\.toml|rust-toolchain\.toml|scripts/geiger_[a-z_]+\.(py|json)|\.github/workflows/ci\.yml)$'
+            if (-not ($changed | Where-Object { $_ -cmatch $graph })) { $run = 'false' }
+          }
+          Add-Content -Path $env:GITHUB_OUTPUT -Value "run=$run" -Encoding utf8
+          Write-Output "cargo-geiger needed: $run"
+      - name: Install cargo-geiger
+        if: steps.deps.outputs.run == 'true'
+        run: cargo install cargo-geiger --version 0.14.0 --locked
+      - name: Dependency unsafe ratchet
+        if: steps.deps.outputs.run == 'true'
+        run: python scripts/geiger_report.py
+
+  # Real game data, on the self-hosted runner only: `aoww bench` checksums for the cases in
+  # scripts/determinism_matrix.py at 1 and 8 threads (pull requests run `--short`, the 3- and
+  # 12-day cases only, because the runner takes one job at a time; pushes to master run every case), one process at a time, must equal
+  # scripts/determinism_baseline.json. The runner's .env file sets AOWW_DATA_DIR. Nothing read
+  # from the data leaves the machine: there is no cache or artifact, the full bench output stays
+  # in the job's temporary folder (deleted at the end), and the log shows only per-case results
+  # and checksum mismatches. Forks never run here; workflow_dispatch does not run it.
+  real-data-determinism:
+    if: github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: [self-hosted, Windows, X64, aoww]
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: real-data
+      - name: Game data on this runner
+        run: |
+          if (-not $env:AOWW_DATA_DIR -or -not (Test-Path -LiteralPath (Join-Path $env:AOWW_DATA_DIR 'map\definition.csv'))) {
+            Write-Output '::error::AOWW_DATA_DIR is not set to the game data in the runner .env file (docs/self-hosted-runner.md).'
+            exit 1
+          }
+          Write-Output 'game data found'
+      # The first run fills the CI Cargo home online; the build itself is offline, as locally.
+      - name: Fetch dependencies
+        run: cargo fetch --locked
+      - name: Build with original data
+        run: cargo build --locked --offline --profile iterate --features original-data --jobs 4
+      - name: 1 and 8 thread determinism
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'aoww-determinism'
+          New-Item -ItemType Directory -Force -Path $work | Out-Null
+          $output = Join-Path $work 'output.txt'
+          $runs = Join-Path $work "runs-$env:GITHUB_RUN_ID-$env:GITHUB_RUN_ATTEMPT"
+          $exe = Join-Path $env:CARGO_TARGET_DIR 'iterate\aoww.exe'
+          $scope = @()
+          if ($env:GITHUB_EVENT_NAME -eq 'pull_request') { $scope = @('--short') }
+          python scripts/aoww.py determinism --exe $exe --threads 1,8 --isolated --log-dir $runs @scope *> $output
+          $code = $LASTEXITCODE
+          # Only lines that determinism_matrix.py writes about cases, thread counts, days and checksums.
+          $shown = '^(\w+: (ok|FAIL)|determinism( \(short\))?: (PASS|FAIL)|Short replay only\. The 150-day case is excluded\.|\w+ threads=\d: exited -?\d+|\w+ threads=\d day=\d+: ([0-9a-f]+ != baseline [0-9a-f]+|no checkpoint printed|duplicate checkpoint)|\w+ day=\d+: no baseline recorded)$'
+          Get-Content -LiteralPath $output | Where-Object { $_ -cmatch $shown }
+          if ($code -eq 2) { Write-Output '::error::determinism could not start: the build or the game data is missing.' }
+          elseif ($code -ne 0) { Write-Output '::error::bench checksums differ from scripts/determinism_baseline.json or between thread counts. Rerun python scripts/aoww.py determinism --threads 1,8 --isolated (with --short on a pull request) locally for the full output.' }
+          exit $code
+      - name: Remove bench output
+        if: always()
+        run: |
+          $work = Join-Path $env:RUNNER_TEMP 'aoww-determinism'
+          if (Test-Path -LiteralPath $work) { Remove-Item -LiteralPath $work -Recurse -Force }
+
+  # Every test that reads the game data. core-real-data-build only type-checks them, so a stale
+  # assertion went unseen until the next candidate acceptance. Push only: it would more than
+  # double a pull request's run (ask for it there with `aoww.py ci --event push --job real-data-tests`).
+  real-data-tests:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, Windows, X64, aoww]
+    timeout-minutes: 180
+    env:
+      AOWW_REQUIRE_DATA: "1"
+      RAYON_NUM_THREADS: "2"
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          target: real-data-tests
+      - name: Game data for the tests
+        run: |
+          if (-not $env:AOWW_DATA_DIR -or -not (Test-Path -LiteralPath (Join-Path $env:AOWW_DATA_DIR 'map\definition.csv'))) {
+            Write-Output '::error::AOWW_DATA_DIR is not set to the game data in the runner .env file (docs/self-hosted-runner.md).'
+            exit 1
+          }
+          Write-Output 'game data found'
+      - name: Fetch dependencies
+        run: cargo fetch --locked
+      - name: Real-data workspace tests
+        run: |
+          # The full output can quote game data, so it stays in this file on this computer.
+          $output = Join-Path $env:CARGO_TARGET_DIR 'real-data-tests.log'
+          New-Item -ItemType Directory -Force -Path $env:CARGO_TARGET_DIR | Out-Null
+          cargo test --locked --offline --workspace --profile iterate --no-default-features --features 'gui,accessibility,real-data-tests,aoww-core/default,aoww-core/test-support' --no-fail-fast --jobs 4 -- --test-threads=12 *> $output
+          $code = $LASTEXITCODE
+          Get-Content -LiteralPath $output | Where-Object { $_ -cmatch '^(test \S+ \.\.\. FAILED$|test result: |error(\[E\d+\])?: )' -and $_ -cnotmatch '^test result: ok\.' }
+          if ($code -ne 0) { Write-Output "::error::real-data tests failed; the full output is in $output on the runner." }
+          else { Write-Output 'real-data tests passed' }
+          exit $code
+
+  # Non-blocking: runs only after a merge to master (never on pull requests), so it adds
+  # nothing to the required checks. Publishes scripts/coverage_report.py's report as a
+  # step summary and artifact. Synthetic tests only; see docs/development.md#coverage.
+  # It keeps Cargo's target/ inside the checkout, which coverage_report.py expects, so it
+  # rebuilds from scratch on each run.
+  coverage:
+    if: github.event_name == 'push'
+    runs-on: [self-hosted, Windows, X64, aoww]
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          components: llvm-tools-preview
+      - name: Install cargo-llvm-cov
+        run: |
+          if (-not (Test-Path -LiteralPath (Join-Path $env:CARGO_HOME 'bin\cargo-llvm-cov.exe'))) {
+            cargo install cargo-llvm-cov --locked
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+      - name: Coverage report (synthetic tests)
+        run: python scripts/aoww.py coverage --jobs 4
+      - name: Publish report
+        if: always()
+        run: |
+          if (Test-Path -LiteralPath target/coverage/report.md) {
+            Get-Content -LiteralPath target/coverage/report.md | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8
+          }
+          exit 0
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: |
+            target/coverage/report.md
+            target/coverage/summary.json
+          if-no-files-found: ignore
+
+  final-accept:
+    if: github.event_name == 'workflow_dispatch' && inputs.final_accept == true
+    runs-on: [self-hosted, Windows, X64, aoww]
+    steps:
+      - uses: actions/checkout@v5
+      # Keep the toolchain in step with rust-toolchain.toml.
+      - uses: ./.github/actions/self-hosted-setup
+        with:
+          toolchain: 1.100.0
+          components: clippy
+          target: final-accept
+      - run: cargo fetch --locked
+      - name: Headless architecture
+        run: python scripts/check_architecture.py
+      - name: Toolchain sync
+        run: python scripts/check_hygiene.py
+      # The font and sprite tool tests import Pillow, which the setup action's virtual environment has.
+      - name: Validation workflow tools
+        run: python -m unittest discover -s scripts -p "test_*.py"
+      - name: Final synthetic workspace tests (proprietary-data cases ignored)
+        run: cargo test --locked --workspace --release --no-default-features --features gui,accessibility --jobs 4
+      - name: Clippy
+        run: cargo clippy --locked --workspace --release --no-default-features --features gui,accessibility --jobs 4 -- -D warnings
+      - name: Acceptance coverage limits
+        if: always()
+        run: |
+          @(
+            '### Manual final synthetic verification'
+            'This workflow does not establish complete game acceptance.'
+            '- Proprietary-data verification: NOT_RUN (this job reads no game data; real-data-determinism covers the bench replay: every case on push, the short cases on pull_request)'
+            '- Native desktop interaction: NOT_RUN'
+            '- Old-save migration: unsupported by development policy'
+            '- Long-run simulation/checksum comparison: NOT_RUN'
+            'Inspect each step result for the synthetic test and tool outcomes.'
+          ) | Add-Content -Path $env:GITHUB_STEP_SUMMARY -Encoding utf8

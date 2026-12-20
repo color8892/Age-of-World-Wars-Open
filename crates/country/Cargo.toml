@@ -1,0 +1,16 @@
+[package]
+license = "MPL-2.0"
+name = "aoww-country"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Per-country script progress state (national focus, decisions, missions, research, technology sharing) and its save encoding, independent of World and application code"
+
+[lints]
+workspace = true
+
+[dependencies]
+aoww-save = { path = "../save" }
+aoww-types = { path = "../types" }
+serde = { workspace = true }
